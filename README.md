@@ -19,7 +19,7 @@ Supported OS:
 - OSX up to 12.5 including Apple M1
 - Windows 10/11
 
-I have integrated LibRaw SNAPSHOT version 0.21.4 (https://www.libraw.org/download#stable)
+I have integrated LibRaw SNAPSHOT version 0.22.3 (https://www.libraw.org/download#stable)
 
 All formats are now enabled which are support by libraw:
 Some of those are:
