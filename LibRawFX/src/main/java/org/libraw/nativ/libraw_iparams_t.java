@@ -60,7 +60,7 @@ public class libraw_iparams_t {
         MemoryLayout.paddingLayout(3),
         libraw_h.C_INT.withName("xmplen"),
         libraw_h.C_POINTER.withName("xmpdata")
-    ).withName("$anon$178:11");
+    ).withName("$anon$188:11");
 
     /**
      * The layout of this struct
@@ -81,7 +81,7 @@ public class libraw_iparams_t {
         return guard$LAYOUT;
     }
 
-    private static final long guard$OFFSET = 0;
+    private static final long guard$OFFSET = $LAYOUT.byteOffset(groupElement("guard"));
 
     /**
      * Offset for field:
@@ -133,7 +133,7 @@ public class libraw_iparams_t {
      * }
      */
     public static byte guard(MemorySegment struct, long index0) {
-        return (byte)guard$ELEM_HANDLE.get(struct, 0L, index0);
+        return (byte)guard$ELEM_HANDLE.get(struct, guard$OFFSET, index0);
     }
 
     /**
@@ -143,7 +143,7 @@ public class libraw_iparams_t {
      * }
      */
     public static void guard(MemorySegment struct, long index0, byte fieldValue) {
-        guard$ELEM_HANDLE.set(struct, 0L, index0, fieldValue);
+        guard$ELEM_HANDLE.set(struct, guard$OFFSET, index0, fieldValue);
     }
 
     private static final SequenceLayout make$LAYOUT = (SequenceLayout)$LAYOUT.select(groupElement("make"));
@@ -158,7 +158,7 @@ public class libraw_iparams_t {
         return make$LAYOUT;
     }
 
-    private static final long make$OFFSET = 4;
+    private static final long make$OFFSET = $LAYOUT.byteOffset(groupElement("make"));
 
     /**
      * Offset for field:
@@ -210,7 +210,7 @@ public class libraw_iparams_t {
      * }
      */
     public static byte make(MemorySegment struct, long index0) {
-        return (byte)make$ELEM_HANDLE.get(struct, 0L, index0);
+        return (byte)make$ELEM_HANDLE.get(struct, make$OFFSET, index0);
     }
 
     /**
@@ -220,7 +220,7 @@ public class libraw_iparams_t {
      * }
      */
     public static void make(MemorySegment struct, long index0, byte fieldValue) {
-        make$ELEM_HANDLE.set(struct, 0L, index0, fieldValue);
+        make$ELEM_HANDLE.set(struct, make$OFFSET, index0, fieldValue);
     }
 
     private static final SequenceLayout model$LAYOUT = (SequenceLayout)$LAYOUT.select(groupElement("model"));
@@ -235,7 +235,7 @@ public class libraw_iparams_t {
         return model$LAYOUT;
     }
 
-    private static final long model$OFFSET = 68;
+    private static final long model$OFFSET = $LAYOUT.byteOffset(groupElement("model"));
 
     /**
      * Offset for field:
@@ -287,7 +287,7 @@ public class libraw_iparams_t {
      * }
      */
     public static byte model(MemorySegment struct, long index0) {
-        return (byte)model$ELEM_HANDLE.get(struct, 0L, index0);
+        return (byte)model$ELEM_HANDLE.get(struct, model$OFFSET, index0);
     }
 
     /**
@@ -297,7 +297,7 @@ public class libraw_iparams_t {
      * }
      */
     public static void model(MemorySegment struct, long index0, byte fieldValue) {
-        model$ELEM_HANDLE.set(struct, 0L, index0, fieldValue);
+        model$ELEM_HANDLE.set(struct, model$OFFSET, index0, fieldValue);
     }
 
     private static final SequenceLayout software$LAYOUT = (SequenceLayout)$LAYOUT.select(groupElement("software"));
@@ -312,7 +312,7 @@ public class libraw_iparams_t {
         return software$LAYOUT;
     }
 
-    private static final long software$OFFSET = 132;
+    private static final long software$OFFSET = $LAYOUT.byteOffset(groupElement("software"));
 
     /**
      * Offset for field:
@@ -364,7 +364,7 @@ public class libraw_iparams_t {
      * }
      */
     public static byte software(MemorySegment struct, long index0) {
-        return (byte)software$ELEM_HANDLE.get(struct, 0L, index0);
+        return (byte)software$ELEM_HANDLE.get(struct, software$OFFSET, index0);
     }
 
     /**
@@ -374,7 +374,7 @@ public class libraw_iparams_t {
      * }
      */
     public static void software(MemorySegment struct, long index0, byte fieldValue) {
-        software$ELEM_HANDLE.set(struct, 0L, index0, fieldValue);
+        software$ELEM_HANDLE.set(struct, software$OFFSET, index0, fieldValue);
     }
 
     private static final SequenceLayout normalized_make$LAYOUT = (SequenceLayout)$LAYOUT.select(groupElement("normalized_make"));
@@ -389,7 +389,7 @@ public class libraw_iparams_t {
         return normalized_make$LAYOUT;
     }
 
-    private static final long normalized_make$OFFSET = 196;
+    private static final long normalized_make$OFFSET = $LAYOUT.byteOffset(groupElement("normalized_make"));
 
     /**
      * Offset for field:
@@ -441,7 +441,7 @@ public class libraw_iparams_t {
      * }
      */
     public static byte normalized_make(MemorySegment struct, long index0) {
-        return (byte)normalized_make$ELEM_HANDLE.get(struct, 0L, index0);
+        return (byte)normalized_make$ELEM_HANDLE.get(struct, normalized_make$OFFSET, index0);
     }
 
     /**
@@ -451,7 +451,7 @@ public class libraw_iparams_t {
      * }
      */
     public static void normalized_make(MemorySegment struct, long index0, byte fieldValue) {
-        normalized_make$ELEM_HANDLE.set(struct, 0L, index0, fieldValue);
+        normalized_make$ELEM_HANDLE.set(struct, normalized_make$OFFSET, index0, fieldValue);
     }
 
     private static final SequenceLayout normalized_model$LAYOUT = (SequenceLayout)$LAYOUT.select(groupElement("normalized_model"));
@@ -466,7 +466,7 @@ public class libraw_iparams_t {
         return normalized_model$LAYOUT;
     }
 
-    private static final long normalized_model$OFFSET = 260;
+    private static final long normalized_model$OFFSET = $LAYOUT.byteOffset(groupElement("normalized_model"));
 
     /**
      * Offset for field:
@@ -518,7 +518,7 @@ public class libraw_iparams_t {
      * }
      */
     public static byte normalized_model(MemorySegment struct, long index0) {
-        return (byte)normalized_model$ELEM_HANDLE.get(struct, 0L, index0);
+        return (byte)normalized_model$ELEM_HANDLE.get(struct, normalized_model$OFFSET, index0);
     }
 
     /**
@@ -528,7 +528,7 @@ public class libraw_iparams_t {
      * }
      */
     public static void normalized_model(MemorySegment struct, long index0, byte fieldValue) {
-        normalized_model$ELEM_HANDLE.set(struct, 0L, index0, fieldValue);
+        normalized_model$ELEM_HANDLE.set(struct, normalized_model$OFFSET, index0, fieldValue);
     }
 
     private static final OfInt maker_index$LAYOUT = (OfInt)$LAYOUT.select(groupElement("maker_index"));
@@ -543,7 +543,7 @@ public class libraw_iparams_t {
         return maker_index$LAYOUT;
     }
 
-    private static final long maker_index$OFFSET = 324;
+    private static final long maker_index$OFFSET = $LAYOUT.byteOffset(groupElement("maker_index"));
 
     /**
      * Offset for field:
@@ -587,7 +587,7 @@ public class libraw_iparams_t {
         return raw_count$LAYOUT;
     }
 
-    private static final long raw_count$OFFSET = 328;
+    private static final long raw_count$OFFSET = $LAYOUT.byteOffset(groupElement("raw_count"));
 
     /**
      * Offset for field:
@@ -631,7 +631,7 @@ public class libraw_iparams_t {
         return dng_version$LAYOUT;
     }
 
-    private static final long dng_version$OFFSET = 332;
+    private static final long dng_version$OFFSET = $LAYOUT.byteOffset(groupElement("dng_version"));
 
     /**
      * Offset for field:
@@ -675,7 +675,7 @@ public class libraw_iparams_t {
         return is_foveon$LAYOUT;
     }
 
-    private static final long is_foveon$OFFSET = 336;
+    private static final long is_foveon$OFFSET = $LAYOUT.byteOffset(groupElement("is_foveon"));
 
     /**
      * Offset for field:
@@ -719,7 +719,7 @@ public class libraw_iparams_t {
         return colors$LAYOUT;
     }
 
-    private static final long colors$OFFSET = 340;
+    private static final long colors$OFFSET = $LAYOUT.byteOffset(groupElement("colors"));
 
     /**
      * Offset for field:
@@ -763,7 +763,7 @@ public class libraw_iparams_t {
         return filters$LAYOUT;
     }
 
-    private static final long filters$OFFSET = 344;
+    private static final long filters$OFFSET = $LAYOUT.byteOffset(groupElement("filters"));
 
     /**
      * Offset for field:
@@ -807,7 +807,7 @@ public class libraw_iparams_t {
         return xtrans$LAYOUT;
     }
 
-    private static final long xtrans$OFFSET = 348;
+    private static final long xtrans$OFFSET = $LAYOUT.byteOffset(groupElement("xtrans"));
 
     /**
      * Offset for field:
@@ -859,7 +859,7 @@ public class libraw_iparams_t {
      * }
      */
     public static byte xtrans(MemorySegment struct, long index0, long index1) {
-        return (byte)xtrans$ELEM_HANDLE.get(struct, 0L, index0, index1);
+        return (byte)xtrans$ELEM_HANDLE.get(struct, xtrans$OFFSET, index0, index1);
     }
 
     /**
@@ -869,7 +869,7 @@ public class libraw_iparams_t {
      * }
      */
     public static void xtrans(MemorySegment struct, long index0, long index1, byte fieldValue) {
-        xtrans$ELEM_HANDLE.set(struct, 0L, index0, index1, fieldValue);
+        xtrans$ELEM_HANDLE.set(struct, xtrans$OFFSET, index0, index1, fieldValue);
     }
 
     private static final SequenceLayout xtrans_abs$LAYOUT = (SequenceLayout)$LAYOUT.select(groupElement("xtrans_abs"));
@@ -884,7 +884,7 @@ public class libraw_iparams_t {
         return xtrans_abs$LAYOUT;
     }
 
-    private static final long xtrans_abs$OFFSET = 384;
+    private static final long xtrans_abs$OFFSET = $LAYOUT.byteOffset(groupElement("xtrans_abs"));
 
     /**
      * Offset for field:
@@ -936,7 +936,7 @@ public class libraw_iparams_t {
      * }
      */
     public static byte xtrans_abs(MemorySegment struct, long index0, long index1) {
-        return (byte)xtrans_abs$ELEM_HANDLE.get(struct, 0L, index0, index1);
+        return (byte)xtrans_abs$ELEM_HANDLE.get(struct, xtrans_abs$OFFSET, index0, index1);
     }
 
     /**
@@ -946,7 +946,7 @@ public class libraw_iparams_t {
      * }
      */
     public static void xtrans_abs(MemorySegment struct, long index0, long index1, byte fieldValue) {
-        xtrans_abs$ELEM_HANDLE.set(struct, 0L, index0, index1, fieldValue);
+        xtrans_abs$ELEM_HANDLE.set(struct, xtrans_abs$OFFSET, index0, index1, fieldValue);
     }
 
     private static final SequenceLayout cdesc$LAYOUT = (SequenceLayout)$LAYOUT.select(groupElement("cdesc"));
@@ -961,7 +961,7 @@ public class libraw_iparams_t {
         return cdesc$LAYOUT;
     }
 
-    private static final long cdesc$OFFSET = 420;
+    private static final long cdesc$OFFSET = $LAYOUT.byteOffset(groupElement("cdesc"));
 
     /**
      * Offset for field:
@@ -1013,7 +1013,7 @@ public class libraw_iparams_t {
      * }
      */
     public static byte cdesc(MemorySegment struct, long index0) {
-        return (byte)cdesc$ELEM_HANDLE.get(struct, 0L, index0);
+        return (byte)cdesc$ELEM_HANDLE.get(struct, cdesc$OFFSET, index0);
     }
 
     /**
@@ -1023,7 +1023,7 @@ public class libraw_iparams_t {
      * }
      */
     public static void cdesc(MemorySegment struct, long index0, byte fieldValue) {
-        cdesc$ELEM_HANDLE.set(struct, 0L, index0, fieldValue);
+        cdesc$ELEM_HANDLE.set(struct, cdesc$OFFSET, index0, fieldValue);
     }
 
     private static final OfInt xmplen$LAYOUT = (OfInt)$LAYOUT.select(groupElement("xmplen"));
@@ -1038,7 +1038,7 @@ public class libraw_iparams_t {
         return xmplen$LAYOUT;
     }
 
-    private static final long xmplen$OFFSET = 428;
+    private static final long xmplen$OFFSET = $LAYOUT.byteOffset(groupElement("xmplen"));
 
     /**
      * Offset for field:
@@ -1082,7 +1082,7 @@ public class libraw_iparams_t {
         return xmpdata$LAYOUT;
     }
 
-    private static final long xmpdata$OFFSET = 432;
+    private static final long xmpdata$OFFSET = $LAYOUT.byteOffset(groupElement("xmpdata"));
 
     /**
      * Offset for field:

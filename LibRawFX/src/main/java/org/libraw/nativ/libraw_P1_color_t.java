@@ -27,7 +27,7 @@ public class libraw_P1_color_t {
 
     private static final GroupLayout $LAYOUT = MemoryLayout.structLayout(
         MemoryLayout.sequenceLayout(9, libraw_h.C_FLOAT).withName("romm_cam")
-    ).withName("$anon$255:11");
+    ).withName("$anon$272:11");
 
     /**
      * The layout of this struct
@@ -48,7 +48,7 @@ public class libraw_P1_color_t {
         return romm_cam$LAYOUT;
     }
 
-    private static final long romm_cam$OFFSET = 0;
+    private static final long romm_cam$OFFSET = $LAYOUT.byteOffset(groupElement("romm_cam"));
 
     /**
      * Offset for field:
@@ -100,7 +100,7 @@ public class libraw_P1_color_t {
      * }
      */
     public static float romm_cam(MemorySegment struct, long index0) {
-        return (float)romm_cam$ELEM_HANDLE.get(struct, 0L, index0);
+        return (float)romm_cam$ELEM_HANDLE.get(struct, romm_cam$OFFSET, index0);
     }
 
     /**
@@ -110,7 +110,7 @@ public class libraw_P1_color_t {
      * }
      */
     public static void romm_cam(MemorySegment struct, long index0, float fieldValue) {
-        romm_cam$ELEM_HANDLE.set(struct, 0L, index0, fieldValue);
+        romm_cam$ELEM_HANDLE.set(struct, romm_cam$OFFSET, index0, fieldValue);
     }
 
     /**

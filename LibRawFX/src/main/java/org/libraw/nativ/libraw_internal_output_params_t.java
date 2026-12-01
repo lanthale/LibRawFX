@@ -35,7 +35,7 @@ public class libraw_internal_output_params_t {
         libraw_h.C_INT.withName("zero_is_bad"),
         libraw_h.C_SHORT.withName("shrink"),
         libraw_h.C_SHORT.withName("fuji_width")
-    ).withName("$anon$126:11");
+    ).withName("$anon$136:11");
 
     /**
      * The layout of this struct
@@ -56,7 +56,7 @@ public class libraw_internal_output_params_t {
         return mix_green$LAYOUT;
     }
 
-    private static final long mix_green$OFFSET = 0;
+    private static final long mix_green$OFFSET = $LAYOUT.byteOffset(groupElement("mix_green"));
 
     /**
      * Offset for field:
@@ -100,7 +100,7 @@ public class libraw_internal_output_params_t {
         return raw_color$LAYOUT;
     }
 
-    private static final long raw_color$OFFSET = 4;
+    private static final long raw_color$OFFSET = $LAYOUT.byteOffset(groupElement("raw_color"));
 
     /**
      * Offset for field:
@@ -144,7 +144,7 @@ public class libraw_internal_output_params_t {
         return zero_is_bad$LAYOUT;
     }
 
-    private static final long zero_is_bad$OFFSET = 8;
+    private static final long zero_is_bad$OFFSET = $LAYOUT.byteOffset(groupElement("zero_is_bad"));
 
     /**
      * Offset for field:
@@ -188,7 +188,7 @@ public class libraw_internal_output_params_t {
         return shrink$LAYOUT;
     }
 
-    private static final long shrink$OFFSET = 12;
+    private static final long shrink$OFFSET = $LAYOUT.byteOffset(groupElement("shrink"));
 
     /**
      * Offset for field:
@@ -232,7 +232,7 @@ public class libraw_internal_output_params_t {
         return fuji_width$LAYOUT;
     }
 
-    private static final long fuji_width$OFFSET = 14;
+    private static final long fuji_width$OFFSET = $LAYOUT.byteOffset(groupElement("fuji_width"));
 
     /**
      * Offset for field:

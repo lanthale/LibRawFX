@@ -48,7 +48,7 @@ public class libraw_imgother_t {
         MemoryLayout.sequenceLayout(64, libraw_h.C_CHAR).withName("artist"),
         MemoryLayout.sequenceLayout(4, libraw_h.C_FLOAT).withName("analogbalance"),
         MemoryLayout.paddingLayout(4)
-    ).withName("$anon$838:11");
+    ).withName("$anon$880:11");
 
     /**
      * The layout of this struct
@@ -69,7 +69,7 @@ public class libraw_imgother_t {
         return iso_speed$LAYOUT;
     }
 
-    private static final long iso_speed$OFFSET = 0;
+    private static final long iso_speed$OFFSET = $LAYOUT.byteOffset(groupElement("iso_speed"));
 
     /**
      * Offset for field:
@@ -113,7 +113,7 @@ public class libraw_imgother_t {
         return shutter$LAYOUT;
     }
 
-    private static final long shutter$OFFSET = 4;
+    private static final long shutter$OFFSET = $LAYOUT.byteOffset(groupElement("shutter"));
 
     /**
      * Offset for field:
@@ -157,7 +157,7 @@ public class libraw_imgother_t {
         return aperture$LAYOUT;
     }
 
-    private static final long aperture$OFFSET = 8;
+    private static final long aperture$OFFSET = $LAYOUT.byteOffset(groupElement("aperture"));
 
     /**
      * Offset for field:
@@ -201,7 +201,7 @@ public class libraw_imgother_t {
         return focal_len$LAYOUT;
     }
 
-    private static final long focal_len$OFFSET = 12;
+    private static final long focal_len$OFFSET = $LAYOUT.byteOffset(groupElement("focal_len"));
 
     /**
      * Offset for field:
@@ -245,7 +245,7 @@ public class libraw_imgother_t {
         return timestamp$LAYOUT;
     }
 
-    private static final long timestamp$OFFSET = 16;
+    private static final long timestamp$OFFSET = $LAYOUT.byteOffset(groupElement("timestamp"));
 
     /**
      * Offset for field:
@@ -289,7 +289,7 @@ public class libraw_imgother_t {
         return shot_order$LAYOUT;
     }
 
-    private static final long shot_order$OFFSET = 24;
+    private static final long shot_order$OFFSET = $LAYOUT.byteOffset(groupElement("shot_order"));
 
     /**
      * Offset for field:
@@ -333,7 +333,7 @@ public class libraw_imgother_t {
         return gpsdata$LAYOUT;
     }
 
-    private static final long gpsdata$OFFSET = 28;
+    private static final long gpsdata$OFFSET = $LAYOUT.byteOffset(groupElement("gpsdata"));
 
     /**
      * Offset for field:
@@ -385,7 +385,7 @@ public class libraw_imgother_t {
      * }
      */
     public static int gpsdata(MemorySegment struct, long index0) {
-        return (int)gpsdata$ELEM_HANDLE.get(struct, 0L, index0);
+        return (int)gpsdata$ELEM_HANDLE.get(struct, gpsdata$OFFSET, index0);
     }
 
     /**
@@ -395,7 +395,7 @@ public class libraw_imgother_t {
      * }
      */
     public static void gpsdata(MemorySegment struct, long index0, int fieldValue) {
-        gpsdata$ELEM_HANDLE.set(struct, 0L, index0, fieldValue);
+        gpsdata$ELEM_HANDLE.set(struct, gpsdata$OFFSET, index0, fieldValue);
     }
 
     private static final GroupLayout parsed_gps$LAYOUT = (GroupLayout)$LAYOUT.select(groupElement("parsed_gps"));
@@ -410,7 +410,7 @@ public class libraw_imgother_t {
         return parsed_gps$LAYOUT;
     }
 
-    private static final long parsed_gps$OFFSET = 156;
+    private static final long parsed_gps$OFFSET = $LAYOUT.byteOffset(groupElement("parsed_gps"));
 
     /**
      * Offset for field:
@@ -454,7 +454,7 @@ public class libraw_imgother_t {
         return desc$LAYOUT;
     }
 
-    private static final long desc$OFFSET = 204;
+    private static final long desc$OFFSET = $LAYOUT.byteOffset(groupElement("desc"));
 
     /**
      * Offset for field:
@@ -506,7 +506,7 @@ public class libraw_imgother_t {
      * }
      */
     public static byte desc(MemorySegment struct, long index0) {
-        return (byte)desc$ELEM_HANDLE.get(struct, 0L, index0);
+        return (byte)desc$ELEM_HANDLE.get(struct, desc$OFFSET, index0);
     }
 
     /**
@@ -516,7 +516,7 @@ public class libraw_imgother_t {
      * }
      */
     public static void desc(MemorySegment struct, long index0, byte fieldValue) {
-        desc$ELEM_HANDLE.set(struct, 0L, index0, fieldValue);
+        desc$ELEM_HANDLE.set(struct, desc$OFFSET, index0, fieldValue);
     }
 
     private static final SequenceLayout artist$LAYOUT = (SequenceLayout)$LAYOUT.select(groupElement("artist"));
@@ -531,7 +531,7 @@ public class libraw_imgother_t {
         return artist$LAYOUT;
     }
 
-    private static final long artist$OFFSET = 716;
+    private static final long artist$OFFSET = $LAYOUT.byteOffset(groupElement("artist"));
 
     /**
      * Offset for field:
@@ -583,7 +583,7 @@ public class libraw_imgother_t {
      * }
      */
     public static byte artist(MemorySegment struct, long index0) {
-        return (byte)artist$ELEM_HANDLE.get(struct, 0L, index0);
+        return (byte)artist$ELEM_HANDLE.get(struct, artist$OFFSET, index0);
     }
 
     /**
@@ -593,7 +593,7 @@ public class libraw_imgother_t {
      * }
      */
     public static void artist(MemorySegment struct, long index0, byte fieldValue) {
-        artist$ELEM_HANDLE.set(struct, 0L, index0, fieldValue);
+        artist$ELEM_HANDLE.set(struct, artist$OFFSET, index0, fieldValue);
     }
 
     private static final SequenceLayout analogbalance$LAYOUT = (SequenceLayout)$LAYOUT.select(groupElement("analogbalance"));
@@ -608,7 +608,7 @@ public class libraw_imgother_t {
         return analogbalance$LAYOUT;
     }
 
-    private static final long analogbalance$OFFSET = 780;
+    private static final long analogbalance$OFFSET = $LAYOUT.byteOffset(groupElement("analogbalance"));
 
     /**
      * Offset for field:
@@ -660,7 +660,7 @@ public class libraw_imgother_t {
      * }
      */
     public static float analogbalance(MemorySegment struct, long index0) {
-        return (float)analogbalance$ELEM_HANDLE.get(struct, 0L, index0);
+        return (float)analogbalance$ELEM_HANDLE.get(struct, analogbalance$OFFSET, index0);
     }
 
     /**
@@ -670,7 +670,7 @@ public class libraw_imgother_t {
      * }
      */
     public static void analogbalance(MemorySegment struct, long index0, float fieldValue) {
-        analogbalance$ELEM_HANDLE.set(struct, 0L, index0, fieldValue);
+        analogbalance$ELEM_HANDLE.set(struct, analogbalance$OFFSET, index0, fieldValue);
     }
 
     /**

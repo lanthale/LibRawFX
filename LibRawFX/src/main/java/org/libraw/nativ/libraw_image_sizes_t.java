@@ -55,7 +55,7 @@ public class libraw_image_sizes_t {
         libraw_h.C_SHORT.withName("raw_aspect"),
         MemoryLayout.sequenceLayout(2, libraw_raw_inset_crop_t.layout()).withName("raw_inset_crops"),
         MemoryLayout.paddingLayout(2)
-    ).withName("$anon$205:11");
+    ).withName("$anon$215:11");
 
     /**
      * The layout of this struct
@@ -76,7 +76,7 @@ public class libraw_image_sizes_t {
         return raw_height$LAYOUT;
     }
 
-    private static final long raw_height$OFFSET = 0;
+    private static final long raw_height$OFFSET = $LAYOUT.byteOffset(groupElement("raw_height"));
 
     /**
      * Offset for field:
@@ -120,7 +120,7 @@ public class libraw_image_sizes_t {
         return raw_width$LAYOUT;
     }
 
-    private static final long raw_width$OFFSET = 2;
+    private static final long raw_width$OFFSET = $LAYOUT.byteOffset(groupElement("raw_width"));
 
     /**
      * Offset for field:
@@ -164,7 +164,7 @@ public class libraw_image_sizes_t {
         return height$LAYOUT;
     }
 
-    private static final long height$OFFSET = 4;
+    private static final long height$OFFSET = $LAYOUT.byteOffset(groupElement("height"));
 
     /**
      * Offset for field:
@@ -208,7 +208,7 @@ public class libraw_image_sizes_t {
         return width$LAYOUT;
     }
 
-    private static final long width$OFFSET = 6;
+    private static final long width$OFFSET = $LAYOUT.byteOffset(groupElement("width"));
 
     /**
      * Offset for field:
@@ -252,7 +252,7 @@ public class libraw_image_sizes_t {
         return top_margin$LAYOUT;
     }
 
-    private static final long top_margin$OFFSET = 8;
+    private static final long top_margin$OFFSET = $LAYOUT.byteOffset(groupElement("top_margin"));
 
     /**
      * Offset for field:
@@ -296,7 +296,7 @@ public class libraw_image_sizes_t {
         return left_margin$LAYOUT;
     }
 
-    private static final long left_margin$OFFSET = 10;
+    private static final long left_margin$OFFSET = $LAYOUT.byteOffset(groupElement("left_margin"));
 
     /**
      * Offset for field:
@@ -340,7 +340,7 @@ public class libraw_image_sizes_t {
         return iheight$LAYOUT;
     }
 
-    private static final long iheight$OFFSET = 12;
+    private static final long iheight$OFFSET = $LAYOUT.byteOffset(groupElement("iheight"));
 
     /**
      * Offset for field:
@@ -384,7 +384,7 @@ public class libraw_image_sizes_t {
         return iwidth$LAYOUT;
     }
 
-    private static final long iwidth$OFFSET = 14;
+    private static final long iwidth$OFFSET = $LAYOUT.byteOffset(groupElement("iwidth"));
 
     /**
      * Offset for field:
@@ -428,7 +428,7 @@ public class libraw_image_sizes_t {
         return raw_pitch$LAYOUT;
     }
 
-    private static final long raw_pitch$OFFSET = 16;
+    private static final long raw_pitch$OFFSET = $LAYOUT.byteOffset(groupElement("raw_pitch"));
 
     /**
      * Offset for field:
@@ -472,7 +472,7 @@ public class libraw_image_sizes_t {
         return pixel_aspect$LAYOUT;
     }
 
-    private static final long pixel_aspect$OFFSET = 24;
+    private static final long pixel_aspect$OFFSET = $LAYOUT.byteOffset(groupElement("pixel_aspect"));
 
     /**
      * Offset for field:
@@ -516,7 +516,7 @@ public class libraw_image_sizes_t {
         return flip$LAYOUT;
     }
 
-    private static final long flip$OFFSET = 32;
+    private static final long flip$OFFSET = $LAYOUT.byteOffset(groupElement("flip"));
 
     /**
      * Offset for field:
@@ -560,7 +560,7 @@ public class libraw_image_sizes_t {
         return mask$LAYOUT;
     }
 
-    private static final long mask$OFFSET = 36;
+    private static final long mask$OFFSET = $LAYOUT.byteOffset(groupElement("mask"));
 
     /**
      * Offset for field:
@@ -612,7 +612,7 @@ public class libraw_image_sizes_t {
      * }
      */
     public static int mask(MemorySegment struct, long index0, long index1) {
-        return (int)mask$ELEM_HANDLE.get(struct, 0L, index0, index1);
+        return (int)mask$ELEM_HANDLE.get(struct, mask$OFFSET, index0, index1);
     }
 
     /**
@@ -622,7 +622,7 @@ public class libraw_image_sizes_t {
      * }
      */
     public static void mask(MemorySegment struct, long index0, long index1, int fieldValue) {
-        mask$ELEM_HANDLE.set(struct, 0L, index0, index1, fieldValue);
+        mask$ELEM_HANDLE.set(struct, mask$OFFSET, index0, index1, fieldValue);
     }
 
     private static final OfShort raw_aspect$LAYOUT = (OfShort)$LAYOUT.select(groupElement("raw_aspect"));
@@ -637,7 +637,7 @@ public class libraw_image_sizes_t {
         return raw_aspect$LAYOUT;
     }
 
-    private static final long raw_aspect$OFFSET = 164;
+    private static final long raw_aspect$OFFSET = $LAYOUT.byteOffset(groupElement("raw_aspect"));
 
     /**
      * Offset for field:
@@ -681,7 +681,7 @@ public class libraw_image_sizes_t {
         return raw_inset_crops$LAYOUT;
     }
 
-    private static final long raw_inset_crops$OFFSET = 166;
+    private static final long raw_inset_crops$OFFSET = $LAYOUT.byteOffset(groupElement("raw_inset_crops"));
 
     /**
      * Offset for field:
@@ -734,7 +734,9 @@ public class libraw_image_sizes_t {
      */
     public static MemorySegment raw_inset_crops(MemorySegment struct, long index0) {
         try {
-            return (MemorySegment)raw_inset_crops$ELEM_HANDLE.invokeExact(struct, 0L, index0);
+            return (MemorySegment)raw_inset_crops$ELEM_HANDLE.invokeExact(struct, raw_inset_crops$OFFSET, index0);
+        } catch (Error | RuntimeException ex) {
+            throw ex;
         } catch (Throwable ex$) {
             throw new AssertionError("should not reach here", ex$);
         }

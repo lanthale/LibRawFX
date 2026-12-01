@@ -14,12 +14,12 @@ import static java.lang.foreign.MemoryLayout.PathElement.*;
 
 /**
  * {@snippet lang=c :
- * typedef void (*data_callback)(void *, const char *, const int)
+ * typedef void (*data_callback)(void *, const char *, const INT64)
  * }
  */
-public class data_callback {
+public final class data_callback {
 
-    data_callback() {
+    private data_callback() {
         // Should not be called directly
     }
 
@@ -27,13 +27,13 @@ public class data_callback {
      * The function pointer signature, expressed as a functional interface
      */
     public interface Function {
-        void apply(MemorySegment data, MemorySegment file, int offset);
+        void apply(MemorySegment data, MemorySegment file, long offset);
     }
 
     private static final FunctionDescriptor $DESC = FunctionDescriptor.ofVoid(
         libraw_h.C_POINTER,
         libraw_h.C_POINTER,
-        libraw_h.C_INT
+        libraw_h.C_LONG_LONG
     );
 
     /**
@@ -58,9 +58,11 @@ public class data_callback {
     /**
      * Invoke the upcall stub {@code funcPtr}, with given parameters
      */
-    public static void invoke(MemorySegment funcPtr,MemorySegment data, MemorySegment file, int offset) {
+    public static void invoke(MemorySegment funcPtr, MemorySegment data, MemorySegment file, long offset) {
         try {
              DOWN$MH.invokeExact(funcPtr, data, file, offset);
+        } catch (Error | RuntimeException ex) {
+            throw ex;
         } catch (Throwable ex$) {
             throw new AssertionError("should not reach here", ex$);
         }

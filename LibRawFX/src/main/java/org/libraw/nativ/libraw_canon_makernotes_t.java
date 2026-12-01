@@ -41,6 +41,7 @@ import static java.lang.foreign.MemoryLayout.PathElement.*;
  *     int AFMicroAdjMode;
  *     float AFMicroAdjValue;
  *     short MakernotesFlip;
+ *     short AutoRotateMode;
  *     short RecordMode;
  *     short SRAWQuality;
  *     unsigned int wbi;
@@ -92,9 +93,9 @@ public class libraw_canon_makernotes_t {
         libraw_h.C_INT.withName("AFMicroAdjMode"),
         libraw_h.C_FLOAT.withName("AFMicroAdjValue"),
         libraw_h.C_SHORT.withName("MakernotesFlip"),
+        libraw_h.C_SHORT.withName("AutoRotateMode"),
         libraw_h.C_SHORT.withName("RecordMode"),
         libraw_h.C_SHORT.withName("SRAWQuality"),
-        MemoryLayout.paddingLayout(2),
         libraw_h.C_INT.withName("wbi"),
         libraw_h.C_SHORT.withName("RF_lensID"),
         MemoryLayout.paddingLayout(2),
@@ -109,7 +110,7 @@ public class libraw_canon_makernotes_t {
         libraw_area_t.layout().withName("UpperOpticalBlack"),
         libraw_area_t.layout().withName("ActiveArea"),
         MemoryLayout.sequenceLayout(2, libraw_h.C_SHORT).withName("ISOgain")
-    ).withName("$anon$260:11");
+    ).withName("$anon$277:11");
 
     /**
      * The layout of this struct
@@ -130,7 +131,7 @@ public class libraw_canon_makernotes_t {
         return ColorDataVer$LAYOUT;
     }
 
-    private static final long ColorDataVer$OFFSET = 0;
+    private static final long ColorDataVer$OFFSET = $LAYOUT.byteOffset(groupElement("ColorDataVer"));
 
     /**
      * Offset for field:
@@ -174,7 +175,7 @@ public class libraw_canon_makernotes_t {
         return ColorDataSubVer$LAYOUT;
     }
 
-    private static final long ColorDataSubVer$OFFSET = 4;
+    private static final long ColorDataSubVer$OFFSET = $LAYOUT.byteOffset(groupElement("ColorDataSubVer"));
 
     /**
      * Offset for field:
@@ -218,7 +219,7 @@ public class libraw_canon_makernotes_t {
         return SpecularWhiteLevel$LAYOUT;
     }
 
-    private static final long SpecularWhiteLevel$OFFSET = 8;
+    private static final long SpecularWhiteLevel$OFFSET = $LAYOUT.byteOffset(groupElement("SpecularWhiteLevel"));
 
     /**
      * Offset for field:
@@ -262,7 +263,7 @@ public class libraw_canon_makernotes_t {
         return NormalWhiteLevel$LAYOUT;
     }
 
-    private static final long NormalWhiteLevel$OFFSET = 12;
+    private static final long NormalWhiteLevel$OFFSET = $LAYOUT.byteOffset(groupElement("NormalWhiteLevel"));
 
     /**
      * Offset for field:
@@ -306,7 +307,7 @@ public class libraw_canon_makernotes_t {
         return ChannelBlackLevel$LAYOUT;
     }
 
-    private static final long ChannelBlackLevel$OFFSET = 16;
+    private static final long ChannelBlackLevel$OFFSET = $LAYOUT.byteOffset(groupElement("ChannelBlackLevel"));
 
     /**
      * Offset for field:
@@ -358,7 +359,7 @@ public class libraw_canon_makernotes_t {
      * }
      */
     public static int ChannelBlackLevel(MemorySegment struct, long index0) {
-        return (int)ChannelBlackLevel$ELEM_HANDLE.get(struct, 0L, index0);
+        return (int)ChannelBlackLevel$ELEM_HANDLE.get(struct, ChannelBlackLevel$OFFSET, index0);
     }
 
     /**
@@ -368,7 +369,7 @@ public class libraw_canon_makernotes_t {
      * }
      */
     public static void ChannelBlackLevel(MemorySegment struct, long index0, int fieldValue) {
-        ChannelBlackLevel$ELEM_HANDLE.set(struct, 0L, index0, fieldValue);
+        ChannelBlackLevel$ELEM_HANDLE.set(struct, ChannelBlackLevel$OFFSET, index0, fieldValue);
     }
 
     private static final OfInt AverageBlackLevel$LAYOUT = (OfInt)$LAYOUT.select(groupElement("AverageBlackLevel"));
@@ -383,7 +384,7 @@ public class libraw_canon_makernotes_t {
         return AverageBlackLevel$LAYOUT;
     }
 
-    private static final long AverageBlackLevel$OFFSET = 32;
+    private static final long AverageBlackLevel$OFFSET = $LAYOUT.byteOffset(groupElement("AverageBlackLevel"));
 
     /**
      * Offset for field:
@@ -427,7 +428,7 @@ public class libraw_canon_makernotes_t {
         return multishot$LAYOUT;
     }
 
-    private static final long multishot$OFFSET = 36;
+    private static final long multishot$OFFSET = $LAYOUT.byteOffset(groupElement("multishot"));
 
     /**
      * Offset for field:
@@ -479,7 +480,7 @@ public class libraw_canon_makernotes_t {
      * }
      */
     public static int multishot(MemorySegment struct, long index0) {
-        return (int)multishot$ELEM_HANDLE.get(struct, 0L, index0);
+        return (int)multishot$ELEM_HANDLE.get(struct, multishot$OFFSET, index0);
     }
 
     /**
@@ -489,7 +490,7 @@ public class libraw_canon_makernotes_t {
      * }
      */
     public static void multishot(MemorySegment struct, long index0, int fieldValue) {
-        multishot$ELEM_HANDLE.set(struct, 0L, index0, fieldValue);
+        multishot$ELEM_HANDLE.set(struct, multishot$OFFSET, index0, fieldValue);
     }
 
     private static final OfShort MeteringMode$LAYOUT = (OfShort)$LAYOUT.select(groupElement("MeteringMode"));
@@ -504,7 +505,7 @@ public class libraw_canon_makernotes_t {
         return MeteringMode$LAYOUT;
     }
 
-    private static final long MeteringMode$OFFSET = 52;
+    private static final long MeteringMode$OFFSET = $LAYOUT.byteOffset(groupElement("MeteringMode"));
 
     /**
      * Offset for field:
@@ -548,7 +549,7 @@ public class libraw_canon_makernotes_t {
         return SpotMeteringMode$LAYOUT;
     }
 
-    private static final long SpotMeteringMode$OFFSET = 54;
+    private static final long SpotMeteringMode$OFFSET = $LAYOUT.byteOffset(groupElement("SpotMeteringMode"));
 
     /**
      * Offset for field:
@@ -592,7 +593,7 @@ public class libraw_canon_makernotes_t {
         return FlashMeteringMode$LAYOUT;
     }
 
-    private static final long FlashMeteringMode$OFFSET = 56;
+    private static final long FlashMeteringMode$OFFSET = $LAYOUT.byteOffset(groupElement("FlashMeteringMode"));
 
     /**
      * Offset for field:
@@ -636,7 +637,7 @@ public class libraw_canon_makernotes_t {
         return FlashExposureLock$LAYOUT;
     }
 
-    private static final long FlashExposureLock$OFFSET = 58;
+    private static final long FlashExposureLock$OFFSET = $LAYOUT.byteOffset(groupElement("FlashExposureLock"));
 
     /**
      * Offset for field:
@@ -680,7 +681,7 @@ public class libraw_canon_makernotes_t {
         return ExposureMode$LAYOUT;
     }
 
-    private static final long ExposureMode$OFFSET = 60;
+    private static final long ExposureMode$OFFSET = $LAYOUT.byteOffset(groupElement("ExposureMode"));
 
     /**
      * Offset for field:
@@ -724,7 +725,7 @@ public class libraw_canon_makernotes_t {
         return AESetting$LAYOUT;
     }
 
-    private static final long AESetting$OFFSET = 62;
+    private static final long AESetting$OFFSET = $LAYOUT.byteOffset(groupElement("AESetting"));
 
     /**
      * Offset for field:
@@ -768,7 +769,7 @@ public class libraw_canon_makernotes_t {
         return ImageStabilization$LAYOUT;
     }
 
-    private static final long ImageStabilization$OFFSET = 64;
+    private static final long ImageStabilization$OFFSET = $LAYOUT.byteOffset(groupElement("ImageStabilization"));
 
     /**
      * Offset for field:
@@ -812,7 +813,7 @@ public class libraw_canon_makernotes_t {
         return FlashMode$LAYOUT;
     }
 
-    private static final long FlashMode$OFFSET = 66;
+    private static final long FlashMode$OFFSET = $LAYOUT.byteOffset(groupElement("FlashMode"));
 
     /**
      * Offset for field:
@@ -856,7 +857,7 @@ public class libraw_canon_makernotes_t {
         return FlashActivity$LAYOUT;
     }
 
-    private static final long FlashActivity$OFFSET = 68;
+    private static final long FlashActivity$OFFSET = $LAYOUT.byteOffset(groupElement("FlashActivity"));
 
     /**
      * Offset for field:
@@ -900,7 +901,7 @@ public class libraw_canon_makernotes_t {
         return FlashBits$LAYOUT;
     }
 
-    private static final long FlashBits$OFFSET = 70;
+    private static final long FlashBits$OFFSET = $LAYOUT.byteOffset(groupElement("FlashBits"));
 
     /**
      * Offset for field:
@@ -944,7 +945,7 @@ public class libraw_canon_makernotes_t {
         return ManualFlashOutput$LAYOUT;
     }
 
-    private static final long ManualFlashOutput$OFFSET = 72;
+    private static final long ManualFlashOutput$OFFSET = $LAYOUT.byteOffset(groupElement("ManualFlashOutput"));
 
     /**
      * Offset for field:
@@ -988,7 +989,7 @@ public class libraw_canon_makernotes_t {
         return FlashOutput$LAYOUT;
     }
 
-    private static final long FlashOutput$OFFSET = 74;
+    private static final long FlashOutput$OFFSET = $LAYOUT.byteOffset(groupElement("FlashOutput"));
 
     /**
      * Offset for field:
@@ -1032,7 +1033,7 @@ public class libraw_canon_makernotes_t {
         return FlashGuideNumber$LAYOUT;
     }
 
-    private static final long FlashGuideNumber$OFFSET = 76;
+    private static final long FlashGuideNumber$OFFSET = $LAYOUT.byteOffset(groupElement("FlashGuideNumber"));
 
     /**
      * Offset for field:
@@ -1076,7 +1077,7 @@ public class libraw_canon_makernotes_t {
         return ContinuousDrive$LAYOUT;
     }
 
-    private static final long ContinuousDrive$OFFSET = 78;
+    private static final long ContinuousDrive$OFFSET = $LAYOUT.byteOffset(groupElement("ContinuousDrive"));
 
     /**
      * Offset for field:
@@ -1120,7 +1121,7 @@ public class libraw_canon_makernotes_t {
         return SensorWidth$LAYOUT;
     }
 
-    private static final long SensorWidth$OFFSET = 80;
+    private static final long SensorWidth$OFFSET = $LAYOUT.byteOffset(groupElement("SensorWidth"));
 
     /**
      * Offset for field:
@@ -1164,7 +1165,7 @@ public class libraw_canon_makernotes_t {
         return SensorHeight$LAYOUT;
     }
 
-    private static final long SensorHeight$OFFSET = 82;
+    private static final long SensorHeight$OFFSET = $LAYOUT.byteOffset(groupElement("SensorHeight"));
 
     /**
      * Offset for field:
@@ -1208,7 +1209,7 @@ public class libraw_canon_makernotes_t {
         return AFMicroAdjMode$LAYOUT;
     }
 
-    private static final long AFMicroAdjMode$OFFSET = 84;
+    private static final long AFMicroAdjMode$OFFSET = $LAYOUT.byteOffset(groupElement("AFMicroAdjMode"));
 
     /**
      * Offset for field:
@@ -1252,7 +1253,7 @@ public class libraw_canon_makernotes_t {
         return AFMicroAdjValue$LAYOUT;
     }
 
-    private static final long AFMicroAdjValue$OFFSET = 88;
+    private static final long AFMicroAdjValue$OFFSET = $LAYOUT.byteOffset(groupElement("AFMicroAdjValue"));
 
     /**
      * Offset for field:
@@ -1296,7 +1297,7 @@ public class libraw_canon_makernotes_t {
         return MakernotesFlip$LAYOUT;
     }
 
-    private static final long MakernotesFlip$OFFSET = 92;
+    private static final long MakernotesFlip$OFFSET = $LAYOUT.byteOffset(groupElement("MakernotesFlip"));
 
     /**
      * Offset for field:
@@ -1328,6 +1329,50 @@ public class libraw_canon_makernotes_t {
         struct.set(MakernotesFlip$LAYOUT, MakernotesFlip$OFFSET, fieldValue);
     }
 
+    private static final OfShort AutoRotateMode$LAYOUT = (OfShort)$LAYOUT.select(groupElement("AutoRotateMode"));
+
+    /**
+     * Layout for field:
+     * {@snippet lang=c :
+     * short AutoRotateMode
+     * }
+     */
+    public static final OfShort AutoRotateMode$layout() {
+        return AutoRotateMode$LAYOUT;
+    }
+
+    private static final long AutoRotateMode$OFFSET = $LAYOUT.byteOffset(groupElement("AutoRotateMode"));
+
+    /**
+     * Offset for field:
+     * {@snippet lang=c :
+     * short AutoRotateMode
+     * }
+     */
+    public static final long AutoRotateMode$offset() {
+        return AutoRotateMode$OFFSET;
+    }
+
+    /**
+     * Getter for field:
+     * {@snippet lang=c :
+     * short AutoRotateMode
+     * }
+     */
+    public static short AutoRotateMode(MemorySegment struct) {
+        return struct.get(AutoRotateMode$LAYOUT, AutoRotateMode$OFFSET);
+    }
+
+    /**
+     * Setter for field:
+     * {@snippet lang=c :
+     * short AutoRotateMode
+     * }
+     */
+    public static void AutoRotateMode(MemorySegment struct, short fieldValue) {
+        struct.set(AutoRotateMode$LAYOUT, AutoRotateMode$OFFSET, fieldValue);
+    }
+
     private static final OfShort RecordMode$LAYOUT = (OfShort)$LAYOUT.select(groupElement("RecordMode"));
 
     /**
@@ -1340,7 +1385,7 @@ public class libraw_canon_makernotes_t {
         return RecordMode$LAYOUT;
     }
 
-    private static final long RecordMode$OFFSET = 94;
+    private static final long RecordMode$OFFSET = $LAYOUT.byteOffset(groupElement("RecordMode"));
 
     /**
      * Offset for field:
@@ -1384,7 +1429,7 @@ public class libraw_canon_makernotes_t {
         return SRAWQuality$LAYOUT;
     }
 
-    private static final long SRAWQuality$OFFSET = 96;
+    private static final long SRAWQuality$OFFSET = $LAYOUT.byteOffset(groupElement("SRAWQuality"));
 
     /**
      * Offset for field:
@@ -1428,7 +1473,7 @@ public class libraw_canon_makernotes_t {
         return wbi$LAYOUT;
     }
 
-    private static final long wbi$OFFSET = 100;
+    private static final long wbi$OFFSET = $LAYOUT.byteOffset(groupElement("wbi"));
 
     /**
      * Offset for field:
@@ -1472,7 +1517,7 @@ public class libraw_canon_makernotes_t {
         return RF_lensID$LAYOUT;
     }
 
-    private static final long RF_lensID$OFFSET = 104;
+    private static final long RF_lensID$OFFSET = $LAYOUT.byteOffset(groupElement("RF_lensID"));
 
     /**
      * Offset for field:
@@ -1516,7 +1561,7 @@ public class libraw_canon_makernotes_t {
         return AutoLightingOptimizer$LAYOUT;
     }
 
-    private static final long AutoLightingOptimizer$OFFSET = 108;
+    private static final long AutoLightingOptimizer$OFFSET = $LAYOUT.byteOffset(groupElement("AutoLightingOptimizer"));
 
     /**
      * Offset for field:
@@ -1560,7 +1605,7 @@ public class libraw_canon_makernotes_t {
         return HighlightTonePriority$LAYOUT;
     }
 
-    private static final long HighlightTonePriority$OFFSET = 112;
+    private static final long HighlightTonePriority$OFFSET = $LAYOUT.byteOffset(groupElement("HighlightTonePriority"));
 
     /**
      * Offset for field:
@@ -1604,7 +1649,7 @@ public class libraw_canon_makernotes_t {
         return Quality$LAYOUT;
     }
 
-    private static final long Quality$OFFSET = 116;
+    private static final long Quality$OFFSET = $LAYOUT.byteOffset(groupElement("Quality"));
 
     /**
      * Offset for field:
@@ -1648,7 +1693,7 @@ public class libraw_canon_makernotes_t {
         return CanonLog$LAYOUT;
     }
 
-    private static final long CanonLog$OFFSET = 120;
+    private static final long CanonLog$OFFSET = $LAYOUT.byteOffset(groupElement("CanonLog"));
 
     /**
      * Offset for field:
@@ -1692,7 +1737,7 @@ public class libraw_canon_makernotes_t {
         return DefaultCropAbsolute$LAYOUT;
     }
 
-    private static final long DefaultCropAbsolute$OFFSET = 124;
+    private static final long DefaultCropAbsolute$OFFSET = $LAYOUT.byteOffset(groupElement("DefaultCropAbsolute"));
 
     /**
      * Offset for field:
@@ -1736,7 +1781,7 @@ public class libraw_canon_makernotes_t {
         return RecommendedImageArea$LAYOUT;
     }
 
-    private static final long RecommendedImageArea$OFFSET = 132;
+    private static final long RecommendedImageArea$OFFSET = $LAYOUT.byteOffset(groupElement("RecommendedImageArea"));
 
     /**
      * Offset for field:
@@ -1780,7 +1825,7 @@ public class libraw_canon_makernotes_t {
         return LeftOpticalBlack$LAYOUT;
     }
 
-    private static final long LeftOpticalBlack$OFFSET = 140;
+    private static final long LeftOpticalBlack$OFFSET = $LAYOUT.byteOffset(groupElement("LeftOpticalBlack"));
 
     /**
      * Offset for field:
@@ -1824,7 +1869,7 @@ public class libraw_canon_makernotes_t {
         return UpperOpticalBlack$LAYOUT;
     }
 
-    private static final long UpperOpticalBlack$OFFSET = 148;
+    private static final long UpperOpticalBlack$OFFSET = $LAYOUT.byteOffset(groupElement("UpperOpticalBlack"));
 
     /**
      * Offset for field:
@@ -1868,7 +1913,7 @@ public class libraw_canon_makernotes_t {
         return ActiveArea$LAYOUT;
     }
 
-    private static final long ActiveArea$OFFSET = 156;
+    private static final long ActiveArea$OFFSET = $LAYOUT.byteOffset(groupElement("ActiveArea"));
 
     /**
      * Offset for field:
@@ -1912,7 +1957,7 @@ public class libraw_canon_makernotes_t {
         return ISOgain$LAYOUT;
     }
 
-    private static final long ISOgain$OFFSET = 164;
+    private static final long ISOgain$OFFSET = $LAYOUT.byteOffset(groupElement("ISOgain"));
 
     /**
      * Offset for field:
@@ -1964,7 +2009,7 @@ public class libraw_canon_makernotes_t {
      * }
      */
     public static short ISOgain(MemorySegment struct, long index0) {
-        return (short)ISOgain$ELEM_HANDLE.get(struct, 0L, index0);
+        return (short)ISOgain$ELEM_HANDLE.get(struct, ISOgain$OFFSET, index0);
     }
 
     /**
@@ -1974,7 +2019,7 @@ public class libraw_canon_makernotes_t {
      * }
      */
     public static void ISOgain(MemorySegment struct, long index0, short fieldValue) {
-        ISOgain$ELEM_HANDLE.set(struct, 0L, index0, fieldValue);
+        ISOgain$ELEM_HANDLE.set(struct, ISOgain$OFFSET, index0, fieldValue);
     }
 
     /**

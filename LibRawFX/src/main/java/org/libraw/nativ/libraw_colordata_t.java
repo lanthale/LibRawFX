@@ -20,7 +20,7 @@ import static java.lang.foreign.MemoryLayout.PathElement.*;
  *     unsigned int black;
  *     unsigned int data_maximum;
  *     unsigned int maximum;
- *     long linear_max[4];
+ *     unsigned int linear_max[4];
  *     float fmaximum;
  *     float fnorm;
  *     ushort white[8][8];
@@ -65,8 +65,7 @@ public class libraw_colordata_t {
         libraw_h.C_INT.withName("black"),
         libraw_h.C_INT.withName("data_maximum"),
         libraw_h.C_INT.withName("maximum"),
-        MemoryLayout.paddingLayout(4),
-        MemoryLayout.sequenceLayout(4, libraw_h.C_LONG).withName("linear_max"),
+        MemoryLayout.sequenceLayout(4, libraw_h.C_INT).withName("linear_max"),
         libraw_h.C_FLOAT.withName("fmaximum"),
         libraw_h.C_FLOAT.withName("fnorm"),
         MemoryLayout.sequenceLayout(8, MemoryLayout.sequenceLayout(8, libraw_h.C_SHORT)).withName("white"),
@@ -85,19 +84,21 @@ public class libraw_colordata_t {
         MemoryLayout.sequenceLayout(64, libraw_h.C_CHAR).withName("ImageUniqueID"),
         MemoryLayout.sequenceLayout(17, libraw_h.C_CHAR).withName("RawDataUniqueID"),
         MemoryLayout.sequenceLayout(64, libraw_h.C_CHAR).withName("OriginalRawFileName"),
-        MemoryLayout.paddingLayout(3),
+        MemoryLayout.paddingLayout(7),
         libraw_h.C_POINTER.withName("profile"),
         libraw_h.C_INT.withName("profile_length"),
         MemoryLayout.sequenceLayout(8, libraw_h.C_INT).withName("black_stat"),
         MemoryLayout.sequenceLayout(2, libraw_dng_color_t.layout()).withName("dng_color"),
+        MemoryLayout.paddingLayout(4),
         libraw_dng_levels_t.layout().withName("dng_levels"),
         MemoryLayout.sequenceLayout(256, MemoryLayout.sequenceLayout(4, libraw_h.C_INT)).withName("WB_Coeffs"),
         MemoryLayout.sequenceLayout(64, MemoryLayout.sequenceLayout(5, libraw_h.C_FLOAT)).withName("WBCT_Coeffs"),
         libraw_h.C_INT.withName("as_shot_wb_applied"),
         MemoryLayout.sequenceLayout(2, libraw_P1_color_t.layout()).withName("P1_color"),
         libraw_h.C_INT.withName("raw_bps"),
-        libraw_h.C_INT.withName("ExifColorSpace")
-    ).withName("$anon$738:11");
+        libraw_h.C_INT.withName("ExifColorSpace"),
+        MemoryLayout.paddingLayout(4)
+    ).withName("$anon$780:11");
 
     /**
      * The layout of this struct
@@ -118,7 +119,7 @@ public class libraw_colordata_t {
         return curve$LAYOUT;
     }
 
-    private static final long curve$OFFSET = 0;
+    private static final long curve$OFFSET = $LAYOUT.byteOffset(groupElement("curve"));
 
     /**
      * Offset for field:
@@ -170,7 +171,7 @@ public class libraw_colordata_t {
      * }
      */
     public static short curve(MemorySegment struct, long index0) {
-        return (short)curve$ELEM_HANDLE.get(struct, 0L, index0);
+        return (short)curve$ELEM_HANDLE.get(struct, curve$OFFSET, index0);
     }
 
     /**
@@ -180,7 +181,7 @@ public class libraw_colordata_t {
      * }
      */
     public static void curve(MemorySegment struct, long index0, short fieldValue) {
-        curve$ELEM_HANDLE.set(struct, 0L, index0, fieldValue);
+        curve$ELEM_HANDLE.set(struct, curve$OFFSET, index0, fieldValue);
     }
 
     private static final SequenceLayout cblack$LAYOUT = (SequenceLayout)$LAYOUT.select(groupElement("cblack"));
@@ -195,7 +196,7 @@ public class libraw_colordata_t {
         return cblack$LAYOUT;
     }
 
-    private static final long cblack$OFFSET = 131072;
+    private static final long cblack$OFFSET = $LAYOUT.byteOffset(groupElement("cblack"));
 
     /**
      * Offset for field:
@@ -247,7 +248,7 @@ public class libraw_colordata_t {
      * }
      */
     public static int cblack(MemorySegment struct, long index0) {
-        return (int)cblack$ELEM_HANDLE.get(struct, 0L, index0);
+        return (int)cblack$ELEM_HANDLE.get(struct, cblack$OFFSET, index0);
     }
 
     /**
@@ -257,7 +258,7 @@ public class libraw_colordata_t {
      * }
      */
     public static void cblack(MemorySegment struct, long index0, int fieldValue) {
-        cblack$ELEM_HANDLE.set(struct, 0L, index0, fieldValue);
+        cblack$ELEM_HANDLE.set(struct, cblack$OFFSET, index0, fieldValue);
     }
 
     private static final OfInt black$LAYOUT = (OfInt)$LAYOUT.select(groupElement("black"));
@@ -272,7 +273,7 @@ public class libraw_colordata_t {
         return black$LAYOUT;
     }
 
-    private static final long black$OFFSET = 147488;
+    private static final long black$OFFSET = $LAYOUT.byteOffset(groupElement("black"));
 
     /**
      * Offset for field:
@@ -316,7 +317,7 @@ public class libraw_colordata_t {
         return data_maximum$LAYOUT;
     }
 
-    private static final long data_maximum$OFFSET = 147492;
+    private static final long data_maximum$OFFSET = $LAYOUT.byteOffset(groupElement("data_maximum"));
 
     /**
      * Offset for field:
@@ -360,7 +361,7 @@ public class libraw_colordata_t {
         return maximum$LAYOUT;
     }
 
-    private static final long maximum$OFFSET = 147496;
+    private static final long maximum$OFFSET = $LAYOUT.byteOffset(groupElement("maximum"));
 
     /**
      * Offset for field:
@@ -397,19 +398,19 @@ public class libraw_colordata_t {
     /**
      * Layout for field:
      * {@snippet lang=c :
-     * long linear_max[4]
+     * unsigned int linear_max[4]
      * }
      */
     public static final SequenceLayout linear_max$layout() {
         return linear_max$LAYOUT;
     }
 
-    private static final long linear_max$OFFSET = 147504;
+    private static final long linear_max$OFFSET = $LAYOUT.byteOffset(groupElement("linear_max"));
 
     /**
      * Offset for field:
      * {@snippet lang=c :
-     * long linear_max[4]
+     * unsigned int linear_max[4]
      * }
      */
     public static final long linear_max$offset() {
@@ -419,7 +420,7 @@ public class libraw_colordata_t {
     /**
      * Getter for field:
      * {@snippet lang=c :
-     * long linear_max[4]
+     * unsigned int linear_max[4]
      * }
      */
     public static MemorySegment linear_max(MemorySegment struct) {
@@ -429,7 +430,7 @@ public class libraw_colordata_t {
     /**
      * Setter for field:
      * {@snippet lang=c :
-     * long linear_max[4]
+     * unsigned int linear_max[4]
      * }
      */
     public static void linear_max(MemorySegment struct, MemorySegment fieldValue) {
@@ -441,7 +442,7 @@ public class libraw_colordata_t {
     /**
      * Dimensions for array field:
      * {@snippet lang=c :
-     * long linear_max[4]
+     * unsigned int linear_max[4]
      * }
      */
     public static long[] linear_max$dimensions() {
@@ -452,21 +453,21 @@ public class libraw_colordata_t {
     /**
      * Indexed getter for field:
      * {@snippet lang=c :
-     * long linear_max[4]
+     * unsigned int linear_max[4]
      * }
      */
-    public static long linear_max(MemorySegment struct, long index0) {
-        return (long)linear_max$ELEM_HANDLE.get(struct, 0L, index0);
+    public static int linear_max(MemorySegment struct, long index0) {
+        return (int)linear_max$ELEM_HANDLE.get(struct, linear_max$OFFSET, index0);
     }
 
     /**
      * Indexed setter for field:
      * {@snippet lang=c :
-     * long linear_max[4]
+     * unsigned int linear_max[4]
      * }
      */
-    public static void linear_max(MemorySegment struct, long index0, long fieldValue) {
-        linear_max$ELEM_HANDLE.set(struct, 0L, index0, fieldValue);
+    public static void linear_max(MemorySegment struct, long index0, int fieldValue) {
+        linear_max$ELEM_HANDLE.set(struct, linear_max$OFFSET, index0, fieldValue);
     }
 
     private static final OfFloat fmaximum$LAYOUT = (OfFloat)$LAYOUT.select(groupElement("fmaximum"));
@@ -481,7 +482,7 @@ public class libraw_colordata_t {
         return fmaximum$LAYOUT;
     }
 
-    private static final long fmaximum$OFFSET = 147536;
+    private static final long fmaximum$OFFSET = $LAYOUT.byteOffset(groupElement("fmaximum"));
 
     /**
      * Offset for field:
@@ -525,7 +526,7 @@ public class libraw_colordata_t {
         return fnorm$LAYOUT;
     }
 
-    private static final long fnorm$OFFSET = 147540;
+    private static final long fnorm$OFFSET = $LAYOUT.byteOffset(groupElement("fnorm"));
 
     /**
      * Offset for field:
@@ -569,7 +570,7 @@ public class libraw_colordata_t {
         return white$LAYOUT;
     }
 
-    private static final long white$OFFSET = 147544;
+    private static final long white$OFFSET = $LAYOUT.byteOffset(groupElement("white"));
 
     /**
      * Offset for field:
@@ -621,7 +622,7 @@ public class libraw_colordata_t {
      * }
      */
     public static short white(MemorySegment struct, long index0, long index1) {
-        return (short)white$ELEM_HANDLE.get(struct, 0L, index0, index1);
+        return (short)white$ELEM_HANDLE.get(struct, white$OFFSET, index0, index1);
     }
 
     /**
@@ -631,7 +632,7 @@ public class libraw_colordata_t {
      * }
      */
     public static void white(MemorySegment struct, long index0, long index1, short fieldValue) {
-        white$ELEM_HANDLE.set(struct, 0L, index0, index1, fieldValue);
+        white$ELEM_HANDLE.set(struct, white$OFFSET, index0, index1, fieldValue);
     }
 
     private static final SequenceLayout cam_mul$LAYOUT = (SequenceLayout)$LAYOUT.select(groupElement("cam_mul"));
@@ -646,7 +647,7 @@ public class libraw_colordata_t {
         return cam_mul$LAYOUT;
     }
 
-    private static final long cam_mul$OFFSET = 147672;
+    private static final long cam_mul$OFFSET = $LAYOUT.byteOffset(groupElement("cam_mul"));
 
     /**
      * Offset for field:
@@ -698,7 +699,7 @@ public class libraw_colordata_t {
      * }
      */
     public static float cam_mul(MemorySegment struct, long index0) {
-        return (float)cam_mul$ELEM_HANDLE.get(struct, 0L, index0);
+        return (float)cam_mul$ELEM_HANDLE.get(struct, cam_mul$OFFSET, index0);
     }
 
     /**
@@ -708,7 +709,7 @@ public class libraw_colordata_t {
      * }
      */
     public static void cam_mul(MemorySegment struct, long index0, float fieldValue) {
-        cam_mul$ELEM_HANDLE.set(struct, 0L, index0, fieldValue);
+        cam_mul$ELEM_HANDLE.set(struct, cam_mul$OFFSET, index0, fieldValue);
     }
 
     private static final SequenceLayout pre_mul$LAYOUT = (SequenceLayout)$LAYOUT.select(groupElement("pre_mul"));
@@ -723,7 +724,7 @@ public class libraw_colordata_t {
         return pre_mul$LAYOUT;
     }
 
-    private static final long pre_mul$OFFSET = 147688;
+    private static final long pre_mul$OFFSET = $LAYOUT.byteOffset(groupElement("pre_mul"));
 
     /**
      * Offset for field:
@@ -775,7 +776,7 @@ public class libraw_colordata_t {
      * }
      */
     public static float pre_mul(MemorySegment struct, long index0) {
-        return (float)pre_mul$ELEM_HANDLE.get(struct, 0L, index0);
+        return (float)pre_mul$ELEM_HANDLE.get(struct, pre_mul$OFFSET, index0);
     }
 
     /**
@@ -785,7 +786,7 @@ public class libraw_colordata_t {
      * }
      */
     public static void pre_mul(MemorySegment struct, long index0, float fieldValue) {
-        pre_mul$ELEM_HANDLE.set(struct, 0L, index0, fieldValue);
+        pre_mul$ELEM_HANDLE.set(struct, pre_mul$OFFSET, index0, fieldValue);
     }
 
     private static final SequenceLayout cmatrix$LAYOUT = (SequenceLayout)$LAYOUT.select(groupElement("cmatrix"));
@@ -800,7 +801,7 @@ public class libraw_colordata_t {
         return cmatrix$LAYOUT;
     }
 
-    private static final long cmatrix$OFFSET = 147704;
+    private static final long cmatrix$OFFSET = $LAYOUT.byteOffset(groupElement("cmatrix"));
 
     /**
      * Offset for field:
@@ -852,7 +853,7 @@ public class libraw_colordata_t {
      * }
      */
     public static float cmatrix(MemorySegment struct, long index0, long index1) {
-        return (float)cmatrix$ELEM_HANDLE.get(struct, 0L, index0, index1);
+        return (float)cmatrix$ELEM_HANDLE.get(struct, cmatrix$OFFSET, index0, index1);
     }
 
     /**
@@ -862,7 +863,7 @@ public class libraw_colordata_t {
      * }
      */
     public static void cmatrix(MemorySegment struct, long index0, long index1, float fieldValue) {
-        cmatrix$ELEM_HANDLE.set(struct, 0L, index0, index1, fieldValue);
+        cmatrix$ELEM_HANDLE.set(struct, cmatrix$OFFSET, index0, index1, fieldValue);
     }
 
     private static final SequenceLayout ccm$LAYOUT = (SequenceLayout)$LAYOUT.select(groupElement("ccm"));
@@ -877,7 +878,7 @@ public class libraw_colordata_t {
         return ccm$LAYOUT;
     }
 
-    private static final long ccm$OFFSET = 147752;
+    private static final long ccm$OFFSET = $LAYOUT.byteOffset(groupElement("ccm"));
 
     /**
      * Offset for field:
@@ -929,7 +930,7 @@ public class libraw_colordata_t {
      * }
      */
     public static float ccm(MemorySegment struct, long index0, long index1) {
-        return (float)ccm$ELEM_HANDLE.get(struct, 0L, index0, index1);
+        return (float)ccm$ELEM_HANDLE.get(struct, ccm$OFFSET, index0, index1);
     }
 
     /**
@@ -939,7 +940,7 @@ public class libraw_colordata_t {
      * }
      */
     public static void ccm(MemorySegment struct, long index0, long index1, float fieldValue) {
-        ccm$ELEM_HANDLE.set(struct, 0L, index0, index1, fieldValue);
+        ccm$ELEM_HANDLE.set(struct, ccm$OFFSET, index0, index1, fieldValue);
     }
 
     private static final SequenceLayout rgb_cam$LAYOUT = (SequenceLayout)$LAYOUT.select(groupElement("rgb_cam"));
@@ -954,7 +955,7 @@ public class libraw_colordata_t {
         return rgb_cam$LAYOUT;
     }
 
-    private static final long rgb_cam$OFFSET = 147800;
+    private static final long rgb_cam$OFFSET = $LAYOUT.byteOffset(groupElement("rgb_cam"));
 
     /**
      * Offset for field:
@@ -1006,7 +1007,7 @@ public class libraw_colordata_t {
      * }
      */
     public static float rgb_cam(MemorySegment struct, long index0, long index1) {
-        return (float)rgb_cam$ELEM_HANDLE.get(struct, 0L, index0, index1);
+        return (float)rgb_cam$ELEM_HANDLE.get(struct, rgb_cam$OFFSET, index0, index1);
     }
 
     /**
@@ -1016,7 +1017,7 @@ public class libraw_colordata_t {
      * }
      */
     public static void rgb_cam(MemorySegment struct, long index0, long index1, float fieldValue) {
-        rgb_cam$ELEM_HANDLE.set(struct, 0L, index0, index1, fieldValue);
+        rgb_cam$ELEM_HANDLE.set(struct, rgb_cam$OFFSET, index0, index1, fieldValue);
     }
 
     private static final SequenceLayout cam_xyz$LAYOUT = (SequenceLayout)$LAYOUT.select(groupElement("cam_xyz"));
@@ -1031,7 +1032,7 @@ public class libraw_colordata_t {
         return cam_xyz$LAYOUT;
     }
 
-    private static final long cam_xyz$OFFSET = 147848;
+    private static final long cam_xyz$OFFSET = $LAYOUT.byteOffset(groupElement("cam_xyz"));
 
     /**
      * Offset for field:
@@ -1083,7 +1084,7 @@ public class libraw_colordata_t {
      * }
      */
     public static float cam_xyz(MemorySegment struct, long index0, long index1) {
-        return (float)cam_xyz$ELEM_HANDLE.get(struct, 0L, index0, index1);
+        return (float)cam_xyz$ELEM_HANDLE.get(struct, cam_xyz$OFFSET, index0, index1);
     }
 
     /**
@@ -1093,7 +1094,7 @@ public class libraw_colordata_t {
      * }
      */
     public static void cam_xyz(MemorySegment struct, long index0, long index1, float fieldValue) {
-        cam_xyz$ELEM_HANDLE.set(struct, 0L, index0, index1, fieldValue);
+        cam_xyz$ELEM_HANDLE.set(struct, cam_xyz$OFFSET, index0, index1, fieldValue);
     }
 
     private static final GroupLayout phase_one_data$LAYOUT = (GroupLayout)$LAYOUT.select(groupElement("phase_one_data"));
@@ -1108,7 +1109,7 @@ public class libraw_colordata_t {
         return phase_one_data$LAYOUT;
     }
 
-    private static final long phase_one_data$OFFSET = 147896;
+    private static final long phase_one_data$OFFSET = $LAYOUT.byteOffset(groupElement("phase_one_data"));
 
     /**
      * Offset for field:
@@ -1152,7 +1153,7 @@ public class libraw_colordata_t {
         return flash_used$LAYOUT;
     }
 
-    private static final long flash_used$OFFSET = 147932;
+    private static final long flash_used$OFFSET = $LAYOUT.byteOffset(groupElement("flash_used"));
 
     /**
      * Offset for field:
@@ -1196,7 +1197,7 @@ public class libraw_colordata_t {
         return canon_ev$LAYOUT;
     }
 
-    private static final long canon_ev$OFFSET = 147936;
+    private static final long canon_ev$OFFSET = $LAYOUT.byteOffset(groupElement("canon_ev"));
 
     /**
      * Offset for field:
@@ -1240,7 +1241,7 @@ public class libraw_colordata_t {
         return model2$LAYOUT;
     }
 
-    private static final long model2$OFFSET = 147940;
+    private static final long model2$OFFSET = $LAYOUT.byteOffset(groupElement("model2"));
 
     /**
      * Offset for field:
@@ -1292,7 +1293,7 @@ public class libraw_colordata_t {
      * }
      */
     public static byte model2(MemorySegment struct, long index0) {
-        return (byte)model2$ELEM_HANDLE.get(struct, 0L, index0);
+        return (byte)model2$ELEM_HANDLE.get(struct, model2$OFFSET, index0);
     }
 
     /**
@@ -1302,7 +1303,7 @@ public class libraw_colordata_t {
      * }
      */
     public static void model2(MemorySegment struct, long index0, byte fieldValue) {
-        model2$ELEM_HANDLE.set(struct, 0L, index0, fieldValue);
+        model2$ELEM_HANDLE.set(struct, model2$OFFSET, index0, fieldValue);
     }
 
     private static final SequenceLayout UniqueCameraModel$LAYOUT = (SequenceLayout)$LAYOUT.select(groupElement("UniqueCameraModel"));
@@ -1317,7 +1318,7 @@ public class libraw_colordata_t {
         return UniqueCameraModel$LAYOUT;
     }
 
-    private static final long UniqueCameraModel$OFFSET = 148004;
+    private static final long UniqueCameraModel$OFFSET = $LAYOUT.byteOffset(groupElement("UniqueCameraModel"));
 
     /**
      * Offset for field:
@@ -1369,7 +1370,7 @@ public class libraw_colordata_t {
      * }
      */
     public static byte UniqueCameraModel(MemorySegment struct, long index0) {
-        return (byte)UniqueCameraModel$ELEM_HANDLE.get(struct, 0L, index0);
+        return (byte)UniqueCameraModel$ELEM_HANDLE.get(struct, UniqueCameraModel$OFFSET, index0);
     }
 
     /**
@@ -1379,7 +1380,7 @@ public class libraw_colordata_t {
      * }
      */
     public static void UniqueCameraModel(MemorySegment struct, long index0, byte fieldValue) {
-        UniqueCameraModel$ELEM_HANDLE.set(struct, 0L, index0, fieldValue);
+        UniqueCameraModel$ELEM_HANDLE.set(struct, UniqueCameraModel$OFFSET, index0, fieldValue);
     }
 
     private static final SequenceLayout LocalizedCameraModel$LAYOUT = (SequenceLayout)$LAYOUT.select(groupElement("LocalizedCameraModel"));
@@ -1394,7 +1395,7 @@ public class libraw_colordata_t {
         return LocalizedCameraModel$LAYOUT;
     }
 
-    private static final long LocalizedCameraModel$OFFSET = 148068;
+    private static final long LocalizedCameraModel$OFFSET = $LAYOUT.byteOffset(groupElement("LocalizedCameraModel"));
 
     /**
      * Offset for field:
@@ -1446,7 +1447,7 @@ public class libraw_colordata_t {
      * }
      */
     public static byte LocalizedCameraModel(MemorySegment struct, long index0) {
-        return (byte)LocalizedCameraModel$ELEM_HANDLE.get(struct, 0L, index0);
+        return (byte)LocalizedCameraModel$ELEM_HANDLE.get(struct, LocalizedCameraModel$OFFSET, index0);
     }
 
     /**
@@ -1456,7 +1457,7 @@ public class libraw_colordata_t {
      * }
      */
     public static void LocalizedCameraModel(MemorySegment struct, long index0, byte fieldValue) {
-        LocalizedCameraModel$ELEM_HANDLE.set(struct, 0L, index0, fieldValue);
+        LocalizedCameraModel$ELEM_HANDLE.set(struct, LocalizedCameraModel$OFFSET, index0, fieldValue);
     }
 
     private static final SequenceLayout ImageUniqueID$LAYOUT = (SequenceLayout)$LAYOUT.select(groupElement("ImageUniqueID"));
@@ -1471,7 +1472,7 @@ public class libraw_colordata_t {
         return ImageUniqueID$LAYOUT;
     }
 
-    private static final long ImageUniqueID$OFFSET = 148132;
+    private static final long ImageUniqueID$OFFSET = $LAYOUT.byteOffset(groupElement("ImageUniqueID"));
 
     /**
      * Offset for field:
@@ -1523,7 +1524,7 @@ public class libraw_colordata_t {
      * }
      */
     public static byte ImageUniqueID(MemorySegment struct, long index0) {
-        return (byte)ImageUniqueID$ELEM_HANDLE.get(struct, 0L, index0);
+        return (byte)ImageUniqueID$ELEM_HANDLE.get(struct, ImageUniqueID$OFFSET, index0);
     }
 
     /**
@@ -1533,7 +1534,7 @@ public class libraw_colordata_t {
      * }
      */
     public static void ImageUniqueID(MemorySegment struct, long index0, byte fieldValue) {
-        ImageUniqueID$ELEM_HANDLE.set(struct, 0L, index0, fieldValue);
+        ImageUniqueID$ELEM_HANDLE.set(struct, ImageUniqueID$OFFSET, index0, fieldValue);
     }
 
     private static final SequenceLayout RawDataUniqueID$LAYOUT = (SequenceLayout)$LAYOUT.select(groupElement("RawDataUniqueID"));
@@ -1548,7 +1549,7 @@ public class libraw_colordata_t {
         return RawDataUniqueID$LAYOUT;
     }
 
-    private static final long RawDataUniqueID$OFFSET = 148196;
+    private static final long RawDataUniqueID$OFFSET = $LAYOUT.byteOffset(groupElement("RawDataUniqueID"));
 
     /**
      * Offset for field:
@@ -1600,7 +1601,7 @@ public class libraw_colordata_t {
      * }
      */
     public static byte RawDataUniqueID(MemorySegment struct, long index0) {
-        return (byte)RawDataUniqueID$ELEM_HANDLE.get(struct, 0L, index0);
+        return (byte)RawDataUniqueID$ELEM_HANDLE.get(struct, RawDataUniqueID$OFFSET, index0);
     }
 
     /**
@@ -1610,7 +1611,7 @@ public class libraw_colordata_t {
      * }
      */
     public static void RawDataUniqueID(MemorySegment struct, long index0, byte fieldValue) {
-        RawDataUniqueID$ELEM_HANDLE.set(struct, 0L, index0, fieldValue);
+        RawDataUniqueID$ELEM_HANDLE.set(struct, RawDataUniqueID$OFFSET, index0, fieldValue);
     }
 
     private static final SequenceLayout OriginalRawFileName$LAYOUT = (SequenceLayout)$LAYOUT.select(groupElement("OriginalRawFileName"));
@@ -1625,7 +1626,7 @@ public class libraw_colordata_t {
         return OriginalRawFileName$LAYOUT;
     }
 
-    private static final long OriginalRawFileName$OFFSET = 148213;
+    private static final long OriginalRawFileName$OFFSET = $LAYOUT.byteOffset(groupElement("OriginalRawFileName"));
 
     /**
      * Offset for field:
@@ -1677,7 +1678,7 @@ public class libraw_colordata_t {
      * }
      */
     public static byte OriginalRawFileName(MemorySegment struct, long index0) {
-        return (byte)OriginalRawFileName$ELEM_HANDLE.get(struct, 0L, index0);
+        return (byte)OriginalRawFileName$ELEM_HANDLE.get(struct, OriginalRawFileName$OFFSET, index0);
     }
 
     /**
@@ -1687,7 +1688,7 @@ public class libraw_colordata_t {
      * }
      */
     public static void OriginalRawFileName(MemorySegment struct, long index0, byte fieldValue) {
-        OriginalRawFileName$ELEM_HANDLE.set(struct, 0L, index0, fieldValue);
+        OriginalRawFileName$ELEM_HANDLE.set(struct, OriginalRawFileName$OFFSET, index0, fieldValue);
     }
 
     private static final AddressLayout profile$LAYOUT = (AddressLayout)$LAYOUT.select(groupElement("profile"));
@@ -1702,7 +1703,7 @@ public class libraw_colordata_t {
         return profile$LAYOUT;
     }
 
-    private static final long profile$OFFSET = 148280;
+    private static final long profile$OFFSET = $LAYOUT.byteOffset(groupElement("profile"));
 
     /**
      * Offset for field:
@@ -1746,7 +1747,7 @@ public class libraw_colordata_t {
         return profile_length$LAYOUT;
     }
 
-    private static final long profile_length$OFFSET = 148288;
+    private static final long profile_length$OFFSET = $LAYOUT.byteOffset(groupElement("profile_length"));
 
     /**
      * Offset for field:
@@ -1790,7 +1791,7 @@ public class libraw_colordata_t {
         return black_stat$LAYOUT;
     }
 
-    private static final long black_stat$OFFSET = 148292;
+    private static final long black_stat$OFFSET = $LAYOUT.byteOffset(groupElement("black_stat"));
 
     /**
      * Offset for field:
@@ -1842,7 +1843,7 @@ public class libraw_colordata_t {
      * }
      */
     public static int black_stat(MemorySegment struct, long index0) {
-        return (int)black_stat$ELEM_HANDLE.get(struct, 0L, index0);
+        return (int)black_stat$ELEM_HANDLE.get(struct, black_stat$OFFSET, index0);
     }
 
     /**
@@ -1852,7 +1853,7 @@ public class libraw_colordata_t {
      * }
      */
     public static void black_stat(MemorySegment struct, long index0, int fieldValue) {
-        black_stat$ELEM_HANDLE.set(struct, 0L, index0, fieldValue);
+        black_stat$ELEM_HANDLE.set(struct, black_stat$OFFSET, index0, fieldValue);
     }
 
     private static final SequenceLayout dng_color$LAYOUT = (SequenceLayout)$LAYOUT.select(groupElement("dng_color"));
@@ -1867,7 +1868,7 @@ public class libraw_colordata_t {
         return dng_color$LAYOUT;
     }
 
-    private static final long dng_color$OFFSET = 148324;
+    private static final long dng_color$OFFSET = $LAYOUT.byteOffset(groupElement("dng_color"));
 
     /**
      * Offset for field:
@@ -1920,7 +1921,9 @@ public class libraw_colordata_t {
      */
     public static MemorySegment dng_color(MemorySegment struct, long index0) {
         try {
-            return (MemorySegment)dng_color$ELEM_HANDLE.invokeExact(struct, 0L, index0);
+            return (MemorySegment)dng_color$ELEM_HANDLE.invokeExact(struct, dng_color$OFFSET, index0);
+        } catch (Error | RuntimeException ex) {
+            throw ex;
         } catch (Throwable ex$) {
             throw new AssertionError("should not reach here", ex$);
         }
@@ -1948,7 +1951,7 @@ public class libraw_colordata_t {
         return dng_levels$LAYOUT;
     }
 
-    private static final long dng_levels$OFFSET = 148660;
+    private static final long dng_levels$OFFSET = $LAYOUT.byteOffset(groupElement("dng_levels"));
 
     /**
      * Offset for field:
@@ -1992,7 +1995,7 @@ public class libraw_colordata_t {
         return WB_Coeffs$LAYOUT;
     }
 
-    private static final long WB_Coeffs$OFFSET = 181588;
+    private static final long WB_Coeffs$OFFSET = $LAYOUT.byteOffset(groupElement("WB_Coeffs"));
 
     /**
      * Offset for field:
@@ -2044,7 +2047,7 @@ public class libraw_colordata_t {
      * }
      */
     public static int WB_Coeffs(MemorySegment struct, long index0, long index1) {
-        return (int)WB_Coeffs$ELEM_HANDLE.get(struct, 0L, index0, index1);
+        return (int)WB_Coeffs$ELEM_HANDLE.get(struct, WB_Coeffs$OFFSET, index0, index1);
     }
 
     /**
@@ -2054,7 +2057,7 @@ public class libraw_colordata_t {
      * }
      */
     public static void WB_Coeffs(MemorySegment struct, long index0, long index1, int fieldValue) {
-        WB_Coeffs$ELEM_HANDLE.set(struct, 0L, index0, index1, fieldValue);
+        WB_Coeffs$ELEM_HANDLE.set(struct, WB_Coeffs$OFFSET, index0, index1, fieldValue);
     }
 
     private static final SequenceLayout WBCT_Coeffs$LAYOUT = (SequenceLayout)$LAYOUT.select(groupElement("WBCT_Coeffs"));
@@ -2069,7 +2072,7 @@ public class libraw_colordata_t {
         return WBCT_Coeffs$LAYOUT;
     }
 
-    private static final long WBCT_Coeffs$OFFSET = 185684;
+    private static final long WBCT_Coeffs$OFFSET = $LAYOUT.byteOffset(groupElement("WBCT_Coeffs"));
 
     /**
      * Offset for field:
@@ -2121,7 +2124,7 @@ public class libraw_colordata_t {
      * }
      */
     public static float WBCT_Coeffs(MemorySegment struct, long index0, long index1) {
-        return (float)WBCT_Coeffs$ELEM_HANDLE.get(struct, 0L, index0, index1);
+        return (float)WBCT_Coeffs$ELEM_HANDLE.get(struct, WBCT_Coeffs$OFFSET, index0, index1);
     }
 
     /**
@@ -2131,7 +2134,7 @@ public class libraw_colordata_t {
      * }
      */
     public static void WBCT_Coeffs(MemorySegment struct, long index0, long index1, float fieldValue) {
-        WBCT_Coeffs$ELEM_HANDLE.set(struct, 0L, index0, index1, fieldValue);
+        WBCT_Coeffs$ELEM_HANDLE.set(struct, WBCT_Coeffs$OFFSET, index0, index1, fieldValue);
     }
 
     private static final OfInt as_shot_wb_applied$LAYOUT = (OfInt)$LAYOUT.select(groupElement("as_shot_wb_applied"));
@@ -2146,7 +2149,7 @@ public class libraw_colordata_t {
         return as_shot_wb_applied$LAYOUT;
     }
 
-    private static final long as_shot_wb_applied$OFFSET = 186964;
+    private static final long as_shot_wb_applied$OFFSET = $LAYOUT.byteOffset(groupElement("as_shot_wb_applied"));
 
     /**
      * Offset for field:
@@ -2190,7 +2193,7 @@ public class libraw_colordata_t {
         return P1_color$LAYOUT;
     }
 
-    private static final long P1_color$OFFSET = 186968;
+    private static final long P1_color$OFFSET = $LAYOUT.byteOffset(groupElement("P1_color"));
 
     /**
      * Offset for field:
@@ -2243,7 +2246,9 @@ public class libraw_colordata_t {
      */
     public static MemorySegment P1_color(MemorySegment struct, long index0) {
         try {
-            return (MemorySegment)P1_color$ELEM_HANDLE.invokeExact(struct, 0L, index0);
+            return (MemorySegment)P1_color$ELEM_HANDLE.invokeExact(struct, P1_color$OFFSET, index0);
+        } catch (Error | RuntimeException ex) {
+            throw ex;
         } catch (Throwable ex$) {
             throw new AssertionError("should not reach here", ex$);
         }
@@ -2271,7 +2276,7 @@ public class libraw_colordata_t {
         return raw_bps$LAYOUT;
     }
 
-    private static final long raw_bps$OFFSET = 187040;
+    private static final long raw_bps$OFFSET = $LAYOUT.byteOffset(groupElement("raw_bps"));
 
     /**
      * Offset for field:
@@ -2315,7 +2320,7 @@ public class libraw_colordata_t {
         return ExifColorSpace$LAYOUT;
     }
 
-    private static final long ExifColorSpace$OFFSET = 187044;
+    private static final long ExifColorSpace$OFFSET = $LAYOUT.byteOffset(groupElement("ExifColorSpace"));
 
     /**
      * Offset for field:

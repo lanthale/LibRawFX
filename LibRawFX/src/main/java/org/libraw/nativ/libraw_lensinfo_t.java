@@ -52,7 +52,7 @@ public class libraw_lensinfo_t {
         libraw_nikonlens_t.layout().withName("nikon"),
         libraw_dnglens_t.layout().withName("dng"),
         libraw_makernotes_lens_t.layout().withName("makernotes")
-    ).withName("$anon$1018:11");
+    ).withName("$anon$1061:11");
 
     /**
      * The layout of this struct
@@ -73,7 +73,7 @@ public class libraw_lensinfo_t {
         return MinFocal$LAYOUT;
     }
 
-    private static final long MinFocal$OFFSET = 0;
+    private static final long MinFocal$OFFSET = $LAYOUT.byteOffset(groupElement("MinFocal"));
 
     /**
      * Offset for field:
@@ -117,7 +117,7 @@ public class libraw_lensinfo_t {
         return MaxFocal$LAYOUT;
     }
 
-    private static final long MaxFocal$OFFSET = 4;
+    private static final long MaxFocal$OFFSET = $LAYOUT.byteOffset(groupElement("MaxFocal"));
 
     /**
      * Offset for field:
@@ -161,7 +161,7 @@ public class libraw_lensinfo_t {
         return MaxAp4MinFocal$LAYOUT;
     }
 
-    private static final long MaxAp4MinFocal$OFFSET = 8;
+    private static final long MaxAp4MinFocal$OFFSET = $LAYOUT.byteOffset(groupElement("MaxAp4MinFocal"));
 
     /**
      * Offset for field:
@@ -205,7 +205,7 @@ public class libraw_lensinfo_t {
         return MaxAp4MaxFocal$LAYOUT;
     }
 
-    private static final long MaxAp4MaxFocal$OFFSET = 12;
+    private static final long MaxAp4MaxFocal$OFFSET = $LAYOUT.byteOffset(groupElement("MaxAp4MaxFocal"));
 
     /**
      * Offset for field:
@@ -249,7 +249,7 @@ public class libraw_lensinfo_t {
         return EXIF_MaxAp$LAYOUT;
     }
 
-    private static final long EXIF_MaxAp$OFFSET = 16;
+    private static final long EXIF_MaxAp$OFFSET = $LAYOUT.byteOffset(groupElement("EXIF_MaxAp"));
 
     /**
      * Offset for field:
@@ -293,7 +293,7 @@ public class libraw_lensinfo_t {
         return LensMake$LAYOUT;
     }
 
-    private static final long LensMake$OFFSET = 20;
+    private static final long LensMake$OFFSET = $LAYOUT.byteOffset(groupElement("LensMake"));
 
     /**
      * Offset for field:
@@ -345,7 +345,7 @@ public class libraw_lensinfo_t {
      * }
      */
     public static byte LensMake(MemorySegment struct, long index0) {
-        return (byte)LensMake$ELEM_HANDLE.get(struct, 0L, index0);
+        return (byte)LensMake$ELEM_HANDLE.get(struct, LensMake$OFFSET, index0);
     }
 
     /**
@@ -355,7 +355,7 @@ public class libraw_lensinfo_t {
      * }
      */
     public static void LensMake(MemorySegment struct, long index0, byte fieldValue) {
-        LensMake$ELEM_HANDLE.set(struct, 0L, index0, fieldValue);
+        LensMake$ELEM_HANDLE.set(struct, LensMake$OFFSET, index0, fieldValue);
     }
 
     private static final SequenceLayout Lens$LAYOUT = (SequenceLayout)$LAYOUT.select(groupElement("Lens"));
@@ -370,7 +370,7 @@ public class libraw_lensinfo_t {
         return Lens$LAYOUT;
     }
 
-    private static final long Lens$OFFSET = 148;
+    private static final long Lens$OFFSET = $LAYOUT.byteOffset(groupElement("Lens"));
 
     /**
      * Offset for field:
@@ -422,7 +422,7 @@ public class libraw_lensinfo_t {
      * }
      */
     public static byte Lens(MemorySegment struct, long index0) {
-        return (byte)Lens$ELEM_HANDLE.get(struct, 0L, index0);
+        return (byte)Lens$ELEM_HANDLE.get(struct, Lens$OFFSET, index0);
     }
 
     /**
@@ -432,7 +432,7 @@ public class libraw_lensinfo_t {
      * }
      */
     public static void Lens(MemorySegment struct, long index0, byte fieldValue) {
-        Lens$ELEM_HANDLE.set(struct, 0L, index0, fieldValue);
+        Lens$ELEM_HANDLE.set(struct, Lens$OFFSET, index0, fieldValue);
     }
 
     private static final SequenceLayout LensSerial$LAYOUT = (SequenceLayout)$LAYOUT.select(groupElement("LensSerial"));
@@ -447,7 +447,7 @@ public class libraw_lensinfo_t {
         return LensSerial$LAYOUT;
     }
 
-    private static final long LensSerial$OFFSET = 276;
+    private static final long LensSerial$OFFSET = $LAYOUT.byteOffset(groupElement("LensSerial"));
 
     /**
      * Offset for field:
@@ -499,7 +499,7 @@ public class libraw_lensinfo_t {
      * }
      */
     public static byte LensSerial(MemorySegment struct, long index0) {
-        return (byte)LensSerial$ELEM_HANDLE.get(struct, 0L, index0);
+        return (byte)LensSerial$ELEM_HANDLE.get(struct, LensSerial$OFFSET, index0);
     }
 
     /**
@@ -509,7 +509,7 @@ public class libraw_lensinfo_t {
      * }
      */
     public static void LensSerial(MemorySegment struct, long index0, byte fieldValue) {
-        LensSerial$ELEM_HANDLE.set(struct, 0L, index0, fieldValue);
+        LensSerial$ELEM_HANDLE.set(struct, LensSerial$OFFSET, index0, fieldValue);
     }
 
     private static final SequenceLayout InternalLensSerial$LAYOUT = (SequenceLayout)$LAYOUT.select(groupElement("InternalLensSerial"));
@@ -524,7 +524,7 @@ public class libraw_lensinfo_t {
         return InternalLensSerial$LAYOUT;
     }
 
-    private static final long InternalLensSerial$OFFSET = 404;
+    private static final long InternalLensSerial$OFFSET = $LAYOUT.byteOffset(groupElement("InternalLensSerial"));
 
     /**
      * Offset for field:
@@ -576,7 +576,7 @@ public class libraw_lensinfo_t {
      * }
      */
     public static byte InternalLensSerial(MemorySegment struct, long index0) {
-        return (byte)InternalLensSerial$ELEM_HANDLE.get(struct, 0L, index0);
+        return (byte)InternalLensSerial$ELEM_HANDLE.get(struct, InternalLensSerial$OFFSET, index0);
     }
 
     /**
@@ -586,7 +586,7 @@ public class libraw_lensinfo_t {
      * }
      */
     public static void InternalLensSerial(MemorySegment struct, long index0, byte fieldValue) {
-        InternalLensSerial$ELEM_HANDLE.set(struct, 0L, index0, fieldValue);
+        InternalLensSerial$ELEM_HANDLE.set(struct, InternalLensSerial$OFFSET, index0, fieldValue);
     }
 
     private static final OfShort FocalLengthIn35mmFormat$LAYOUT = (OfShort)$LAYOUT.select(groupElement("FocalLengthIn35mmFormat"));
@@ -601,7 +601,7 @@ public class libraw_lensinfo_t {
         return FocalLengthIn35mmFormat$LAYOUT;
     }
 
-    private static final long FocalLengthIn35mmFormat$OFFSET = 532;
+    private static final long FocalLengthIn35mmFormat$OFFSET = $LAYOUT.byteOffset(groupElement("FocalLengthIn35mmFormat"));
 
     /**
      * Offset for field:
@@ -645,7 +645,7 @@ public class libraw_lensinfo_t {
         return nikon$LAYOUT;
     }
 
-    private static final long nikon$OFFSET = 536;
+    private static final long nikon$OFFSET = $LAYOUT.byteOffset(groupElement("nikon"));
 
     /**
      * Offset for field:
@@ -689,7 +689,7 @@ public class libraw_lensinfo_t {
         return dng$LAYOUT;
     }
 
-    private static final long dng$OFFSET = 544;
+    private static final long dng$OFFSET = $LAYOUT.byteOffset(groupElement("dng"));
 
     /**
      * Offset for field:
@@ -733,7 +733,7 @@ public class libraw_lensinfo_t {
         return makernotes$LAYOUT;
     }
 
-    private static final long makernotes$OFFSET = 560;
+    private static final long makernotes$OFFSET = $LAYOUT.byteOffset(groupElement("makernotes"));
 
     /**
      * Offset for field:

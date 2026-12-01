@@ -51,7 +51,7 @@ public class decode {
         return branch$LAYOUT;
     }
 
-    private static final long branch$OFFSET = 0;
+    private static final long branch$OFFSET = $LAYOUT.byteOffset(groupElement("branch"));
 
     /**
      * Offset for field:
@@ -103,7 +103,7 @@ public class decode {
      * }
      */
     public static MemorySegment branch(MemorySegment struct, long index0) {
-        return (MemorySegment)branch$ELEM_HANDLE.get(struct, 0L, index0);
+        return (MemorySegment)branch$ELEM_HANDLE.get(struct, branch$OFFSET, index0);
     }
 
     /**
@@ -113,7 +113,7 @@ public class decode {
      * }
      */
     public static void branch(MemorySegment struct, long index0, MemorySegment fieldValue) {
-        branch$ELEM_HANDLE.set(struct, 0L, index0, fieldValue);
+        branch$ELEM_HANDLE.set(struct, branch$OFFSET, index0, fieldValue);
     }
 
     private static final OfInt leaf$LAYOUT = (OfInt)$LAYOUT.select(groupElement("leaf"));
@@ -128,7 +128,7 @@ public class decode {
         return leaf$LAYOUT;
     }
 
-    private static final long leaf$OFFSET = 16;
+    private static final long leaf$OFFSET = $LAYOUT.byteOffset(groupElement("leaf"));
 
     /**
      * Offset for field:

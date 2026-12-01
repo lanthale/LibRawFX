@@ -58,7 +58,7 @@ public class libraw_data_t {
         libraw_thumbnail_list_t.layout().withName("thumbs_list"),
         libraw_rawdata_t.layout().withName("rawdata"),
         libraw_h.C_POINTER.withName("parent_class")
-    ).withName("$anon$1070:11");
+    ).withName("$anon$1113:11");
 
     /**
      * The layout of this struct
@@ -79,7 +79,7 @@ public class libraw_data_t {
         return image$LAYOUT;
     }
 
-    private static final long image$OFFSET = 0;
+    private static final long image$OFFSET = $LAYOUT.byteOffset(groupElement("image"));
 
     /**
      * Offset for field:
@@ -123,7 +123,7 @@ public class libraw_data_t {
         return sizes$LAYOUT;
     }
 
-    private static final long sizes$OFFSET = 8;
+    private static final long sizes$OFFSET = $LAYOUT.byteOffset(groupElement("sizes"));
 
     /**
      * Offset for field:
@@ -167,7 +167,7 @@ public class libraw_data_t {
         return idata$LAYOUT;
     }
 
-    private static final long idata$OFFSET = 192;
+    private static final long idata$OFFSET = $LAYOUT.byteOffset(groupElement("idata"));
 
     /**
      * Offset for field:
@@ -211,7 +211,7 @@ public class libraw_data_t {
         return lens$LAYOUT;
     }
 
-    private static final long lens$OFFSET = 632;
+    private static final long lens$OFFSET = $LAYOUT.byteOffset(groupElement("lens"));
 
     /**
      * Offset for field:
@@ -255,7 +255,7 @@ public class libraw_data_t {
         return makernotes$LAYOUT;
     }
 
-    private static final long makernotes$OFFSET = 1928;
+    private static final long makernotes$OFFSET = $LAYOUT.byteOffset(groupElement("makernotes"));
 
     /**
      * Offset for field:
@@ -299,7 +299,7 @@ public class libraw_data_t {
         return shootinginfo$LAYOUT;
     }
 
-    private static final long shootinginfo$OFFSET = 4880;
+    private static final long shootinginfo$OFFSET = $LAYOUT.byteOffset(groupElement("shootinginfo"));
 
     /**
      * Offset for field:
@@ -343,7 +343,7 @@ public class libraw_data_t {
         return params$LAYOUT;
     }
 
-    private static final long params$OFFSET = 5024;
+    private static final long params$OFFSET = $LAYOUT.byteOffset(groupElement("params"));
 
     /**
      * Offset for field:
@@ -387,7 +387,7 @@ public class libraw_data_t {
         return rawparams$LAYOUT;
     }
 
-    private static final long rawparams$OFFSET = 5328;
+    private static final long rawparams$OFFSET = $LAYOUT.byteOffset(groupElement("rawparams"));
 
     /**
      * Offset for field:
@@ -431,7 +431,7 @@ public class libraw_data_t {
         return progress_flags$LAYOUT;
     }
 
-    private static final long progress_flags$OFFSET = 5376;
+    private static final long progress_flags$OFFSET = $LAYOUT.byteOffset(groupElement("progress_flags"));
 
     /**
      * Offset for field:
@@ -475,7 +475,7 @@ public class libraw_data_t {
         return process_warnings$LAYOUT;
     }
 
-    private static final long process_warnings$OFFSET = 5380;
+    private static final long process_warnings$OFFSET = $LAYOUT.byteOffset(groupElement("process_warnings"));
 
     /**
      * Offset for field:
@@ -519,7 +519,7 @@ public class libraw_data_t {
         return color$LAYOUT;
     }
 
-    private static final long color$OFFSET = 5384;
+    private static final long color$OFFSET = $LAYOUT.byteOffset(groupElement("color"));
 
     /**
      * Offset for field:
@@ -563,7 +563,7 @@ public class libraw_data_t {
         return other$LAYOUT;
     }
 
-    private static final long other$OFFSET = 192432;
+    private static final long other$OFFSET = $LAYOUT.byteOffset(groupElement("other"));
 
     /**
      * Offset for field:
@@ -607,7 +607,7 @@ public class libraw_data_t {
         return thumbnail$LAYOUT;
     }
 
-    private static final long thumbnail$OFFSET = 193232;
+    private static final long thumbnail$OFFSET = $LAYOUT.byteOffset(groupElement("thumbnail"));
 
     /**
      * Offset for field:
@@ -651,7 +651,7 @@ public class libraw_data_t {
         return thumbs_list$LAYOUT;
     }
 
-    private static final long thumbs_list$OFFSET = 193256;
+    private static final long thumbs_list$OFFSET = $LAYOUT.byteOffset(groupElement("thumbs_list"));
 
     /**
      * Offset for field:
@@ -695,7 +695,7 @@ public class libraw_data_t {
         return rawdata$LAYOUT;
     }
 
-    private static final long rawdata$OFFSET = 193520;
+    private static final long rawdata$OFFSET = $LAYOUT.byteOffset(groupElement("rawdata"));
 
     /**
      * Offset for field:
@@ -739,7 +739,7 @@ public class libraw_data_t {
         return parent_class$LAYOUT;
     }
 
-    private static final long parent_class$OFFSET = 381280;
+    private static final long parent_class$OFFSET = $LAYOUT.byteOffset(groupElement("parent_class"));
 
     /**
      * Offset for field:

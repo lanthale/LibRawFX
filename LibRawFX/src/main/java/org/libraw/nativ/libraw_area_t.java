@@ -33,7 +33,7 @@ public class libraw_area_t {
         libraw_h.C_SHORT.withName("l"),
         libraw_h.C_SHORT.withName("b"),
         libraw_h.C_SHORT.withName("r")
-    ).withName("$anon$217:10");
+    ).withName("$anon$227:10");
 
     /**
      * The layout of this struct
@@ -54,7 +54,7 @@ public class libraw_area_t {
         return t$LAYOUT;
     }
 
-    private static final long t$OFFSET = 0;
+    private static final long t$OFFSET = $LAYOUT.byteOffset(groupElement("t"));
 
     /**
      * Offset for field:
@@ -98,7 +98,7 @@ public class libraw_area_t {
         return l$LAYOUT;
     }
 
-    private static final long l$OFFSET = 2;
+    private static final long l$OFFSET = $LAYOUT.byteOffset(groupElement("l"));
 
     /**
      * Offset for field:
@@ -142,7 +142,7 @@ public class libraw_area_t {
         return b$LAYOUT;
     }
 
-    private static final long b$OFFSET = 4;
+    private static final long b$OFFSET = $LAYOUT.byteOffset(groupElement("b"));
 
     /**
      * Offset for field:
@@ -186,7 +186,7 @@ public class libraw_area_t {
         return r$LAYOUT;
     }
 
-    private static final long r$OFFSET = 6;
+    private static final long r$OFFSET = $LAYOUT.byteOffset(groupElement("r"));
 
     /**
      * Offset for field:

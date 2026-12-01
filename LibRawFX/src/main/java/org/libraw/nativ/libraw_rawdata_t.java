@@ -51,7 +51,7 @@ public class libraw_rawdata_t {
         libraw_image_sizes_t.layout().withName("sizes"),
         libraw_internal_output_params_t.layout().withName("ioparams"),
         libraw_colordata_t.layout().withName("color")
-    ).withName("$anon$950:11");
+    ).withName("$anon$993:11");
 
     /**
      * The layout of this struct
@@ -72,7 +72,7 @@ public class libraw_rawdata_t {
         return raw_alloc$LAYOUT;
     }
 
-    private static final long raw_alloc$OFFSET = 0;
+    private static final long raw_alloc$OFFSET = $LAYOUT.byteOffset(groupElement("raw_alloc"));
 
     /**
      * Offset for field:
@@ -116,7 +116,7 @@ public class libraw_rawdata_t {
         return raw_image$LAYOUT;
     }
 
-    private static final long raw_image$OFFSET = 8;
+    private static final long raw_image$OFFSET = $LAYOUT.byteOffset(groupElement("raw_image"));
 
     /**
      * Offset for field:
@@ -160,7 +160,7 @@ public class libraw_rawdata_t {
         return color4_image$LAYOUT;
     }
 
-    private static final long color4_image$OFFSET = 16;
+    private static final long color4_image$OFFSET = $LAYOUT.byteOffset(groupElement("color4_image"));
 
     /**
      * Offset for field:
@@ -204,7 +204,7 @@ public class libraw_rawdata_t {
         return color3_image$LAYOUT;
     }
 
-    private static final long color3_image$OFFSET = 24;
+    private static final long color3_image$OFFSET = $LAYOUT.byteOffset(groupElement("color3_image"));
 
     /**
      * Offset for field:
@@ -248,7 +248,7 @@ public class libraw_rawdata_t {
         return float_image$LAYOUT;
     }
 
-    private static final long float_image$OFFSET = 32;
+    private static final long float_image$OFFSET = $LAYOUT.byteOffset(groupElement("float_image"));
 
     /**
      * Offset for field:
@@ -292,7 +292,7 @@ public class libraw_rawdata_t {
         return float3_image$LAYOUT;
     }
 
-    private static final long float3_image$OFFSET = 40;
+    private static final long float3_image$OFFSET = $LAYOUT.byteOffset(groupElement("float3_image"));
 
     /**
      * Offset for field:
@@ -336,7 +336,7 @@ public class libraw_rawdata_t {
         return float4_image$LAYOUT;
     }
 
-    private static final long float4_image$OFFSET = 48;
+    private static final long float4_image$OFFSET = $LAYOUT.byteOffset(groupElement("float4_image"));
 
     /**
      * Offset for field:
@@ -380,7 +380,7 @@ public class libraw_rawdata_t {
         return ph1_cblack$LAYOUT;
     }
 
-    private static final long ph1_cblack$OFFSET = 56;
+    private static final long ph1_cblack$OFFSET = $LAYOUT.byteOffset(groupElement("ph1_cblack"));
 
     /**
      * Offset for field:
@@ -424,7 +424,7 @@ public class libraw_rawdata_t {
         return ph1_rblack$LAYOUT;
     }
 
-    private static final long ph1_rblack$OFFSET = 64;
+    private static final long ph1_rblack$OFFSET = $LAYOUT.byteOffset(groupElement("ph1_rblack"));
 
     /**
      * Offset for field:
@@ -468,7 +468,7 @@ public class libraw_rawdata_t {
         return iparams$LAYOUT;
     }
 
-    private static final long iparams$OFFSET = 72;
+    private static final long iparams$OFFSET = $LAYOUT.byteOffset(groupElement("iparams"));
 
     /**
      * Offset for field:
@@ -512,7 +512,7 @@ public class libraw_rawdata_t {
         return sizes$LAYOUT;
     }
 
-    private static final long sizes$OFFSET = 512;
+    private static final long sizes$OFFSET = $LAYOUT.byteOffset(groupElement("sizes"));
 
     /**
      * Offset for field:
@@ -556,7 +556,7 @@ public class libraw_rawdata_t {
         return ioparams$LAYOUT;
     }
 
-    private static final long ioparams$OFFSET = 696;
+    private static final long ioparams$OFFSET = $LAYOUT.byteOffset(groupElement("ioparams"));
 
     /**
      * Offset for field:
@@ -600,7 +600,7 @@ public class libraw_rawdata_t {
         return color$LAYOUT;
     }
 
-    private static final long color$OFFSET = 712;
+    private static final long color$OFFSET = $LAYOUT.byteOffset(groupElement("color"));
 
     /**
      * Offset for field:

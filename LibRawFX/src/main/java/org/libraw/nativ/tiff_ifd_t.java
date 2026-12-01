@@ -20,19 +20,19 @@ import static java.lang.foreign.MemoryLayout.PathElement.*;
  *     int bps;
  *     int comp;
  *     int phint;
- *     int offset;
  *     int t_flip;
  *     int samples;
- *     int bytes;
  *     int extrasamples;
+ *     INT64 offset;
+ *     INT64 bytes;
  *     int t_tile_width;
  *     int t_tile_length;
  *     int sample_format;
  *     int predictor;
  *     int rows_per_strip;
- *     int *strip_offsets;
+ *     INT64 *strip_offsets;
  *     int strip_offsets_count;
- *     int *strip_byte_counts;
+ *     INT64 *strip_byte_counts;
  *     int strip_byte_counts_count;
  *     unsigned int t_filters;
  *     int t_vwidth;
@@ -62,11 +62,11 @@ public class tiff_ifd_t {
         libraw_h.C_INT.withName("bps"),
         libraw_h.C_INT.withName("comp"),
         libraw_h.C_INT.withName("phint"),
-        libraw_h.C_INT.withName("offset"),
         libraw_h.C_INT.withName("t_flip"),
         libraw_h.C_INT.withName("samples"),
-        libraw_h.C_INT.withName("bytes"),
         libraw_h.C_INT.withName("extrasamples"),
+        libraw_h.C_LONG_LONG.withName("offset"),
+        libraw_h.C_LONG_LONG.withName("bytes"),
         libraw_h.C_INT.withName("t_tile_width"),
         libraw_h.C_INT.withName("t_tile_length"),
         libraw_h.C_INT.withName("sample_format"),
@@ -89,8 +89,10 @@ public class tiff_ifd_t {
         libraw_h.C_LONG_LONG.withName("lineartable_offset"),
         libraw_h.C_INT.withName("lineartable_len"),
         MemoryLayout.sequenceLayout(2, libraw_dng_color_t.layout()).withName("dng_color"),
+        MemoryLayout.paddingLayout(4),
         libraw_dng_levels_t.layout().withName("dng_levels"),
-        libraw_h.C_INT.withName("newsubfiletype")
+        libraw_h.C_INT.withName("newsubfiletype"),
+        MemoryLayout.paddingLayout(4)
     ).withName("tiff_ifd_t");
 
     /**
@@ -112,7 +114,7 @@ public class tiff_ifd_t {
         return t_width$LAYOUT;
     }
 
-    private static final long t_width$OFFSET = 0;
+    private static final long t_width$OFFSET = $LAYOUT.byteOffset(groupElement("t_width"));
 
     /**
      * Offset for field:
@@ -156,7 +158,7 @@ public class tiff_ifd_t {
         return t_height$LAYOUT;
     }
 
-    private static final long t_height$OFFSET = 4;
+    private static final long t_height$OFFSET = $LAYOUT.byteOffset(groupElement("t_height"));
 
     /**
      * Offset for field:
@@ -200,7 +202,7 @@ public class tiff_ifd_t {
         return bps$LAYOUT;
     }
 
-    private static final long bps$OFFSET = 8;
+    private static final long bps$OFFSET = $LAYOUT.byteOffset(groupElement("bps"));
 
     /**
      * Offset for field:
@@ -244,7 +246,7 @@ public class tiff_ifd_t {
         return comp$LAYOUT;
     }
 
-    private static final long comp$OFFSET = 12;
+    private static final long comp$OFFSET = $LAYOUT.byteOffset(groupElement("comp"));
 
     /**
      * Offset for field:
@@ -288,7 +290,7 @@ public class tiff_ifd_t {
         return phint$LAYOUT;
     }
 
-    private static final long phint$OFFSET = 16;
+    private static final long phint$OFFSET = $LAYOUT.byteOffset(groupElement("phint"));
 
     /**
      * Offset for field:
@@ -320,50 +322,6 @@ public class tiff_ifd_t {
         struct.set(phint$LAYOUT, phint$OFFSET, fieldValue);
     }
 
-    private static final OfInt offset$LAYOUT = (OfInt)$LAYOUT.select(groupElement("offset"));
-
-    /**
-     * Layout for field:
-     * {@snippet lang=c :
-     * int offset
-     * }
-     */
-    public static final OfInt offset$layout() {
-        return offset$LAYOUT;
-    }
-
-    private static final long offset$OFFSET = 20;
-
-    /**
-     * Offset for field:
-     * {@snippet lang=c :
-     * int offset
-     * }
-     */
-    public static final long offset$offset() {
-        return offset$OFFSET;
-    }
-
-    /**
-     * Getter for field:
-     * {@snippet lang=c :
-     * int offset
-     * }
-     */
-    public static int offset(MemorySegment struct) {
-        return struct.get(offset$LAYOUT, offset$OFFSET);
-    }
-
-    /**
-     * Setter for field:
-     * {@snippet lang=c :
-     * int offset
-     * }
-     */
-    public static void offset(MemorySegment struct, int fieldValue) {
-        struct.set(offset$LAYOUT, offset$OFFSET, fieldValue);
-    }
-
     private static final OfInt t_flip$LAYOUT = (OfInt)$LAYOUT.select(groupElement("t_flip"));
 
     /**
@@ -376,7 +334,7 @@ public class tiff_ifd_t {
         return t_flip$LAYOUT;
     }
 
-    private static final long t_flip$OFFSET = 24;
+    private static final long t_flip$OFFSET = $LAYOUT.byteOffset(groupElement("t_flip"));
 
     /**
      * Offset for field:
@@ -420,7 +378,7 @@ public class tiff_ifd_t {
         return samples$LAYOUT;
     }
 
-    private static final long samples$OFFSET = 28;
+    private static final long samples$OFFSET = $LAYOUT.byteOffset(groupElement("samples"));
 
     /**
      * Offset for field:
@@ -452,50 +410,6 @@ public class tiff_ifd_t {
         struct.set(samples$LAYOUT, samples$OFFSET, fieldValue);
     }
 
-    private static final OfInt bytes$LAYOUT = (OfInt)$LAYOUT.select(groupElement("bytes"));
-
-    /**
-     * Layout for field:
-     * {@snippet lang=c :
-     * int bytes
-     * }
-     */
-    public static final OfInt bytes$layout() {
-        return bytes$LAYOUT;
-    }
-
-    private static final long bytes$OFFSET = 32;
-
-    /**
-     * Offset for field:
-     * {@snippet lang=c :
-     * int bytes
-     * }
-     */
-    public static final long bytes$offset() {
-        return bytes$OFFSET;
-    }
-
-    /**
-     * Getter for field:
-     * {@snippet lang=c :
-     * int bytes
-     * }
-     */
-    public static int bytes(MemorySegment struct) {
-        return struct.get(bytes$LAYOUT, bytes$OFFSET);
-    }
-
-    /**
-     * Setter for field:
-     * {@snippet lang=c :
-     * int bytes
-     * }
-     */
-    public static void bytes(MemorySegment struct, int fieldValue) {
-        struct.set(bytes$LAYOUT, bytes$OFFSET, fieldValue);
-    }
-
     private static final OfInt extrasamples$LAYOUT = (OfInt)$LAYOUT.select(groupElement("extrasamples"));
 
     /**
@@ -508,7 +422,7 @@ public class tiff_ifd_t {
         return extrasamples$LAYOUT;
     }
 
-    private static final long extrasamples$OFFSET = 36;
+    private static final long extrasamples$OFFSET = $LAYOUT.byteOffset(groupElement("extrasamples"));
 
     /**
      * Offset for field:
@@ -540,6 +454,94 @@ public class tiff_ifd_t {
         struct.set(extrasamples$LAYOUT, extrasamples$OFFSET, fieldValue);
     }
 
+    private static final OfLong offset$LAYOUT = (OfLong)$LAYOUT.select(groupElement("offset"));
+
+    /**
+     * Layout for field:
+     * {@snippet lang=c :
+     * INT64 offset
+     * }
+     */
+    public static final OfLong offset$layout() {
+        return offset$LAYOUT;
+    }
+
+    private static final long offset$OFFSET = $LAYOUT.byteOffset(groupElement("offset"));
+
+    /**
+     * Offset for field:
+     * {@snippet lang=c :
+     * INT64 offset
+     * }
+     */
+    public static final long offset$offset() {
+        return offset$OFFSET;
+    }
+
+    /**
+     * Getter for field:
+     * {@snippet lang=c :
+     * INT64 offset
+     * }
+     */
+    public static long offset(MemorySegment struct) {
+        return struct.get(offset$LAYOUT, offset$OFFSET);
+    }
+
+    /**
+     * Setter for field:
+     * {@snippet lang=c :
+     * INT64 offset
+     * }
+     */
+    public static void offset(MemorySegment struct, long fieldValue) {
+        struct.set(offset$LAYOUT, offset$OFFSET, fieldValue);
+    }
+
+    private static final OfLong bytes$LAYOUT = (OfLong)$LAYOUT.select(groupElement("bytes"));
+
+    /**
+     * Layout for field:
+     * {@snippet lang=c :
+     * INT64 bytes
+     * }
+     */
+    public static final OfLong bytes$layout() {
+        return bytes$LAYOUT;
+    }
+
+    private static final long bytes$OFFSET = $LAYOUT.byteOffset(groupElement("bytes"));
+
+    /**
+     * Offset for field:
+     * {@snippet lang=c :
+     * INT64 bytes
+     * }
+     */
+    public static final long bytes$offset() {
+        return bytes$OFFSET;
+    }
+
+    /**
+     * Getter for field:
+     * {@snippet lang=c :
+     * INT64 bytes
+     * }
+     */
+    public static long bytes(MemorySegment struct) {
+        return struct.get(bytes$LAYOUT, bytes$OFFSET);
+    }
+
+    /**
+     * Setter for field:
+     * {@snippet lang=c :
+     * INT64 bytes
+     * }
+     */
+    public static void bytes(MemorySegment struct, long fieldValue) {
+        struct.set(bytes$LAYOUT, bytes$OFFSET, fieldValue);
+    }
+
     private static final OfInt t_tile_width$LAYOUT = (OfInt)$LAYOUT.select(groupElement("t_tile_width"));
 
     /**
@@ -552,7 +554,7 @@ public class tiff_ifd_t {
         return t_tile_width$LAYOUT;
     }
 
-    private static final long t_tile_width$OFFSET = 40;
+    private static final long t_tile_width$OFFSET = $LAYOUT.byteOffset(groupElement("t_tile_width"));
 
     /**
      * Offset for field:
@@ -596,7 +598,7 @@ public class tiff_ifd_t {
         return t_tile_length$LAYOUT;
     }
 
-    private static final long t_tile_length$OFFSET = 44;
+    private static final long t_tile_length$OFFSET = $LAYOUT.byteOffset(groupElement("t_tile_length"));
 
     /**
      * Offset for field:
@@ -640,7 +642,7 @@ public class tiff_ifd_t {
         return sample_format$LAYOUT;
     }
 
-    private static final long sample_format$OFFSET = 48;
+    private static final long sample_format$OFFSET = $LAYOUT.byteOffset(groupElement("sample_format"));
 
     /**
      * Offset for field:
@@ -684,7 +686,7 @@ public class tiff_ifd_t {
         return predictor$LAYOUT;
     }
 
-    private static final long predictor$OFFSET = 52;
+    private static final long predictor$OFFSET = $LAYOUT.byteOffset(groupElement("predictor"));
 
     /**
      * Offset for field:
@@ -728,7 +730,7 @@ public class tiff_ifd_t {
         return rows_per_strip$LAYOUT;
     }
 
-    private static final long rows_per_strip$OFFSET = 56;
+    private static final long rows_per_strip$OFFSET = $LAYOUT.byteOffset(groupElement("rows_per_strip"));
 
     /**
      * Offset for field:
@@ -765,19 +767,19 @@ public class tiff_ifd_t {
     /**
      * Layout for field:
      * {@snippet lang=c :
-     * int *strip_offsets
+     * INT64 *strip_offsets
      * }
      */
     public static final AddressLayout strip_offsets$layout() {
         return strip_offsets$LAYOUT;
     }
 
-    private static final long strip_offsets$OFFSET = 64;
+    private static final long strip_offsets$OFFSET = $LAYOUT.byteOffset(groupElement("strip_offsets"));
 
     /**
      * Offset for field:
      * {@snippet lang=c :
-     * int *strip_offsets
+     * INT64 *strip_offsets
      * }
      */
     public static final long strip_offsets$offset() {
@@ -787,7 +789,7 @@ public class tiff_ifd_t {
     /**
      * Getter for field:
      * {@snippet lang=c :
-     * int *strip_offsets
+     * INT64 *strip_offsets
      * }
      */
     public static MemorySegment strip_offsets(MemorySegment struct) {
@@ -797,7 +799,7 @@ public class tiff_ifd_t {
     /**
      * Setter for field:
      * {@snippet lang=c :
-     * int *strip_offsets
+     * INT64 *strip_offsets
      * }
      */
     public static void strip_offsets(MemorySegment struct, MemorySegment fieldValue) {
@@ -816,7 +818,7 @@ public class tiff_ifd_t {
         return strip_offsets_count$LAYOUT;
     }
 
-    private static final long strip_offsets_count$OFFSET = 72;
+    private static final long strip_offsets_count$OFFSET = $LAYOUT.byteOffset(groupElement("strip_offsets_count"));
 
     /**
      * Offset for field:
@@ -853,19 +855,19 @@ public class tiff_ifd_t {
     /**
      * Layout for field:
      * {@snippet lang=c :
-     * int *strip_byte_counts
+     * INT64 *strip_byte_counts
      * }
      */
     public static final AddressLayout strip_byte_counts$layout() {
         return strip_byte_counts$LAYOUT;
     }
 
-    private static final long strip_byte_counts$OFFSET = 80;
+    private static final long strip_byte_counts$OFFSET = $LAYOUT.byteOffset(groupElement("strip_byte_counts"));
 
     /**
      * Offset for field:
      * {@snippet lang=c :
-     * int *strip_byte_counts
+     * INT64 *strip_byte_counts
      * }
      */
     public static final long strip_byte_counts$offset() {
@@ -875,7 +877,7 @@ public class tiff_ifd_t {
     /**
      * Getter for field:
      * {@snippet lang=c :
-     * int *strip_byte_counts
+     * INT64 *strip_byte_counts
      * }
      */
     public static MemorySegment strip_byte_counts(MemorySegment struct) {
@@ -885,7 +887,7 @@ public class tiff_ifd_t {
     /**
      * Setter for field:
      * {@snippet lang=c :
-     * int *strip_byte_counts
+     * INT64 *strip_byte_counts
      * }
      */
     public static void strip_byte_counts(MemorySegment struct, MemorySegment fieldValue) {
@@ -904,7 +906,7 @@ public class tiff_ifd_t {
         return strip_byte_counts_count$LAYOUT;
     }
 
-    private static final long strip_byte_counts_count$OFFSET = 88;
+    private static final long strip_byte_counts_count$OFFSET = $LAYOUT.byteOffset(groupElement("strip_byte_counts_count"));
 
     /**
      * Offset for field:
@@ -948,7 +950,7 @@ public class tiff_ifd_t {
         return t_filters$LAYOUT;
     }
 
-    private static final long t_filters$OFFSET = 92;
+    private static final long t_filters$OFFSET = $LAYOUT.byteOffset(groupElement("t_filters"));
 
     /**
      * Offset for field:
@@ -992,7 +994,7 @@ public class tiff_ifd_t {
         return t_vwidth$LAYOUT;
     }
 
-    private static final long t_vwidth$OFFSET = 96;
+    private static final long t_vwidth$OFFSET = $LAYOUT.byteOffset(groupElement("t_vwidth"));
 
     /**
      * Offset for field:
@@ -1036,7 +1038,7 @@ public class tiff_ifd_t {
         return t_vheight$LAYOUT;
     }
 
-    private static final long t_vheight$OFFSET = 100;
+    private static final long t_vheight$OFFSET = $LAYOUT.byteOffset(groupElement("t_vheight"));
 
     /**
      * Offset for field:
@@ -1080,7 +1082,7 @@ public class tiff_ifd_t {
         return t_lm$LAYOUT;
     }
 
-    private static final long t_lm$OFFSET = 104;
+    private static final long t_lm$OFFSET = $LAYOUT.byteOffset(groupElement("t_lm"));
 
     /**
      * Offset for field:
@@ -1124,7 +1126,7 @@ public class tiff_ifd_t {
         return t_tm$LAYOUT;
     }
 
-    private static final long t_tm$OFFSET = 108;
+    private static final long t_tm$OFFSET = $LAYOUT.byteOffset(groupElement("t_tm"));
 
     /**
      * Offset for field:
@@ -1168,7 +1170,7 @@ public class tiff_ifd_t {
         return t_fuji_width$LAYOUT;
     }
 
-    private static final long t_fuji_width$OFFSET = 112;
+    private static final long t_fuji_width$OFFSET = $LAYOUT.byteOffset(groupElement("t_fuji_width"));
 
     /**
      * Offset for field:
@@ -1212,7 +1214,7 @@ public class tiff_ifd_t {
         return t_shutter$LAYOUT;
     }
 
-    private static final long t_shutter$OFFSET = 116;
+    private static final long t_shutter$OFFSET = $LAYOUT.byteOffset(groupElement("t_shutter"));
 
     /**
      * Offset for field:
@@ -1256,7 +1258,7 @@ public class tiff_ifd_t {
         return opcode2_offset$LAYOUT;
     }
 
-    private static final long opcode2_offset$OFFSET = 120;
+    private static final long opcode2_offset$OFFSET = $LAYOUT.byteOffset(groupElement("opcode2_offset"));
 
     /**
      * Offset for field:
@@ -1300,7 +1302,7 @@ public class tiff_ifd_t {
         return lineartable_offset$LAYOUT;
     }
 
-    private static final long lineartable_offset$OFFSET = 128;
+    private static final long lineartable_offset$OFFSET = $LAYOUT.byteOffset(groupElement("lineartable_offset"));
 
     /**
      * Offset for field:
@@ -1344,7 +1346,7 @@ public class tiff_ifd_t {
         return lineartable_len$LAYOUT;
     }
 
-    private static final long lineartable_len$OFFSET = 136;
+    private static final long lineartable_len$OFFSET = $LAYOUT.byteOffset(groupElement("lineartable_len"));
 
     /**
      * Offset for field:
@@ -1388,7 +1390,7 @@ public class tiff_ifd_t {
         return dng_color$LAYOUT;
     }
 
-    private static final long dng_color$OFFSET = 140;
+    private static final long dng_color$OFFSET = $LAYOUT.byteOffset(groupElement("dng_color"));
 
     /**
      * Offset for field:
@@ -1441,7 +1443,9 @@ public class tiff_ifd_t {
      */
     public static MemorySegment dng_color(MemorySegment struct, long index0) {
         try {
-            return (MemorySegment)dng_color$ELEM_HANDLE.invokeExact(struct, 0L, index0);
+            return (MemorySegment)dng_color$ELEM_HANDLE.invokeExact(struct, dng_color$OFFSET, index0);
+        } catch (Error | RuntimeException ex) {
+            throw ex;
         } catch (Throwable ex$) {
             throw new AssertionError("should not reach here", ex$);
         }
@@ -1469,7 +1473,7 @@ public class tiff_ifd_t {
         return dng_levels$LAYOUT;
     }
 
-    private static final long dng_levels$OFFSET = 476;
+    private static final long dng_levels$OFFSET = $LAYOUT.byteOffset(groupElement("dng_levels"));
 
     /**
      * Offset for field:
@@ -1513,7 +1517,7 @@ public class tiff_ifd_t {
         return newsubfiletype$LAYOUT;
     }
 
-    private static final long newsubfiletype$OFFSET = 33404;
+    private static final long newsubfiletype$OFFSET = $LAYOUT.byteOffset(groupElement("newsubfiletype"));
 
     /**
      * Offset for field:

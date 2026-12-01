@@ -52,7 +52,7 @@ public class crx_sample_to_chunk_t {
         return first$LAYOUT;
     }
 
-    private static final long first$OFFSET = 0;
+    private static final long first$OFFSET = $LAYOUT.byteOffset(groupElement("first"));
 
     /**
      * Offset for field:
@@ -96,7 +96,7 @@ public class crx_sample_to_chunk_t {
         return count$LAYOUT;
     }
 
-    private static final long count$OFFSET = 4;
+    private static final long count$OFFSET = $LAYOUT.byteOffset(groupElement("count"));
 
     /**
      * Offset for field:
@@ -140,7 +140,7 @@ public class crx_sample_to_chunk_t {
         return id$LAYOUT;
     }
 
-    private static final long id$OFFSET = 8;
+    private static final long id$OFFSET = $LAYOUT.byteOffset(groupElement("id"));
 
     /**
      * Offset for field:

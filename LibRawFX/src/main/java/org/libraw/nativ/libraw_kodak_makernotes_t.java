@@ -61,7 +61,7 @@ public class libraw_kodak_makernotes_t {
         libraw_h.C_SHORT.withName("MakerNoteKodak8a"),
         libraw_h.C_FLOAT.withName("ISOCalibrationGain"),
         libraw_h.C_FLOAT.withName("AnalogISO")
-    ).withName("$anon$616:11");
+    ).withName("$anon$652:11");
 
     /**
      * The layout of this struct
@@ -82,7 +82,7 @@ public class libraw_kodak_makernotes_t {
         return BlackLevelTop$LAYOUT;
     }
 
-    private static final long BlackLevelTop$OFFSET = 0;
+    private static final long BlackLevelTop$OFFSET = $LAYOUT.byteOffset(groupElement("BlackLevelTop"));
 
     /**
      * Offset for field:
@@ -126,7 +126,7 @@ public class libraw_kodak_makernotes_t {
         return BlackLevelBottom$LAYOUT;
     }
 
-    private static final long BlackLevelBottom$OFFSET = 2;
+    private static final long BlackLevelBottom$OFFSET = $LAYOUT.byteOffset(groupElement("BlackLevelBottom"));
 
     /**
      * Offset for field:
@@ -170,7 +170,7 @@ public class libraw_kodak_makernotes_t {
         return offset_left$LAYOUT;
     }
 
-    private static final long offset_left$OFFSET = 4;
+    private static final long offset_left$OFFSET = $LAYOUT.byteOffset(groupElement("offset_left"));
 
     /**
      * Offset for field:
@@ -214,7 +214,7 @@ public class libraw_kodak_makernotes_t {
         return offset_top$LAYOUT;
     }
 
-    private static final long offset_top$OFFSET = 6;
+    private static final long offset_top$OFFSET = $LAYOUT.byteOffset(groupElement("offset_top"));
 
     /**
      * Offset for field:
@@ -258,7 +258,7 @@ public class libraw_kodak_makernotes_t {
         return clipBlack$LAYOUT;
     }
 
-    private static final long clipBlack$OFFSET = 8;
+    private static final long clipBlack$OFFSET = $LAYOUT.byteOffset(groupElement("clipBlack"));
 
     /**
      * Offset for field:
@@ -302,7 +302,7 @@ public class libraw_kodak_makernotes_t {
         return clipWhite$LAYOUT;
     }
 
-    private static final long clipWhite$OFFSET = 10;
+    private static final long clipWhite$OFFSET = $LAYOUT.byteOffset(groupElement("clipWhite"));
 
     /**
      * Offset for field:
@@ -346,7 +346,7 @@ public class libraw_kodak_makernotes_t {
         return romm_camDaylight$LAYOUT;
     }
 
-    private static final long romm_camDaylight$OFFSET = 12;
+    private static final long romm_camDaylight$OFFSET = $LAYOUT.byteOffset(groupElement("romm_camDaylight"));
 
     /**
      * Offset for field:
@@ -398,7 +398,7 @@ public class libraw_kodak_makernotes_t {
      * }
      */
     public static float romm_camDaylight(MemorySegment struct, long index0, long index1) {
-        return (float)romm_camDaylight$ELEM_HANDLE.get(struct, 0L, index0, index1);
+        return (float)romm_camDaylight$ELEM_HANDLE.get(struct, romm_camDaylight$OFFSET, index0, index1);
     }
 
     /**
@@ -408,7 +408,7 @@ public class libraw_kodak_makernotes_t {
      * }
      */
     public static void romm_camDaylight(MemorySegment struct, long index0, long index1, float fieldValue) {
-        romm_camDaylight$ELEM_HANDLE.set(struct, 0L, index0, index1, fieldValue);
+        romm_camDaylight$ELEM_HANDLE.set(struct, romm_camDaylight$OFFSET, index0, index1, fieldValue);
     }
 
     private static final SequenceLayout romm_camTungsten$LAYOUT = (SequenceLayout)$LAYOUT.select(groupElement("romm_camTungsten"));
@@ -423,7 +423,7 @@ public class libraw_kodak_makernotes_t {
         return romm_camTungsten$LAYOUT;
     }
 
-    private static final long romm_camTungsten$OFFSET = 48;
+    private static final long romm_camTungsten$OFFSET = $LAYOUT.byteOffset(groupElement("romm_camTungsten"));
 
     /**
      * Offset for field:
@@ -475,7 +475,7 @@ public class libraw_kodak_makernotes_t {
      * }
      */
     public static float romm_camTungsten(MemorySegment struct, long index0, long index1) {
-        return (float)romm_camTungsten$ELEM_HANDLE.get(struct, 0L, index0, index1);
+        return (float)romm_camTungsten$ELEM_HANDLE.get(struct, romm_camTungsten$OFFSET, index0, index1);
     }
 
     /**
@@ -485,7 +485,7 @@ public class libraw_kodak_makernotes_t {
      * }
      */
     public static void romm_camTungsten(MemorySegment struct, long index0, long index1, float fieldValue) {
-        romm_camTungsten$ELEM_HANDLE.set(struct, 0L, index0, index1, fieldValue);
+        romm_camTungsten$ELEM_HANDLE.set(struct, romm_camTungsten$OFFSET, index0, index1, fieldValue);
     }
 
     private static final SequenceLayout romm_camFluorescent$LAYOUT = (SequenceLayout)$LAYOUT.select(groupElement("romm_camFluorescent"));
@@ -500,7 +500,7 @@ public class libraw_kodak_makernotes_t {
         return romm_camFluorescent$LAYOUT;
     }
 
-    private static final long romm_camFluorescent$OFFSET = 84;
+    private static final long romm_camFluorescent$OFFSET = $LAYOUT.byteOffset(groupElement("romm_camFluorescent"));
 
     /**
      * Offset for field:
@@ -552,7 +552,7 @@ public class libraw_kodak_makernotes_t {
      * }
      */
     public static float romm_camFluorescent(MemorySegment struct, long index0, long index1) {
-        return (float)romm_camFluorescent$ELEM_HANDLE.get(struct, 0L, index0, index1);
+        return (float)romm_camFluorescent$ELEM_HANDLE.get(struct, romm_camFluorescent$OFFSET, index0, index1);
     }
 
     /**
@@ -562,7 +562,7 @@ public class libraw_kodak_makernotes_t {
      * }
      */
     public static void romm_camFluorescent(MemorySegment struct, long index0, long index1, float fieldValue) {
-        romm_camFluorescent$ELEM_HANDLE.set(struct, 0L, index0, index1, fieldValue);
+        romm_camFluorescent$ELEM_HANDLE.set(struct, romm_camFluorescent$OFFSET, index0, index1, fieldValue);
     }
 
     private static final SequenceLayout romm_camFlash$LAYOUT = (SequenceLayout)$LAYOUT.select(groupElement("romm_camFlash"));
@@ -577,7 +577,7 @@ public class libraw_kodak_makernotes_t {
         return romm_camFlash$LAYOUT;
     }
 
-    private static final long romm_camFlash$OFFSET = 120;
+    private static final long romm_camFlash$OFFSET = $LAYOUT.byteOffset(groupElement("romm_camFlash"));
 
     /**
      * Offset for field:
@@ -629,7 +629,7 @@ public class libraw_kodak_makernotes_t {
      * }
      */
     public static float romm_camFlash(MemorySegment struct, long index0, long index1) {
-        return (float)romm_camFlash$ELEM_HANDLE.get(struct, 0L, index0, index1);
+        return (float)romm_camFlash$ELEM_HANDLE.get(struct, romm_camFlash$OFFSET, index0, index1);
     }
 
     /**
@@ -639,7 +639,7 @@ public class libraw_kodak_makernotes_t {
      * }
      */
     public static void romm_camFlash(MemorySegment struct, long index0, long index1, float fieldValue) {
-        romm_camFlash$ELEM_HANDLE.set(struct, 0L, index0, index1, fieldValue);
+        romm_camFlash$ELEM_HANDLE.set(struct, romm_camFlash$OFFSET, index0, index1, fieldValue);
     }
 
     private static final SequenceLayout romm_camCustom$LAYOUT = (SequenceLayout)$LAYOUT.select(groupElement("romm_camCustom"));
@@ -654,7 +654,7 @@ public class libraw_kodak_makernotes_t {
         return romm_camCustom$LAYOUT;
     }
 
-    private static final long romm_camCustom$OFFSET = 156;
+    private static final long romm_camCustom$OFFSET = $LAYOUT.byteOffset(groupElement("romm_camCustom"));
 
     /**
      * Offset for field:
@@ -706,7 +706,7 @@ public class libraw_kodak_makernotes_t {
      * }
      */
     public static float romm_camCustom(MemorySegment struct, long index0, long index1) {
-        return (float)romm_camCustom$ELEM_HANDLE.get(struct, 0L, index0, index1);
+        return (float)romm_camCustom$ELEM_HANDLE.get(struct, romm_camCustom$OFFSET, index0, index1);
     }
 
     /**
@@ -716,7 +716,7 @@ public class libraw_kodak_makernotes_t {
      * }
      */
     public static void romm_camCustom(MemorySegment struct, long index0, long index1, float fieldValue) {
-        romm_camCustom$ELEM_HANDLE.set(struct, 0L, index0, index1, fieldValue);
+        romm_camCustom$ELEM_HANDLE.set(struct, romm_camCustom$OFFSET, index0, index1, fieldValue);
     }
 
     private static final SequenceLayout romm_camAuto$LAYOUT = (SequenceLayout)$LAYOUT.select(groupElement("romm_camAuto"));
@@ -731,7 +731,7 @@ public class libraw_kodak_makernotes_t {
         return romm_camAuto$LAYOUT;
     }
 
-    private static final long romm_camAuto$OFFSET = 192;
+    private static final long romm_camAuto$OFFSET = $LAYOUT.byteOffset(groupElement("romm_camAuto"));
 
     /**
      * Offset for field:
@@ -783,7 +783,7 @@ public class libraw_kodak_makernotes_t {
      * }
      */
     public static float romm_camAuto(MemorySegment struct, long index0, long index1) {
-        return (float)romm_camAuto$ELEM_HANDLE.get(struct, 0L, index0, index1);
+        return (float)romm_camAuto$ELEM_HANDLE.get(struct, romm_camAuto$OFFSET, index0, index1);
     }
 
     /**
@@ -793,7 +793,7 @@ public class libraw_kodak_makernotes_t {
      * }
      */
     public static void romm_camAuto(MemorySegment struct, long index0, long index1, float fieldValue) {
-        romm_camAuto$ELEM_HANDLE.set(struct, 0L, index0, index1, fieldValue);
+        romm_camAuto$ELEM_HANDLE.set(struct, romm_camAuto$OFFSET, index0, index1, fieldValue);
     }
 
     private static final OfShort val018percent$LAYOUT = (OfShort)$LAYOUT.select(groupElement("val018percent"));
@@ -808,7 +808,7 @@ public class libraw_kodak_makernotes_t {
         return val018percent$LAYOUT;
     }
 
-    private static final long val018percent$OFFSET = 228;
+    private static final long val018percent$OFFSET = $LAYOUT.byteOffset(groupElement("val018percent"));
 
     /**
      * Offset for field:
@@ -852,7 +852,7 @@ public class libraw_kodak_makernotes_t {
         return val100percent$LAYOUT;
     }
 
-    private static final long val100percent$OFFSET = 230;
+    private static final long val100percent$OFFSET = $LAYOUT.byteOffset(groupElement("val100percent"));
 
     /**
      * Offset for field:
@@ -896,7 +896,7 @@ public class libraw_kodak_makernotes_t {
         return val170percent$LAYOUT;
     }
 
-    private static final long val170percent$OFFSET = 232;
+    private static final long val170percent$OFFSET = $LAYOUT.byteOffset(groupElement("val170percent"));
 
     /**
      * Offset for field:
@@ -940,7 +940,7 @@ public class libraw_kodak_makernotes_t {
         return MakerNoteKodak8a$LAYOUT;
     }
 
-    private static final long MakerNoteKodak8a$OFFSET = 234;
+    private static final long MakerNoteKodak8a$OFFSET = $LAYOUT.byteOffset(groupElement("MakerNoteKodak8a"));
 
     /**
      * Offset for field:
@@ -984,7 +984,7 @@ public class libraw_kodak_makernotes_t {
         return ISOCalibrationGain$LAYOUT;
     }
 
-    private static final long ISOCalibrationGain$OFFSET = 236;
+    private static final long ISOCalibrationGain$OFFSET = $LAYOUT.byteOffset(groupElement("ISOCalibrationGain"));
 
     /**
      * Offset for field:
@@ -1028,7 +1028,7 @@ public class libraw_kodak_makernotes_t {
         return AnalogISO$LAYOUT;
     }
 
-    private static final long AnalogISO$OFFSET = 240;
+    private static final long AnalogISO$OFFSET = $LAYOUT.byteOffset(groupElement("AnalogISO"));
 
     /**
      * Offset for field:

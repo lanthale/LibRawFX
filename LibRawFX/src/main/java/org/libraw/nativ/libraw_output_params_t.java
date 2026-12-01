@@ -46,6 +46,7 @@ import static java.lang.foreign.MemoryLayout.PathElement.*;
  *     float adjust_maximum_thr;
  *     int no_auto_bright;
  *     int use_fuji_rotate;
+ *     int use_p1_correction;
  *     int green_matching;
  *     int dcb_iterations;
  *     int dcb_enhance_fl;
@@ -97,6 +98,7 @@ public class libraw_output_params_t {
         libraw_h.C_FLOAT.withName("adjust_maximum_thr"),
         libraw_h.C_INT.withName("no_auto_bright"),
         libraw_h.C_INT.withName("use_fuji_rotate"),
+        libraw_h.C_INT.withName("use_p1_correction"),
         libraw_h.C_INT.withName("green_matching"),
         libraw_h.C_INT.withName("dcb_iterations"),
         libraw_h.C_INT.withName("dcb_enhance_fl"),
@@ -105,9 +107,8 @@ public class libraw_output_params_t {
         libraw_h.C_FLOAT.withName("exp_shift"),
         libraw_h.C_FLOAT.withName("exp_preser"),
         libraw_h.C_INT.withName("no_auto_scale"),
-        libraw_h.C_INT.withName("no_interpolation"),
-        MemoryLayout.paddingLayout(4)
-    ).withName("$anon$885:11");
+        libraw_h.C_INT.withName("no_interpolation")
+    ).withName("$anon$927:11");
 
     /**
      * The layout of this struct
@@ -128,7 +129,7 @@ public class libraw_output_params_t {
         return greybox$LAYOUT;
     }
 
-    private static final long greybox$OFFSET = 0;
+    private static final long greybox$OFFSET = $LAYOUT.byteOffset(groupElement("greybox"));
 
     /**
      * Offset for field:
@@ -180,7 +181,7 @@ public class libraw_output_params_t {
      * }
      */
     public static int greybox(MemorySegment struct, long index0) {
-        return (int)greybox$ELEM_HANDLE.get(struct, 0L, index0);
+        return (int)greybox$ELEM_HANDLE.get(struct, greybox$OFFSET, index0);
     }
 
     /**
@@ -190,7 +191,7 @@ public class libraw_output_params_t {
      * }
      */
     public static void greybox(MemorySegment struct, long index0, int fieldValue) {
-        greybox$ELEM_HANDLE.set(struct, 0L, index0, fieldValue);
+        greybox$ELEM_HANDLE.set(struct, greybox$OFFSET, index0, fieldValue);
     }
 
     private static final SequenceLayout cropbox$LAYOUT = (SequenceLayout)$LAYOUT.select(groupElement("cropbox"));
@@ -205,7 +206,7 @@ public class libraw_output_params_t {
         return cropbox$LAYOUT;
     }
 
-    private static final long cropbox$OFFSET = 16;
+    private static final long cropbox$OFFSET = $LAYOUT.byteOffset(groupElement("cropbox"));
 
     /**
      * Offset for field:
@@ -257,7 +258,7 @@ public class libraw_output_params_t {
      * }
      */
     public static int cropbox(MemorySegment struct, long index0) {
-        return (int)cropbox$ELEM_HANDLE.get(struct, 0L, index0);
+        return (int)cropbox$ELEM_HANDLE.get(struct, cropbox$OFFSET, index0);
     }
 
     /**
@@ -267,7 +268,7 @@ public class libraw_output_params_t {
      * }
      */
     public static void cropbox(MemorySegment struct, long index0, int fieldValue) {
-        cropbox$ELEM_HANDLE.set(struct, 0L, index0, fieldValue);
+        cropbox$ELEM_HANDLE.set(struct, cropbox$OFFSET, index0, fieldValue);
     }
 
     private static final SequenceLayout aber$LAYOUT = (SequenceLayout)$LAYOUT.select(groupElement("aber"));
@@ -282,7 +283,7 @@ public class libraw_output_params_t {
         return aber$LAYOUT;
     }
 
-    private static final long aber$OFFSET = 32;
+    private static final long aber$OFFSET = $LAYOUT.byteOffset(groupElement("aber"));
 
     /**
      * Offset for field:
@@ -334,7 +335,7 @@ public class libraw_output_params_t {
      * }
      */
     public static double aber(MemorySegment struct, long index0) {
-        return (double)aber$ELEM_HANDLE.get(struct, 0L, index0);
+        return (double)aber$ELEM_HANDLE.get(struct, aber$OFFSET, index0);
     }
 
     /**
@@ -344,7 +345,7 @@ public class libraw_output_params_t {
      * }
      */
     public static void aber(MemorySegment struct, long index0, double fieldValue) {
-        aber$ELEM_HANDLE.set(struct, 0L, index0, fieldValue);
+        aber$ELEM_HANDLE.set(struct, aber$OFFSET, index0, fieldValue);
     }
 
     private static final SequenceLayout gamm$LAYOUT = (SequenceLayout)$LAYOUT.select(groupElement("gamm"));
@@ -359,7 +360,7 @@ public class libraw_output_params_t {
         return gamm$LAYOUT;
     }
 
-    private static final long gamm$OFFSET = 64;
+    private static final long gamm$OFFSET = $LAYOUT.byteOffset(groupElement("gamm"));
 
     /**
      * Offset for field:
@@ -411,7 +412,7 @@ public class libraw_output_params_t {
      * }
      */
     public static double gamm(MemorySegment struct, long index0) {
-        return (double)gamm$ELEM_HANDLE.get(struct, 0L, index0);
+        return (double)gamm$ELEM_HANDLE.get(struct, gamm$OFFSET, index0);
     }
 
     /**
@@ -421,7 +422,7 @@ public class libraw_output_params_t {
      * }
      */
     public static void gamm(MemorySegment struct, long index0, double fieldValue) {
-        gamm$ELEM_HANDLE.set(struct, 0L, index0, fieldValue);
+        gamm$ELEM_HANDLE.set(struct, gamm$OFFSET, index0, fieldValue);
     }
 
     private static final SequenceLayout user_mul$LAYOUT = (SequenceLayout)$LAYOUT.select(groupElement("user_mul"));
@@ -436,7 +437,7 @@ public class libraw_output_params_t {
         return user_mul$LAYOUT;
     }
 
-    private static final long user_mul$OFFSET = 112;
+    private static final long user_mul$OFFSET = $LAYOUT.byteOffset(groupElement("user_mul"));
 
     /**
      * Offset for field:
@@ -488,7 +489,7 @@ public class libraw_output_params_t {
      * }
      */
     public static float user_mul(MemorySegment struct, long index0) {
-        return (float)user_mul$ELEM_HANDLE.get(struct, 0L, index0);
+        return (float)user_mul$ELEM_HANDLE.get(struct, user_mul$OFFSET, index0);
     }
 
     /**
@@ -498,7 +499,7 @@ public class libraw_output_params_t {
      * }
      */
     public static void user_mul(MemorySegment struct, long index0, float fieldValue) {
-        user_mul$ELEM_HANDLE.set(struct, 0L, index0, fieldValue);
+        user_mul$ELEM_HANDLE.set(struct, user_mul$OFFSET, index0, fieldValue);
     }
 
     private static final OfFloat bright$LAYOUT = (OfFloat)$LAYOUT.select(groupElement("bright"));
@@ -513,7 +514,7 @@ public class libraw_output_params_t {
         return bright$LAYOUT;
     }
 
-    private static final long bright$OFFSET = 128;
+    private static final long bright$OFFSET = $LAYOUT.byteOffset(groupElement("bright"));
 
     /**
      * Offset for field:
@@ -557,7 +558,7 @@ public class libraw_output_params_t {
         return threshold$LAYOUT;
     }
 
-    private static final long threshold$OFFSET = 132;
+    private static final long threshold$OFFSET = $LAYOUT.byteOffset(groupElement("threshold"));
 
     /**
      * Offset for field:
@@ -601,7 +602,7 @@ public class libraw_output_params_t {
         return half_size$LAYOUT;
     }
 
-    private static final long half_size$OFFSET = 136;
+    private static final long half_size$OFFSET = $LAYOUT.byteOffset(groupElement("half_size"));
 
     /**
      * Offset for field:
@@ -645,7 +646,7 @@ public class libraw_output_params_t {
         return four_color_rgb$LAYOUT;
     }
 
-    private static final long four_color_rgb$OFFSET = 140;
+    private static final long four_color_rgb$OFFSET = $LAYOUT.byteOffset(groupElement("four_color_rgb"));
 
     /**
      * Offset for field:
@@ -689,7 +690,7 @@ public class libraw_output_params_t {
         return highlight$LAYOUT;
     }
 
-    private static final long highlight$OFFSET = 144;
+    private static final long highlight$OFFSET = $LAYOUT.byteOffset(groupElement("highlight"));
 
     /**
      * Offset for field:
@@ -733,7 +734,7 @@ public class libraw_output_params_t {
         return use_auto_wb$LAYOUT;
     }
 
-    private static final long use_auto_wb$OFFSET = 148;
+    private static final long use_auto_wb$OFFSET = $LAYOUT.byteOffset(groupElement("use_auto_wb"));
 
     /**
      * Offset for field:
@@ -777,7 +778,7 @@ public class libraw_output_params_t {
         return use_camera_wb$LAYOUT;
     }
 
-    private static final long use_camera_wb$OFFSET = 152;
+    private static final long use_camera_wb$OFFSET = $LAYOUT.byteOffset(groupElement("use_camera_wb"));
 
     /**
      * Offset for field:
@@ -821,7 +822,7 @@ public class libraw_output_params_t {
         return use_camera_matrix$LAYOUT;
     }
 
-    private static final long use_camera_matrix$OFFSET = 156;
+    private static final long use_camera_matrix$OFFSET = $LAYOUT.byteOffset(groupElement("use_camera_matrix"));
 
     /**
      * Offset for field:
@@ -865,7 +866,7 @@ public class libraw_output_params_t {
         return output_color$LAYOUT;
     }
 
-    private static final long output_color$OFFSET = 160;
+    private static final long output_color$OFFSET = $LAYOUT.byteOffset(groupElement("output_color"));
 
     /**
      * Offset for field:
@@ -909,7 +910,7 @@ public class libraw_output_params_t {
         return output_profile$LAYOUT;
     }
 
-    private static final long output_profile$OFFSET = 168;
+    private static final long output_profile$OFFSET = $LAYOUT.byteOffset(groupElement("output_profile"));
 
     /**
      * Offset for field:
@@ -953,7 +954,7 @@ public class libraw_output_params_t {
         return camera_profile$LAYOUT;
     }
 
-    private static final long camera_profile$OFFSET = 176;
+    private static final long camera_profile$OFFSET = $LAYOUT.byteOffset(groupElement("camera_profile"));
 
     /**
      * Offset for field:
@@ -997,7 +998,7 @@ public class libraw_output_params_t {
         return bad_pixels$LAYOUT;
     }
 
-    private static final long bad_pixels$OFFSET = 184;
+    private static final long bad_pixels$OFFSET = $LAYOUT.byteOffset(groupElement("bad_pixels"));
 
     /**
      * Offset for field:
@@ -1041,7 +1042,7 @@ public class libraw_output_params_t {
         return dark_frame$LAYOUT;
     }
 
-    private static final long dark_frame$OFFSET = 192;
+    private static final long dark_frame$OFFSET = $LAYOUT.byteOffset(groupElement("dark_frame"));
 
     /**
      * Offset for field:
@@ -1085,7 +1086,7 @@ public class libraw_output_params_t {
         return output_bps$LAYOUT;
     }
 
-    private static final long output_bps$OFFSET = 200;
+    private static final long output_bps$OFFSET = $LAYOUT.byteOffset(groupElement("output_bps"));
 
     /**
      * Offset for field:
@@ -1129,7 +1130,7 @@ public class libraw_output_params_t {
         return output_tiff$LAYOUT;
     }
 
-    private static final long output_tiff$OFFSET = 204;
+    private static final long output_tiff$OFFSET = $LAYOUT.byteOffset(groupElement("output_tiff"));
 
     /**
      * Offset for field:
@@ -1173,7 +1174,7 @@ public class libraw_output_params_t {
         return output_flags$LAYOUT;
     }
 
-    private static final long output_flags$OFFSET = 208;
+    private static final long output_flags$OFFSET = $LAYOUT.byteOffset(groupElement("output_flags"));
 
     /**
      * Offset for field:
@@ -1217,7 +1218,7 @@ public class libraw_output_params_t {
         return user_flip$LAYOUT;
     }
 
-    private static final long user_flip$OFFSET = 212;
+    private static final long user_flip$OFFSET = $LAYOUT.byteOffset(groupElement("user_flip"));
 
     /**
      * Offset for field:
@@ -1261,7 +1262,7 @@ public class libraw_output_params_t {
         return user_qual$LAYOUT;
     }
 
-    private static final long user_qual$OFFSET = 216;
+    private static final long user_qual$OFFSET = $LAYOUT.byteOffset(groupElement("user_qual"));
 
     /**
      * Offset for field:
@@ -1305,7 +1306,7 @@ public class libraw_output_params_t {
         return user_black$LAYOUT;
     }
 
-    private static final long user_black$OFFSET = 220;
+    private static final long user_black$OFFSET = $LAYOUT.byteOffset(groupElement("user_black"));
 
     /**
      * Offset for field:
@@ -1349,7 +1350,7 @@ public class libraw_output_params_t {
         return user_cblack$LAYOUT;
     }
 
-    private static final long user_cblack$OFFSET = 224;
+    private static final long user_cblack$OFFSET = $LAYOUT.byteOffset(groupElement("user_cblack"));
 
     /**
      * Offset for field:
@@ -1401,7 +1402,7 @@ public class libraw_output_params_t {
      * }
      */
     public static int user_cblack(MemorySegment struct, long index0) {
-        return (int)user_cblack$ELEM_HANDLE.get(struct, 0L, index0);
+        return (int)user_cblack$ELEM_HANDLE.get(struct, user_cblack$OFFSET, index0);
     }
 
     /**
@@ -1411,7 +1412,7 @@ public class libraw_output_params_t {
      * }
      */
     public static void user_cblack(MemorySegment struct, long index0, int fieldValue) {
-        user_cblack$ELEM_HANDLE.set(struct, 0L, index0, fieldValue);
+        user_cblack$ELEM_HANDLE.set(struct, user_cblack$OFFSET, index0, fieldValue);
     }
 
     private static final OfInt user_sat$LAYOUT = (OfInt)$LAYOUT.select(groupElement("user_sat"));
@@ -1426,7 +1427,7 @@ public class libraw_output_params_t {
         return user_sat$LAYOUT;
     }
 
-    private static final long user_sat$OFFSET = 240;
+    private static final long user_sat$OFFSET = $LAYOUT.byteOffset(groupElement("user_sat"));
 
     /**
      * Offset for field:
@@ -1470,7 +1471,7 @@ public class libraw_output_params_t {
         return med_passes$LAYOUT;
     }
 
-    private static final long med_passes$OFFSET = 244;
+    private static final long med_passes$OFFSET = $LAYOUT.byteOffset(groupElement("med_passes"));
 
     /**
      * Offset for field:
@@ -1514,7 +1515,7 @@ public class libraw_output_params_t {
         return auto_bright_thr$LAYOUT;
     }
 
-    private static final long auto_bright_thr$OFFSET = 248;
+    private static final long auto_bright_thr$OFFSET = $LAYOUT.byteOffset(groupElement("auto_bright_thr"));
 
     /**
      * Offset for field:
@@ -1558,7 +1559,7 @@ public class libraw_output_params_t {
         return adjust_maximum_thr$LAYOUT;
     }
 
-    private static final long adjust_maximum_thr$OFFSET = 252;
+    private static final long adjust_maximum_thr$OFFSET = $LAYOUT.byteOffset(groupElement("adjust_maximum_thr"));
 
     /**
      * Offset for field:
@@ -1602,7 +1603,7 @@ public class libraw_output_params_t {
         return no_auto_bright$LAYOUT;
     }
 
-    private static final long no_auto_bright$OFFSET = 256;
+    private static final long no_auto_bright$OFFSET = $LAYOUT.byteOffset(groupElement("no_auto_bright"));
 
     /**
      * Offset for field:
@@ -1646,7 +1647,7 @@ public class libraw_output_params_t {
         return use_fuji_rotate$LAYOUT;
     }
 
-    private static final long use_fuji_rotate$OFFSET = 260;
+    private static final long use_fuji_rotate$OFFSET = $LAYOUT.byteOffset(groupElement("use_fuji_rotate"));
 
     /**
      * Offset for field:
@@ -1678,6 +1679,50 @@ public class libraw_output_params_t {
         struct.set(use_fuji_rotate$LAYOUT, use_fuji_rotate$OFFSET, fieldValue);
     }
 
+    private static final OfInt use_p1_correction$LAYOUT = (OfInt)$LAYOUT.select(groupElement("use_p1_correction"));
+
+    /**
+     * Layout for field:
+     * {@snippet lang=c :
+     * int use_p1_correction
+     * }
+     */
+    public static final OfInt use_p1_correction$layout() {
+        return use_p1_correction$LAYOUT;
+    }
+
+    private static final long use_p1_correction$OFFSET = $LAYOUT.byteOffset(groupElement("use_p1_correction"));
+
+    /**
+     * Offset for field:
+     * {@snippet lang=c :
+     * int use_p1_correction
+     * }
+     */
+    public static final long use_p1_correction$offset() {
+        return use_p1_correction$OFFSET;
+    }
+
+    /**
+     * Getter for field:
+     * {@snippet lang=c :
+     * int use_p1_correction
+     * }
+     */
+    public static int use_p1_correction(MemorySegment struct) {
+        return struct.get(use_p1_correction$LAYOUT, use_p1_correction$OFFSET);
+    }
+
+    /**
+     * Setter for field:
+     * {@snippet lang=c :
+     * int use_p1_correction
+     * }
+     */
+    public static void use_p1_correction(MemorySegment struct, int fieldValue) {
+        struct.set(use_p1_correction$LAYOUT, use_p1_correction$OFFSET, fieldValue);
+    }
+
     private static final OfInt green_matching$LAYOUT = (OfInt)$LAYOUT.select(groupElement("green_matching"));
 
     /**
@@ -1690,7 +1735,7 @@ public class libraw_output_params_t {
         return green_matching$LAYOUT;
     }
 
-    private static final long green_matching$OFFSET = 264;
+    private static final long green_matching$OFFSET = $LAYOUT.byteOffset(groupElement("green_matching"));
 
     /**
      * Offset for field:
@@ -1734,7 +1779,7 @@ public class libraw_output_params_t {
         return dcb_iterations$LAYOUT;
     }
 
-    private static final long dcb_iterations$OFFSET = 268;
+    private static final long dcb_iterations$OFFSET = $LAYOUT.byteOffset(groupElement("dcb_iterations"));
 
     /**
      * Offset for field:
@@ -1778,7 +1823,7 @@ public class libraw_output_params_t {
         return dcb_enhance_fl$LAYOUT;
     }
 
-    private static final long dcb_enhance_fl$OFFSET = 272;
+    private static final long dcb_enhance_fl$OFFSET = $LAYOUT.byteOffset(groupElement("dcb_enhance_fl"));
 
     /**
      * Offset for field:
@@ -1822,7 +1867,7 @@ public class libraw_output_params_t {
         return fbdd_noiserd$LAYOUT;
     }
 
-    private static final long fbdd_noiserd$OFFSET = 276;
+    private static final long fbdd_noiserd$OFFSET = $LAYOUT.byteOffset(groupElement("fbdd_noiserd"));
 
     /**
      * Offset for field:
@@ -1866,7 +1911,7 @@ public class libraw_output_params_t {
         return exp_correc$LAYOUT;
     }
 
-    private static final long exp_correc$OFFSET = 280;
+    private static final long exp_correc$OFFSET = $LAYOUT.byteOffset(groupElement("exp_correc"));
 
     /**
      * Offset for field:
@@ -1910,7 +1955,7 @@ public class libraw_output_params_t {
         return exp_shift$LAYOUT;
     }
 
-    private static final long exp_shift$OFFSET = 284;
+    private static final long exp_shift$OFFSET = $LAYOUT.byteOffset(groupElement("exp_shift"));
 
     /**
      * Offset for field:
@@ -1954,7 +1999,7 @@ public class libraw_output_params_t {
         return exp_preser$LAYOUT;
     }
 
-    private static final long exp_preser$OFFSET = 288;
+    private static final long exp_preser$OFFSET = $LAYOUT.byteOffset(groupElement("exp_preser"));
 
     /**
      * Offset for field:
@@ -1998,7 +2043,7 @@ public class libraw_output_params_t {
         return no_auto_scale$LAYOUT;
     }
 
-    private static final long no_auto_scale$OFFSET = 292;
+    private static final long no_auto_scale$OFFSET = $LAYOUT.byteOffset(groupElement("no_auto_scale"));
 
     /**
      * Offset for field:
@@ -2042,7 +2087,7 @@ public class libraw_output_params_t {
         return no_interpolation$LAYOUT;
     }
 
-    private static final long no_interpolation$OFFSET = 296;
+    private static final long no_interpolation$OFFSET = $LAYOUT.byteOffset(groupElement("no_interpolation"));
 
     /**
      * Offset for field:

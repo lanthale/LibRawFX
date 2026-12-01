@@ -42,6 +42,7 @@ import static java.lang.foreign.MemoryLayout.PathElement.*;
  *     ushort HDR[2];
  *     ushort group2010;
  *     ushort group9050;
+ *     ushort len_group9050;
  *     ushort real_iso_offset;
  *     ushort MeteringMode_offset;
  *     ushort ExposureProgram_offset;
@@ -70,6 +71,7 @@ import static java.lang.foreign.MemoryLayout.PathElement.*;
  *     unsigned int Quality;
  *     ushort FileFormat;
  *     char MetaVersion[16];
+ *     float AspectRatio;
  * }
  * }
  */
@@ -109,11 +111,11 @@ public class libraw_sony_info_t {
         MemoryLayout.sequenceLayout(2, libraw_h.C_SHORT).withName("HDR"),
         libraw_h.C_SHORT.withName("group2010"),
         libraw_h.C_SHORT.withName("group9050"),
+        libraw_h.C_SHORT.withName("len_group9050"),
         libraw_h.C_SHORT.withName("real_iso_offset"),
         libraw_h.C_SHORT.withName("MeteringMode_offset"),
         libraw_h.C_SHORT.withName("ExposureProgram_offset"),
         libraw_h.C_SHORT.withName("ReleaseMode2_offset"),
-        MemoryLayout.paddingLayout(2),
         libraw_h.C_INT.withName("MinoltaCamID"),
         libraw_h.C_FLOAT.withName("firmware"),
         libraw_h.C_SHORT.withName("ImageCount3_offset"),
@@ -141,8 +143,9 @@ public class libraw_sony_info_t {
         libraw_h.C_INT.withName("Quality"),
         libraw_h.C_SHORT.withName("FileFormat"),
         MemoryLayout.sequenceLayout(16, libraw_h.C_CHAR).withName("MetaVersion"),
-        MemoryLayout.paddingLayout(2)
-    ).withName("$anon$641:11");
+        MemoryLayout.paddingLayout(2),
+        libraw_h.C_FLOAT.withName("AspectRatio")
+    ).withName("$anon$677:11");
 
     /**
      * The layout of this struct
@@ -163,7 +166,7 @@ public class libraw_sony_info_t {
         return CameraType$LAYOUT;
     }
 
-    private static final long CameraType$OFFSET = 0;
+    private static final long CameraType$OFFSET = $LAYOUT.byteOffset(groupElement("CameraType"));
 
     /**
      * Offset for field:
@@ -207,7 +210,7 @@ public class libraw_sony_info_t {
         return Sony0x9400_version$LAYOUT;
     }
 
-    private static final long Sony0x9400_version$OFFSET = 2;
+    private static final long Sony0x9400_version$OFFSET = $LAYOUT.byteOffset(groupElement("Sony0x9400_version"));
 
     /**
      * Offset for field:
@@ -251,7 +254,7 @@ public class libraw_sony_info_t {
         return Sony0x9400_ReleaseMode2$LAYOUT;
     }
 
-    private static final long Sony0x9400_ReleaseMode2$OFFSET = 3;
+    private static final long Sony0x9400_ReleaseMode2$OFFSET = $LAYOUT.byteOffset(groupElement("Sony0x9400_ReleaseMode2"));
 
     /**
      * Offset for field:
@@ -295,7 +298,7 @@ public class libraw_sony_info_t {
         return Sony0x9400_SequenceImageNumber$LAYOUT;
     }
 
-    private static final long Sony0x9400_SequenceImageNumber$OFFSET = 4;
+    private static final long Sony0x9400_SequenceImageNumber$OFFSET = $LAYOUT.byteOffset(groupElement("Sony0x9400_SequenceImageNumber"));
 
     /**
      * Offset for field:
@@ -339,7 +342,7 @@ public class libraw_sony_info_t {
         return Sony0x9400_SequenceLength1$LAYOUT;
     }
 
-    private static final long Sony0x9400_SequenceLength1$OFFSET = 8;
+    private static final long Sony0x9400_SequenceLength1$OFFSET = $LAYOUT.byteOffset(groupElement("Sony0x9400_SequenceLength1"));
 
     /**
      * Offset for field:
@@ -383,7 +386,7 @@ public class libraw_sony_info_t {
         return Sony0x9400_SequenceFileNumber$LAYOUT;
     }
 
-    private static final long Sony0x9400_SequenceFileNumber$OFFSET = 12;
+    private static final long Sony0x9400_SequenceFileNumber$OFFSET = $LAYOUT.byteOffset(groupElement("Sony0x9400_SequenceFileNumber"));
 
     /**
      * Offset for field:
@@ -427,7 +430,7 @@ public class libraw_sony_info_t {
         return Sony0x9400_SequenceLength2$LAYOUT;
     }
 
-    private static final long Sony0x9400_SequenceLength2$OFFSET = 16;
+    private static final long Sony0x9400_SequenceLength2$OFFSET = $LAYOUT.byteOffset(groupElement("Sony0x9400_SequenceLength2"));
 
     /**
      * Offset for field:
@@ -471,7 +474,7 @@ public class libraw_sony_info_t {
         return AFAreaModeSetting$LAYOUT;
     }
 
-    private static final long AFAreaModeSetting$OFFSET = 17;
+    private static final long AFAreaModeSetting$OFFSET = $LAYOUT.byteOffset(groupElement("AFAreaModeSetting"));
 
     /**
      * Offset for field:
@@ -515,7 +518,7 @@ public class libraw_sony_info_t {
         return AFAreaMode$LAYOUT;
     }
 
-    private static final long AFAreaMode$OFFSET = 18;
+    private static final long AFAreaMode$OFFSET = $LAYOUT.byteOffset(groupElement("AFAreaMode"));
 
     /**
      * Offset for field:
@@ -559,7 +562,7 @@ public class libraw_sony_info_t {
         return FlexibleSpotPosition$LAYOUT;
     }
 
-    private static final long FlexibleSpotPosition$OFFSET = 20;
+    private static final long FlexibleSpotPosition$OFFSET = $LAYOUT.byteOffset(groupElement("FlexibleSpotPosition"));
 
     /**
      * Offset for field:
@@ -611,7 +614,7 @@ public class libraw_sony_info_t {
      * }
      */
     public static short FlexibleSpotPosition(MemorySegment struct, long index0) {
-        return (short)FlexibleSpotPosition$ELEM_HANDLE.get(struct, 0L, index0);
+        return (short)FlexibleSpotPosition$ELEM_HANDLE.get(struct, FlexibleSpotPosition$OFFSET, index0);
     }
 
     /**
@@ -621,7 +624,7 @@ public class libraw_sony_info_t {
      * }
      */
     public static void FlexibleSpotPosition(MemorySegment struct, long index0, short fieldValue) {
-        FlexibleSpotPosition$ELEM_HANDLE.set(struct, 0L, index0, fieldValue);
+        FlexibleSpotPosition$ELEM_HANDLE.set(struct, FlexibleSpotPosition$OFFSET, index0, fieldValue);
     }
 
     private static final OfByte AFPointSelected$LAYOUT = (OfByte)$LAYOUT.select(groupElement("AFPointSelected"));
@@ -636,7 +639,7 @@ public class libraw_sony_info_t {
         return AFPointSelected$LAYOUT;
     }
 
-    private static final long AFPointSelected$OFFSET = 24;
+    private static final long AFPointSelected$OFFSET = $LAYOUT.byteOffset(groupElement("AFPointSelected"));
 
     /**
      * Offset for field:
@@ -680,7 +683,7 @@ public class libraw_sony_info_t {
         return AFPointSelected_0x201e$LAYOUT;
     }
 
-    private static final long AFPointSelected_0x201e$OFFSET = 25;
+    private static final long AFPointSelected_0x201e$OFFSET = $LAYOUT.byteOffset(groupElement("AFPointSelected_0x201e"));
 
     /**
      * Offset for field:
@@ -724,7 +727,7 @@ public class libraw_sony_info_t {
         return nAFPointsUsed$LAYOUT;
     }
 
-    private static final long nAFPointsUsed$OFFSET = 26;
+    private static final long nAFPointsUsed$OFFSET = $LAYOUT.byteOffset(groupElement("nAFPointsUsed"));
 
     /**
      * Offset for field:
@@ -768,7 +771,7 @@ public class libraw_sony_info_t {
         return AFPointsUsed$LAYOUT;
     }
 
-    private static final long AFPointsUsed$OFFSET = 28;
+    private static final long AFPointsUsed$OFFSET = $LAYOUT.byteOffset(groupElement("AFPointsUsed"));
 
     /**
      * Offset for field:
@@ -820,7 +823,7 @@ public class libraw_sony_info_t {
      * }
      */
     public static byte AFPointsUsed(MemorySegment struct, long index0) {
-        return (byte)AFPointsUsed$ELEM_HANDLE.get(struct, 0L, index0);
+        return (byte)AFPointsUsed$ELEM_HANDLE.get(struct, AFPointsUsed$OFFSET, index0);
     }
 
     /**
@@ -830,7 +833,7 @@ public class libraw_sony_info_t {
      * }
      */
     public static void AFPointsUsed(MemorySegment struct, long index0, byte fieldValue) {
-        AFPointsUsed$ELEM_HANDLE.set(struct, 0L, index0, fieldValue);
+        AFPointsUsed$ELEM_HANDLE.set(struct, AFPointsUsed$OFFSET, index0, fieldValue);
     }
 
     private static final OfByte AFTracking$LAYOUT = (OfByte)$LAYOUT.select(groupElement("AFTracking"));
@@ -845,7 +848,7 @@ public class libraw_sony_info_t {
         return AFTracking$LAYOUT;
     }
 
-    private static final long AFTracking$OFFSET = 38;
+    private static final long AFTracking$OFFSET = $LAYOUT.byteOffset(groupElement("AFTracking"));
 
     /**
      * Offset for field:
@@ -889,7 +892,7 @@ public class libraw_sony_info_t {
         return AFType$LAYOUT;
     }
 
-    private static final long AFType$OFFSET = 39;
+    private static final long AFType$OFFSET = $LAYOUT.byteOffset(groupElement("AFType"));
 
     /**
      * Offset for field:
@@ -933,7 +936,7 @@ public class libraw_sony_info_t {
         return FocusLocation$LAYOUT;
     }
 
-    private static final long FocusLocation$OFFSET = 40;
+    private static final long FocusLocation$OFFSET = $LAYOUT.byteOffset(groupElement("FocusLocation"));
 
     /**
      * Offset for field:
@@ -985,7 +988,7 @@ public class libraw_sony_info_t {
      * }
      */
     public static short FocusLocation(MemorySegment struct, long index0) {
-        return (short)FocusLocation$ELEM_HANDLE.get(struct, 0L, index0);
+        return (short)FocusLocation$ELEM_HANDLE.get(struct, FocusLocation$OFFSET, index0);
     }
 
     /**
@@ -995,7 +998,7 @@ public class libraw_sony_info_t {
      * }
      */
     public static void FocusLocation(MemorySegment struct, long index0, short fieldValue) {
-        FocusLocation$ELEM_HANDLE.set(struct, 0L, index0, fieldValue);
+        FocusLocation$ELEM_HANDLE.set(struct, FocusLocation$OFFSET, index0, fieldValue);
     }
 
     private static final OfShort FocusPosition$LAYOUT = (OfShort)$LAYOUT.select(groupElement("FocusPosition"));
@@ -1010,7 +1013,7 @@ public class libraw_sony_info_t {
         return FocusPosition$LAYOUT;
     }
 
-    private static final long FocusPosition$OFFSET = 48;
+    private static final long FocusPosition$OFFSET = $LAYOUT.byteOffset(groupElement("FocusPosition"));
 
     /**
      * Offset for field:
@@ -1054,7 +1057,7 @@ public class libraw_sony_info_t {
         return AFMicroAdjValue$LAYOUT;
     }
 
-    private static final long AFMicroAdjValue$OFFSET = 50;
+    private static final long AFMicroAdjValue$OFFSET = $LAYOUT.byteOffset(groupElement("AFMicroAdjValue"));
 
     /**
      * Offset for field:
@@ -1098,7 +1101,7 @@ public class libraw_sony_info_t {
         return AFMicroAdjOn$LAYOUT;
     }
 
-    private static final long AFMicroAdjOn$OFFSET = 51;
+    private static final long AFMicroAdjOn$OFFSET = $LAYOUT.byteOffset(groupElement("AFMicroAdjOn"));
 
     /**
      * Offset for field:
@@ -1142,7 +1145,7 @@ public class libraw_sony_info_t {
         return AFMicroAdjRegisteredLenses$LAYOUT;
     }
 
-    private static final long AFMicroAdjRegisteredLenses$OFFSET = 52;
+    private static final long AFMicroAdjRegisteredLenses$OFFSET = $LAYOUT.byteOffset(groupElement("AFMicroAdjRegisteredLenses"));
 
     /**
      * Offset for field:
@@ -1186,7 +1189,7 @@ public class libraw_sony_info_t {
         return VariableLowPassFilter$LAYOUT;
     }
 
-    private static final long VariableLowPassFilter$OFFSET = 54;
+    private static final long VariableLowPassFilter$OFFSET = $LAYOUT.byteOffset(groupElement("VariableLowPassFilter"));
 
     /**
      * Offset for field:
@@ -1230,7 +1233,7 @@ public class libraw_sony_info_t {
         return LongExposureNoiseReduction$LAYOUT;
     }
 
-    private static final long LongExposureNoiseReduction$OFFSET = 56;
+    private static final long LongExposureNoiseReduction$OFFSET = $LAYOUT.byteOffset(groupElement("LongExposureNoiseReduction"));
 
     /**
      * Offset for field:
@@ -1274,7 +1277,7 @@ public class libraw_sony_info_t {
         return HighISONoiseReduction$LAYOUT;
     }
 
-    private static final long HighISONoiseReduction$OFFSET = 60;
+    private static final long HighISONoiseReduction$OFFSET = $LAYOUT.byteOffset(groupElement("HighISONoiseReduction"));
 
     /**
      * Offset for field:
@@ -1318,7 +1321,7 @@ public class libraw_sony_info_t {
         return HDR$LAYOUT;
     }
 
-    private static final long HDR$OFFSET = 62;
+    private static final long HDR$OFFSET = $LAYOUT.byteOffset(groupElement("HDR"));
 
     /**
      * Offset for field:
@@ -1370,7 +1373,7 @@ public class libraw_sony_info_t {
      * }
      */
     public static short HDR(MemorySegment struct, long index0) {
-        return (short)HDR$ELEM_HANDLE.get(struct, 0L, index0);
+        return (short)HDR$ELEM_HANDLE.get(struct, HDR$OFFSET, index0);
     }
 
     /**
@@ -1380,7 +1383,7 @@ public class libraw_sony_info_t {
      * }
      */
     public static void HDR(MemorySegment struct, long index0, short fieldValue) {
-        HDR$ELEM_HANDLE.set(struct, 0L, index0, fieldValue);
+        HDR$ELEM_HANDLE.set(struct, HDR$OFFSET, index0, fieldValue);
     }
 
     private static final OfShort group2010$LAYOUT = (OfShort)$LAYOUT.select(groupElement("group2010"));
@@ -1395,7 +1398,7 @@ public class libraw_sony_info_t {
         return group2010$LAYOUT;
     }
 
-    private static final long group2010$OFFSET = 66;
+    private static final long group2010$OFFSET = $LAYOUT.byteOffset(groupElement("group2010"));
 
     /**
      * Offset for field:
@@ -1439,7 +1442,7 @@ public class libraw_sony_info_t {
         return group9050$LAYOUT;
     }
 
-    private static final long group9050$OFFSET = 68;
+    private static final long group9050$OFFSET = $LAYOUT.byteOffset(groupElement("group9050"));
 
     /**
      * Offset for field:
@@ -1471,6 +1474,50 @@ public class libraw_sony_info_t {
         struct.set(group9050$LAYOUT, group9050$OFFSET, fieldValue);
     }
 
+    private static final OfShort len_group9050$LAYOUT = (OfShort)$LAYOUT.select(groupElement("len_group9050"));
+
+    /**
+     * Layout for field:
+     * {@snippet lang=c :
+     * ushort len_group9050
+     * }
+     */
+    public static final OfShort len_group9050$layout() {
+        return len_group9050$LAYOUT;
+    }
+
+    private static final long len_group9050$OFFSET = $LAYOUT.byteOffset(groupElement("len_group9050"));
+
+    /**
+     * Offset for field:
+     * {@snippet lang=c :
+     * ushort len_group9050
+     * }
+     */
+    public static final long len_group9050$offset() {
+        return len_group9050$OFFSET;
+    }
+
+    /**
+     * Getter for field:
+     * {@snippet lang=c :
+     * ushort len_group9050
+     * }
+     */
+    public static short len_group9050(MemorySegment struct) {
+        return struct.get(len_group9050$LAYOUT, len_group9050$OFFSET);
+    }
+
+    /**
+     * Setter for field:
+     * {@snippet lang=c :
+     * ushort len_group9050
+     * }
+     */
+    public static void len_group9050(MemorySegment struct, short fieldValue) {
+        struct.set(len_group9050$LAYOUT, len_group9050$OFFSET, fieldValue);
+    }
+
     private static final OfShort real_iso_offset$LAYOUT = (OfShort)$LAYOUT.select(groupElement("real_iso_offset"));
 
     /**
@@ -1483,7 +1530,7 @@ public class libraw_sony_info_t {
         return real_iso_offset$LAYOUT;
     }
 
-    private static final long real_iso_offset$OFFSET = 70;
+    private static final long real_iso_offset$OFFSET = $LAYOUT.byteOffset(groupElement("real_iso_offset"));
 
     /**
      * Offset for field:
@@ -1527,7 +1574,7 @@ public class libraw_sony_info_t {
         return MeteringMode_offset$LAYOUT;
     }
 
-    private static final long MeteringMode_offset$OFFSET = 72;
+    private static final long MeteringMode_offset$OFFSET = $LAYOUT.byteOffset(groupElement("MeteringMode_offset"));
 
     /**
      * Offset for field:
@@ -1571,7 +1618,7 @@ public class libraw_sony_info_t {
         return ExposureProgram_offset$LAYOUT;
     }
 
-    private static final long ExposureProgram_offset$OFFSET = 74;
+    private static final long ExposureProgram_offset$OFFSET = $LAYOUT.byteOffset(groupElement("ExposureProgram_offset"));
 
     /**
      * Offset for field:
@@ -1615,7 +1662,7 @@ public class libraw_sony_info_t {
         return ReleaseMode2_offset$LAYOUT;
     }
 
-    private static final long ReleaseMode2_offset$OFFSET = 76;
+    private static final long ReleaseMode2_offset$OFFSET = $LAYOUT.byteOffset(groupElement("ReleaseMode2_offset"));
 
     /**
      * Offset for field:
@@ -1659,7 +1706,7 @@ public class libraw_sony_info_t {
         return MinoltaCamID$LAYOUT;
     }
 
-    private static final long MinoltaCamID$OFFSET = 80;
+    private static final long MinoltaCamID$OFFSET = $LAYOUT.byteOffset(groupElement("MinoltaCamID"));
 
     /**
      * Offset for field:
@@ -1703,7 +1750,7 @@ public class libraw_sony_info_t {
         return firmware$LAYOUT;
     }
 
-    private static final long firmware$OFFSET = 84;
+    private static final long firmware$OFFSET = $LAYOUT.byteOffset(groupElement("firmware"));
 
     /**
      * Offset for field:
@@ -1747,7 +1794,7 @@ public class libraw_sony_info_t {
         return ImageCount3_offset$LAYOUT;
     }
 
-    private static final long ImageCount3_offset$OFFSET = 88;
+    private static final long ImageCount3_offset$OFFSET = $LAYOUT.byteOffset(groupElement("ImageCount3_offset"));
 
     /**
      * Offset for field:
@@ -1791,7 +1838,7 @@ public class libraw_sony_info_t {
         return ImageCount3$LAYOUT;
     }
 
-    private static final long ImageCount3$OFFSET = 92;
+    private static final long ImageCount3$OFFSET = $LAYOUT.byteOffset(groupElement("ImageCount3"));
 
     /**
      * Offset for field:
@@ -1835,7 +1882,7 @@ public class libraw_sony_info_t {
         return ElectronicFrontCurtainShutter$LAYOUT;
     }
 
-    private static final long ElectronicFrontCurtainShutter$OFFSET = 96;
+    private static final long ElectronicFrontCurtainShutter$OFFSET = $LAYOUT.byteOffset(groupElement("ElectronicFrontCurtainShutter"));
 
     /**
      * Offset for field:
@@ -1879,7 +1926,7 @@ public class libraw_sony_info_t {
         return MeteringMode2$LAYOUT;
     }
 
-    private static final long MeteringMode2$OFFSET = 100;
+    private static final long MeteringMode2$OFFSET = $LAYOUT.byteOffset(groupElement("MeteringMode2"));
 
     /**
      * Offset for field:
@@ -1923,7 +1970,7 @@ public class libraw_sony_info_t {
         return SonyDateTime$LAYOUT;
     }
 
-    private static final long SonyDateTime$OFFSET = 102;
+    private static final long SonyDateTime$OFFSET = $LAYOUT.byteOffset(groupElement("SonyDateTime"));
 
     /**
      * Offset for field:
@@ -1975,7 +2022,7 @@ public class libraw_sony_info_t {
      * }
      */
     public static byte SonyDateTime(MemorySegment struct, long index0) {
-        return (byte)SonyDateTime$ELEM_HANDLE.get(struct, 0L, index0);
+        return (byte)SonyDateTime$ELEM_HANDLE.get(struct, SonyDateTime$OFFSET, index0);
     }
 
     /**
@@ -1985,7 +2032,7 @@ public class libraw_sony_info_t {
      * }
      */
     public static void SonyDateTime(MemorySegment struct, long index0, byte fieldValue) {
-        SonyDateTime$ELEM_HANDLE.set(struct, 0L, index0, fieldValue);
+        SonyDateTime$ELEM_HANDLE.set(struct, SonyDateTime$OFFSET, index0, fieldValue);
     }
 
     private static final OfInt ShotNumberSincePowerUp$LAYOUT = (OfInt)$LAYOUT.select(groupElement("ShotNumberSincePowerUp"));
@@ -2000,7 +2047,7 @@ public class libraw_sony_info_t {
         return ShotNumberSincePowerUp$LAYOUT;
     }
 
-    private static final long ShotNumberSincePowerUp$OFFSET = 124;
+    private static final long ShotNumberSincePowerUp$OFFSET = $LAYOUT.byteOffset(groupElement("ShotNumberSincePowerUp"));
 
     /**
      * Offset for field:
@@ -2044,7 +2091,7 @@ public class libraw_sony_info_t {
         return PixelShiftGroupPrefix$LAYOUT;
     }
 
-    private static final long PixelShiftGroupPrefix$OFFSET = 128;
+    private static final long PixelShiftGroupPrefix$OFFSET = $LAYOUT.byteOffset(groupElement("PixelShiftGroupPrefix"));
 
     /**
      * Offset for field:
@@ -2088,7 +2135,7 @@ public class libraw_sony_info_t {
         return PixelShiftGroupID$LAYOUT;
     }
 
-    private static final long PixelShiftGroupID$OFFSET = 132;
+    private static final long PixelShiftGroupID$OFFSET = $LAYOUT.byteOffset(groupElement("PixelShiftGroupID"));
 
     /**
      * Offset for field:
@@ -2132,7 +2179,7 @@ public class libraw_sony_info_t {
         return nShotsInPixelShiftGroup$LAYOUT;
     }
 
-    private static final long nShotsInPixelShiftGroup$OFFSET = 136;
+    private static final long nShotsInPixelShiftGroup$OFFSET = $LAYOUT.byteOffset(groupElement("nShotsInPixelShiftGroup"));
 
     /**
      * Offset for field:
@@ -2176,7 +2223,7 @@ public class libraw_sony_info_t {
         return numInPixelShiftGroup$LAYOUT;
     }
 
-    private static final long numInPixelShiftGroup$OFFSET = 137;
+    private static final long numInPixelShiftGroup$OFFSET = $LAYOUT.byteOffset(groupElement("numInPixelShiftGroup"));
 
     /**
      * Offset for field:
@@ -2220,7 +2267,7 @@ public class libraw_sony_info_t {
         return prd_ImageHeight$LAYOUT;
     }
 
-    private static final long prd_ImageHeight$OFFSET = 138;
+    private static final long prd_ImageHeight$OFFSET = $LAYOUT.byteOffset(groupElement("prd_ImageHeight"));
 
     /**
      * Offset for field:
@@ -2264,7 +2311,7 @@ public class libraw_sony_info_t {
         return prd_ImageWidth$LAYOUT;
     }
 
-    private static final long prd_ImageWidth$OFFSET = 140;
+    private static final long prd_ImageWidth$OFFSET = $LAYOUT.byteOffset(groupElement("prd_ImageWidth"));
 
     /**
      * Offset for field:
@@ -2308,7 +2355,7 @@ public class libraw_sony_info_t {
         return prd_Total_bps$LAYOUT;
     }
 
-    private static final long prd_Total_bps$OFFSET = 142;
+    private static final long prd_Total_bps$OFFSET = $LAYOUT.byteOffset(groupElement("prd_Total_bps"));
 
     /**
      * Offset for field:
@@ -2352,7 +2399,7 @@ public class libraw_sony_info_t {
         return prd_Active_bps$LAYOUT;
     }
 
-    private static final long prd_Active_bps$OFFSET = 144;
+    private static final long prd_Active_bps$OFFSET = $LAYOUT.byteOffset(groupElement("prd_Active_bps"));
 
     /**
      * Offset for field:
@@ -2396,7 +2443,7 @@ public class libraw_sony_info_t {
         return prd_StorageMethod$LAYOUT;
     }
 
-    private static final long prd_StorageMethod$OFFSET = 146;
+    private static final long prd_StorageMethod$OFFSET = $LAYOUT.byteOffset(groupElement("prd_StorageMethod"));
 
     /**
      * Offset for field:
@@ -2440,7 +2487,7 @@ public class libraw_sony_info_t {
         return prd_BayerPattern$LAYOUT;
     }
 
-    private static final long prd_BayerPattern$OFFSET = 148;
+    private static final long prd_BayerPattern$OFFSET = $LAYOUT.byteOffset(groupElement("prd_BayerPattern"));
 
     /**
      * Offset for field:
@@ -2484,7 +2531,7 @@ public class libraw_sony_info_t {
         return SonyRawFileType$LAYOUT;
     }
 
-    private static final long SonyRawFileType$OFFSET = 150;
+    private static final long SonyRawFileType$OFFSET = $LAYOUT.byteOffset(groupElement("SonyRawFileType"));
 
     /**
      * Offset for field:
@@ -2528,7 +2575,7 @@ public class libraw_sony_info_t {
         return RAWFileType$LAYOUT;
     }
 
-    private static final long RAWFileType$OFFSET = 152;
+    private static final long RAWFileType$OFFSET = $LAYOUT.byteOffset(groupElement("RAWFileType"));
 
     /**
      * Offset for field:
@@ -2572,7 +2619,7 @@ public class libraw_sony_info_t {
         return RawSizeType$LAYOUT;
     }
 
-    private static final long RawSizeType$OFFSET = 154;
+    private static final long RawSizeType$OFFSET = $LAYOUT.byteOffset(groupElement("RawSizeType"));
 
     /**
      * Offset for field:
@@ -2616,7 +2663,7 @@ public class libraw_sony_info_t {
         return Quality$LAYOUT;
     }
 
-    private static final long Quality$OFFSET = 156;
+    private static final long Quality$OFFSET = $LAYOUT.byteOffset(groupElement("Quality"));
 
     /**
      * Offset for field:
@@ -2660,7 +2707,7 @@ public class libraw_sony_info_t {
         return FileFormat$LAYOUT;
     }
 
-    private static final long FileFormat$OFFSET = 160;
+    private static final long FileFormat$OFFSET = $LAYOUT.byteOffset(groupElement("FileFormat"));
 
     /**
      * Offset for field:
@@ -2704,7 +2751,7 @@ public class libraw_sony_info_t {
         return MetaVersion$LAYOUT;
     }
 
-    private static final long MetaVersion$OFFSET = 162;
+    private static final long MetaVersion$OFFSET = $LAYOUT.byteOffset(groupElement("MetaVersion"));
 
     /**
      * Offset for field:
@@ -2756,7 +2803,7 @@ public class libraw_sony_info_t {
      * }
      */
     public static byte MetaVersion(MemorySegment struct, long index0) {
-        return (byte)MetaVersion$ELEM_HANDLE.get(struct, 0L, index0);
+        return (byte)MetaVersion$ELEM_HANDLE.get(struct, MetaVersion$OFFSET, index0);
     }
 
     /**
@@ -2766,7 +2813,51 @@ public class libraw_sony_info_t {
      * }
      */
     public static void MetaVersion(MemorySegment struct, long index0, byte fieldValue) {
-        MetaVersion$ELEM_HANDLE.set(struct, 0L, index0, fieldValue);
+        MetaVersion$ELEM_HANDLE.set(struct, MetaVersion$OFFSET, index0, fieldValue);
+    }
+
+    private static final OfFloat AspectRatio$LAYOUT = (OfFloat)$LAYOUT.select(groupElement("AspectRatio"));
+
+    /**
+     * Layout for field:
+     * {@snippet lang=c :
+     * float AspectRatio
+     * }
+     */
+    public static final OfFloat AspectRatio$layout() {
+        return AspectRatio$LAYOUT;
+    }
+
+    private static final long AspectRatio$OFFSET = $LAYOUT.byteOffset(groupElement("AspectRatio"));
+
+    /**
+     * Offset for field:
+     * {@snippet lang=c :
+     * float AspectRatio
+     * }
+     */
+    public static final long AspectRatio$offset() {
+        return AspectRatio$OFFSET;
+    }
+
+    /**
+     * Getter for field:
+     * {@snippet lang=c :
+     * float AspectRatio
+     * }
+     */
+    public static float AspectRatio(MemorySegment struct) {
+        return struct.get(AspectRatio$LAYOUT, AspectRatio$OFFSET);
+    }
+
+    /**
+     * Setter for field:
+     * {@snippet lang=c :
+     * float AspectRatio
+     * }
+     */
+    public static void AspectRatio(MemorySegment struct, float fieldValue) {
+        struct.set(AspectRatio$LAYOUT, AspectRatio$OFFSET, fieldValue);
     }
 
     /**

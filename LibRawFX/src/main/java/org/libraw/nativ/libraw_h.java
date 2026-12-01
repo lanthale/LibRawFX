@@ -12,62 +12,17 @@ import java.util.stream.*;
 import static java.lang.foreign.ValueLayout.*;
 import static java.lang.foreign.MemoryLayout.PathElement.*;
 
-public class libraw_h {
+public class libraw_h extends libraw_h$shared {
 
     libraw_h() {
         // Should not be called directly
     }
 
     static final Arena LIBRARY_ARENA = Arena.ofAuto();
-    static final boolean TRACE_DOWNCALLS = Boolean.getBoolean("jextract.trace.downcalls");
-
-    static void traceDowncall(String name, Object... args) {
-         String traceArgs = Arrays.stream(args)
-                       .map(Object::toString)
-                       .collect(Collectors.joining(", "));
-         System.out.printf("%s(%s)\n", name, traceArgs);
-    }
-
-    static MemorySegment findOrThrow(String symbol) {
-        return SYMBOL_LOOKUP.find(symbol)
-            .orElseThrow(() -> new UnsatisfiedLinkError("unresolved symbol: " + symbol));
-    }
-
-    static MethodHandle upcallHandle(Class<?> fi, String name, FunctionDescriptor fdesc) {
-        try {
-            return MethodHandles.lookup().findVirtual(fi, name, fdesc.toMethodType());
-        } catch (ReflectiveOperationException ex) {
-            throw new AssertionError(ex);
-        }
-    }
-
-    static MemoryLayout align(MemoryLayout layout, long align) {
-        return switch (layout) {
-            case PaddingLayout p -> p;
-            case ValueLayout v -> v.withByteAlignment(align);
-            case GroupLayout g -> {
-                MemoryLayout[] alignedMembers = g.memberLayouts().stream()
-                        .map(m -> align(m, align)).toArray(MemoryLayout[]::new);
-                yield g instanceof StructLayout ?
-                        MemoryLayout.structLayout(alignedMembers) : MemoryLayout.unionLayout(alignedMembers);
-            }
-            case SequenceLayout s -> MemoryLayout.sequenceLayout(s.elementCount(), align(s.elementLayout(), align));
-        };
-    }
 
     static final SymbolLookup SYMBOL_LOOKUP = SymbolLookup.loaderLookup()
             .or(Linker.nativeLinker().defaultLookup());
 
-    public static final ValueLayout.OfBoolean C_BOOL = ValueLayout.JAVA_BOOLEAN;
-    public static final ValueLayout.OfByte C_CHAR = ValueLayout.JAVA_BYTE;
-    public static final ValueLayout.OfShort C_SHORT = ValueLayout.JAVA_SHORT;
-    public static final ValueLayout.OfInt C_INT = ValueLayout.JAVA_INT;
-    public static final ValueLayout.OfLong C_LONG_LONG = ValueLayout.JAVA_LONG;
-    public static final ValueLayout.OfFloat C_FLOAT = ValueLayout.JAVA_FLOAT;
-    public static final ValueLayout.OfDouble C_DOUBLE = ValueLayout.JAVA_DOUBLE;
-    public static final AddressLayout C_POINTER = ValueLayout.ADDRESS
-            .withTargetLayout(MemoryLayout.sequenceLayout(java.lang.Long.MAX_VALUE, JAVA_BYTE));
-    public static final ValueLayout.OfLong C_LONG = ValueLayout.JAVA_LONG;
     private static final int LIBRAW_MAX_METADATA_BLOCKS = (int)1024L;
     /**
      * {@snippet lang=c :
@@ -158,28 +113,28 @@ public class libraw_h {
     public static int LIBRAW_MAJOR_VERSION() {
         return LIBRAW_MAJOR_VERSION;
     }
-    private static final int LIBRAW_MINOR_VERSION = (int)21L;
+    private static final int LIBRAW_MINOR_VERSION = (int)22L;
     /**
      * {@snippet lang=c :
-     * #define LIBRAW_MINOR_VERSION 21
+     * #define LIBRAW_MINOR_VERSION 22
      * }
      */
     public static int LIBRAW_MINOR_VERSION() {
         return LIBRAW_MINOR_VERSION;
     }
-    private static final int LIBRAW_PATCH_VERSION = (int)4L;
+    private static final int LIBRAW_PATCH_VERSION = (int)3L;
     /**
      * {@snippet lang=c :
-     * #define LIBRAW_PATCH_VERSION 4
+     * #define LIBRAW_PATCH_VERSION 3
      * }
      */
     public static int LIBRAW_PATCH_VERSION() {
         return LIBRAW_PATCH_VERSION;
     }
-    private static final int LIBRAW_SHLIB_CURRENT = (int)23L;
+    private static final int LIBRAW_SHLIB_CURRENT = (int)25L;
     /**
      * {@snippet lang=c :
-     * #define LIBRAW_SHLIB_CURRENT 23
+     * #define LIBRAW_SHLIB_CURRENT 25
      * }
      */
     public static int LIBRAW_SHLIB_CURRENT() {
@@ -469,6 +424,15 @@ public class libraw_h {
      */
     public static int LIBRAW_ASWB_PENTAX() {
         return LIBRAW_ASWB_PENTAX;
+    }
+    private static final int LIBRAW_ASWB_SONY = (int)32L;
+    /**
+     * {@snippet lang=c :
+     * enum LibRaw_As_Shot_WB_Applied_codes.LIBRAW_ASWB_SONY = 32
+     * }
+     */
+    public static int LIBRAW_ASWB_SONY() {
+        return LIBRAW_ASWB_SONY;
     }
     private static final int LIBRAW_EXIFTAG_TYPE_UNKNOWN = (int)0L;
     /**
@@ -1414,6 +1378,15 @@ public class libraw_h {
      */
     public static int LIBRAW_COLORSPACE_MonochromeGamma() {
         return LIBRAW_COLORSPACE_MonochromeGamma;
+    }
+    private static final int LIBRAW_COLORSPACE_Rec2020 = (int)13L;
+    /**
+     * {@snippet lang=c :
+     * enum LibRaw_colorspace.LIBRAW_COLORSPACE_Rec2020 = 13
+     * }
+     */
+    public static int LIBRAW_COLORSPACE_Rec2020() {
+        return LIBRAW_COLORSPACE_Rec2020;
     }
     private static final int LIBRAW_COLORSPACE_Unknown = (int)255L;
     /**
@@ -3296,6 +3269,15 @@ public class libraw_h {
     public static int LIBRAW_SONY_Tag9050c() {
         return LIBRAW_SONY_Tag9050c;
     }
+    private static final int LIBRAW_SONY_Tag9050d = (int)4L;
+    /**
+     * {@snippet lang=c :
+     * enum LibRaw_Sony_0x9050_Type.LIBRAW_SONY_Tag9050d = 4
+     * }
+     */
+    public static int LIBRAW_SONY_Tag9050d() {
+        return LIBRAW_SONY_Tag9050d;
+    }
     private static final int LIBRAW_SONY_FOCUSMODE_MF = (int)0L;
     /**
      * {@snippet lang=c :
@@ -3926,6 +3908,33 @@ public class libraw_h {
     public static int LIBRAW_RAWOPTIONS_CANON_IGNORE_MAKERNOTES_ROTATION() {
         return LIBRAW_RAWOPTIONS_CANON_IGNORE_MAKERNOTES_ROTATION;
     }
+    private static final int LIBRAW_RAWOPTIONS_ALLOW_JPEGXL_PREVIEWS = (int)16777216L;
+    /**
+     * {@snippet lang=c :
+     * enum LibRaw_processing_options.LIBRAW_RAWOPTIONS_ALLOW_JPEGXL_PREVIEWS = 16777216
+     * }
+     */
+    public static int LIBRAW_RAWOPTIONS_ALLOW_JPEGXL_PREVIEWS() {
+        return LIBRAW_RAWOPTIONS_ALLOW_JPEGXL_PREVIEWS;
+    }
+    private static final int LIBRAW_RAWOPTIONS_CANON_CHECK_CAMERA_AUTO_ROTATION_MODE = (int)67108864L;
+    /**
+     * {@snippet lang=c :
+     * enum LibRaw_processing_options.LIBRAW_RAWOPTIONS_CANON_CHECK_CAMERA_AUTO_ROTATION_MODE = 67108864
+     * }
+     */
+    public static int LIBRAW_RAWOPTIONS_CANON_CHECK_CAMERA_AUTO_ROTATION_MODE() {
+        return LIBRAW_RAWOPTIONS_CANON_CHECK_CAMERA_AUTO_ROTATION_MODE;
+    }
+    private static final int LIBRAW_RAWOPTIONS_DNG_STAGE23_IFPRESENT_JPGJXL = (int)134217728L;
+    /**
+     * {@snippet lang=c :
+     * enum LibRaw_processing_options.LIBRAW_RAWOPTIONS_DNG_STAGE23_IFPRESENT_JPGJXL = 134217728
+     * }
+     */
+    public static int LIBRAW_RAWOPTIONS_DNG_STAGE23_IFPRESENT_JPGJXL() {
+        return LIBRAW_RAWOPTIONS_DNG_STAGE23_IFPRESENT_JPGJXL;
+    }
     private static final int LIBRAW_DECODER_HASCURVE = (int)16L;
     /**
      * {@snippet lang=c :
@@ -4285,6 +4294,33 @@ public class libraw_h {
      */
     public static int LIBRAW_WARN_RAWSPEED3_NOTLISTED() {
         return LIBRAW_WARN_RAWSPEED3_NOTLISTED;
+    }
+    private static final int LIBRAW_WARN_VENDOR_CROP_SUGGESTED = (int)33554432L;
+    /**
+     * {@snippet lang=c :
+     * enum LibRaw_warnings.LIBRAW_WARN_VENDOR_CROP_SUGGESTED = 33554432
+     * }
+     */
+    public static int LIBRAW_WARN_VENDOR_CROP_SUGGESTED() {
+        return LIBRAW_WARN_VENDOR_CROP_SUGGESTED;
+    }
+    private static final int LIBRAW_WARN_DNG_NOT_PROCESSED = (int)67108864L;
+    /**
+     * {@snippet lang=c :
+     * enum LibRaw_warnings.LIBRAW_WARN_DNG_NOT_PROCESSED = 67108864
+     * }
+     */
+    public static int LIBRAW_WARN_DNG_NOT_PROCESSED() {
+        return LIBRAW_WARN_DNG_NOT_PROCESSED;
+    }
+    private static final int LIBRAW_WARN_DNG_NOT_PARSED = (int)134217728L;
+    /**
+     * {@snippet lang=c :
+     * enum LibRaw_warnings.LIBRAW_WARN_DNG_NOT_PARSED = 134217728
+     * }
+     */
+    public static int LIBRAW_WARN_DNG_NOT_PARSED() {
+        return LIBRAW_WARN_DNG_NOT_PARSED;
     }
     private static final int LIBRAW_EXCEPTION_NONE = (int)0L;
     /**
@@ -4934,6 +4970,24 @@ public class libraw_h {
     public static int LIBRAW_INTERNAL_THUMBNAIL_X3F() {
         return LIBRAW_INTERNAL_THUMBNAIL_X3F;
     }
+    private static final int LIBRAW_INTERNAL_THUMBNAIL_DNG_YCBCR = (int)10L;
+    /**
+     * {@snippet lang=c :
+     * enum LibRaw_internal_thumbnail_formats.LIBRAW_INTERNAL_THUMBNAIL_DNG_YCBCR = 10
+     * }
+     */
+    public static int LIBRAW_INTERNAL_THUMBNAIL_DNG_YCBCR() {
+        return LIBRAW_INTERNAL_THUMBNAIL_DNG_YCBCR;
+    }
+    private static final int LIBRAW_INTERNAL_THUMBNAIL_JPEGXL = (int)11L;
+    /**
+     * {@snippet lang=c :
+     * enum LibRaw_internal_thumbnail_formats.LIBRAW_INTERNAL_THUMBNAIL_JPEGXL = 11
+     * }
+     */
+    public static int LIBRAW_INTERNAL_THUMBNAIL_JPEGXL() {
+        return LIBRAW_INTERNAL_THUMBNAIL_JPEGXL;
+    }
     private static final int LIBRAW_THUMBNAIL_UNKNOWN = (int)0L;
     /**
      * {@snippet lang=c :
@@ -4997,6 +5051,15 @@ public class libraw_h {
     public static int LIBRAW_THUMBNAIL_H265() {
         return LIBRAW_THUMBNAIL_H265;
     }
+    private static final int LIBRAW_THUMBNAIL_JPEGXL = (int)7L;
+    /**
+     * {@snippet lang=c :
+     * enum LibRaw_thumbnail_formats.LIBRAW_THUMBNAIL_JPEGXL = 7
+     * }
+     */
+    public static int LIBRAW_THUMBNAIL_JPEGXL() {
+        return LIBRAW_THUMBNAIL_JPEGXL;
+    }
     private static final int LIBRAW_IMAGE_JPEG = (int)1L;
     /**
      * {@snippet lang=c :
@@ -5014,6 +5077,24 @@ public class libraw_h {
      */
     public static int LIBRAW_IMAGE_BITMAP() {
         return LIBRAW_IMAGE_BITMAP;
+    }
+    private static final int LIBRAW_IMAGE_JPEGXL = (int)3L;
+    /**
+     * {@snippet lang=c :
+     * enum LibRaw_image_formats.LIBRAW_IMAGE_JPEGXL = 3
+     * }
+     */
+    public static int LIBRAW_IMAGE_JPEGXL() {
+        return LIBRAW_IMAGE_JPEGXL;
+    }
+    private static final int LIBRAW_IMAGE_H265 = (int)4L;
+    /**
+     * {@snippet lang=c :
+     * enum LibRaw_image_formats.LIBRAW_IMAGE_H265 = 4
+     * }
+     */
+    public static int LIBRAW_IMAGE_H265() {
+        return LIBRAW_IMAGE_H265;
     }
     /**
      * {@snippet lang=c :
@@ -5038,10 +5119,10 @@ public class libraw_h {
         public static final FunctionDescriptor DESC = FunctionDescriptor.ofVoid(
             libraw_h.C_POINTER,
             libraw_h.C_POINTER,
-            libraw_h.C_INT
+            libraw_h.C_LONG_LONG
         );
 
-        public static final MemorySegment ADDR = libraw_h.findOrThrow("default_data_callback");
+        public static final MemorySegment ADDR = SYMBOL_LOOKUP.findOrThrow("default_data_callback");
 
         public static final MethodHandle HANDLE = Linker.nativeLinker().downcallHandle(ADDR, DESC);
     }
@@ -5049,7 +5130,7 @@ public class libraw_h {
     /**
      * Function descriptor for:
      * {@snippet lang=c :
-     * void default_data_callback(void *data, const char *file, const int offset)
+     * void default_data_callback(void *data, const char *file, const INT64 offset)
      * }
      */
     public static FunctionDescriptor default_data_callback$descriptor() {
@@ -5059,7 +5140,7 @@ public class libraw_h {
     /**
      * Downcall method handle for:
      * {@snippet lang=c :
-     * void default_data_callback(void *data, const char *file, const int offset)
+     * void default_data_callback(void *data, const char *file, const INT64 offset)
      * }
      */
     public static MethodHandle default_data_callback$handle() {
@@ -5069,7 +5150,7 @@ public class libraw_h {
     /**
      * Address for:
      * {@snippet lang=c :
-     * void default_data_callback(void *data, const char *file, const int offset)
+     * void default_data_callback(void *data, const char *file, const INT64 offset)
      * }
      */
     public static MemorySegment default_data_callback$address() {
@@ -5078,16 +5159,18 @@ public class libraw_h {
 
     /**
      * {@snippet lang=c :
-     * void default_data_callback(void *data, const char *file, const int offset)
+     * void default_data_callback(void *data, const char *file, const INT64 offset)
      * }
      */
-    public static void default_data_callback(MemorySegment data, MemorySegment file, int offset) {
+    public static void default_data_callback(MemorySegment data, MemorySegment file, long offset) {
         var mh$ = default_data_callback.HANDLE;
         try {
             if (TRACE_DOWNCALLS) {
                 traceDowncall("default_data_callback", data, file, offset);
             }
             mh$.invokeExact(data, file, offset);
+        } catch (Error | RuntimeException ex) {
+           throw ex;
         } catch (Throwable ex$) {
            throw new AssertionError("should not reach here", ex$);
         }
@@ -5099,7 +5182,7 @@ public class libraw_h {
             libraw_h.C_INT
         );
 
-        public static final MemorySegment ADDR = libraw_h.findOrThrow("libraw_strerror");
+        public static final MemorySegment ADDR = SYMBOL_LOOKUP.findOrThrow("libraw_strerror");
 
         public static final MethodHandle HANDLE = Linker.nativeLinker().downcallHandle(ADDR, DESC);
     }
@@ -5146,6 +5229,8 @@ public class libraw_h {
                 traceDowncall("libraw_strerror", errorcode);
             }
             return (MemorySegment)mh$.invokeExact(errorcode);
+        } catch (Error | RuntimeException ex) {
+           throw ex;
         } catch (Throwable ex$) {
            throw new AssertionError("should not reach here", ex$);
         }
@@ -5157,7 +5242,7 @@ public class libraw_h {
             libraw_h.C_INT
         );
 
-        public static final MemorySegment ADDR = libraw_h.findOrThrow("libraw_strprogress");
+        public static final MemorySegment ADDR = SYMBOL_LOOKUP.findOrThrow("libraw_strprogress");
 
         public static final MethodHandle HANDLE = Linker.nativeLinker().downcallHandle(ADDR, DESC);
     }
@@ -5204,6 +5289,8 @@ public class libraw_h {
                 traceDowncall("libraw_strprogress", x0);
             }
             return (MemorySegment)mh$.invokeExact(x0);
+        } catch (Error | RuntimeException ex) {
+           throw ex;
         } catch (Throwable ex$) {
            throw new AssertionError("should not reach here", ex$);
         }
@@ -5215,7 +5302,7 @@ public class libraw_h {
             libraw_h.C_INT
         );
 
-        public static final MemorySegment ADDR = libraw_h.findOrThrow("libraw_init");
+        public static final MemorySegment ADDR = SYMBOL_LOOKUP.findOrThrow("libraw_init");
 
         public static final MethodHandle HANDLE = Linker.nativeLinker().downcallHandle(ADDR, DESC);
     }
@@ -5262,6 +5349,8 @@ public class libraw_h {
                 traceDowncall("libraw_init", flags);
             }
             return (MemorySegment)mh$.invokeExact(flags);
+        } catch (Error | RuntimeException ex) {
+           throw ex;
         } catch (Throwable ex$) {
            throw new AssertionError("should not reach here", ex$);
         }
@@ -5274,7 +5363,7 @@ public class libraw_h {
             libraw_h.C_POINTER
         );
 
-        public static final MemorySegment ADDR = libraw_h.findOrThrow("libraw_open_file");
+        public static final MemorySegment ADDR = SYMBOL_LOOKUP.findOrThrow("libraw_open_file");
 
         public static final MethodHandle HANDLE = Linker.nativeLinker().downcallHandle(ADDR, DESC);
     }
@@ -5321,6 +5410,8 @@ public class libraw_h {
                 traceDowncall("libraw_open_file", x0, x1);
             }
             return (int)mh$.invokeExact(x0, x1);
+        } catch (Error | RuntimeException ex) {
+           throw ex;
         } catch (Throwable ex$) {
            throw new AssertionError("should not reach here", ex$);
         }
@@ -5334,7 +5425,7 @@ public class libraw_h {
             libraw_h.C_LONG
         );
 
-        public static final MemorySegment ADDR = libraw_h.findOrThrow("libraw_open_buffer");
+        public static final MemorySegment ADDR = SYMBOL_LOOKUP.findOrThrow("libraw_open_buffer");
 
         public static final MethodHandle HANDLE = Linker.nativeLinker().downcallHandle(ADDR, DESC);
     }
@@ -5381,6 +5472,8 @@ public class libraw_h {
                 traceDowncall("libraw_open_buffer", x0, buffer, size);
             }
             return (int)mh$.invokeExact(x0, buffer, size);
+        } catch (Error | RuntimeException ex) {
+           throw ex;
         } catch (Throwable ex$) {
            throw new AssertionError("should not reach here", ex$);
         }
@@ -5405,7 +5498,7 @@ public class libraw_h {
             libraw_h.C_INT
         );
 
-        public static final MemorySegment ADDR = libraw_h.findOrThrow("libraw_open_bayer");
+        public static final MemorySegment ADDR = SYMBOL_LOOKUP.findOrThrow("libraw_open_bayer");
 
         public static final MethodHandle HANDLE = Linker.nativeLinker().downcallHandle(ADDR, DESC);
     }
@@ -5452,6 +5545,8 @@ public class libraw_h {
                 traceDowncall("libraw_open_bayer", lr, data, datalen, _raw_width, _raw_height, _left_margin, _top_margin, _right_margin, _bottom_margin, procflags, bayer_battern, unused_bits, otherflags, black_level);
             }
             return (int)mh$.invokeExact(lr, data, datalen, _raw_width, _raw_height, _left_margin, _top_margin, _right_margin, _bottom_margin, procflags, bayer_battern, unused_bits, otherflags, black_level);
+        } catch (Error | RuntimeException ex) {
+           throw ex;
         } catch (Throwable ex$) {
            throw new AssertionError("should not reach here", ex$);
         }
@@ -5463,7 +5558,7 @@ public class libraw_h {
             libraw_h.C_POINTER
         );
 
-        public static final MemorySegment ADDR = libraw_h.findOrThrow("libraw_unpack");
+        public static final MemorySegment ADDR = SYMBOL_LOOKUP.findOrThrow("libraw_unpack");
 
         public static final MethodHandle HANDLE = Linker.nativeLinker().downcallHandle(ADDR, DESC);
     }
@@ -5510,6 +5605,8 @@ public class libraw_h {
                 traceDowncall("libraw_unpack", x0);
             }
             return (int)mh$.invokeExact(x0);
+        } catch (Error | RuntimeException ex) {
+           throw ex;
         } catch (Throwable ex$) {
            throw new AssertionError("should not reach here", ex$);
         }
@@ -5521,7 +5618,7 @@ public class libraw_h {
             libraw_h.C_POINTER
         );
 
-        public static final MemorySegment ADDR = libraw_h.findOrThrow("libraw_unpack_thumb");
+        public static final MemorySegment ADDR = SYMBOL_LOOKUP.findOrThrow("libraw_unpack_thumb");
 
         public static final MethodHandle HANDLE = Linker.nativeLinker().downcallHandle(ADDR, DESC);
     }
@@ -5568,6 +5665,8 @@ public class libraw_h {
                 traceDowncall("libraw_unpack_thumb", x0);
             }
             return (int)mh$.invokeExact(x0);
+        } catch (Error | RuntimeException ex) {
+           throw ex;
         } catch (Throwable ex$) {
            throw new AssertionError("should not reach here", ex$);
         }
@@ -5580,7 +5679,7 @@ public class libraw_h {
             libraw_h.C_INT
         );
 
-        public static final MemorySegment ADDR = libraw_h.findOrThrow("libraw_unpack_thumb_ex");
+        public static final MemorySegment ADDR = SYMBOL_LOOKUP.findOrThrow("libraw_unpack_thumb_ex");
 
         public static final MethodHandle HANDLE = Linker.nativeLinker().downcallHandle(ADDR, DESC);
     }
@@ -5627,6 +5726,8 @@ public class libraw_h {
                 traceDowncall("libraw_unpack_thumb_ex", x0, x1);
             }
             return (int)mh$.invokeExact(x0, x1);
+        } catch (Error | RuntimeException ex) {
+           throw ex;
         } catch (Throwable ex$) {
            throw new AssertionError("should not reach here", ex$);
         }
@@ -5637,7 +5738,7 @@ public class libraw_h {
             libraw_h.C_POINTER
         );
 
-        public static final MemorySegment ADDR = libraw_h.findOrThrow("libraw_recycle_datastream");
+        public static final MemorySegment ADDR = SYMBOL_LOOKUP.findOrThrow("libraw_recycle_datastream");
 
         public static final MethodHandle HANDLE = Linker.nativeLinker().downcallHandle(ADDR, DESC);
     }
@@ -5684,6 +5785,8 @@ public class libraw_h {
                 traceDowncall("libraw_recycle_datastream", x0);
             }
             mh$.invokeExact(x0);
+        } catch (Error | RuntimeException ex) {
+           throw ex;
         } catch (Throwable ex$) {
            throw new AssertionError("should not reach here", ex$);
         }
@@ -5694,7 +5797,7 @@ public class libraw_h {
             libraw_h.C_POINTER
         );
 
-        public static final MemorySegment ADDR = libraw_h.findOrThrow("libraw_recycle");
+        public static final MemorySegment ADDR = SYMBOL_LOOKUP.findOrThrow("libraw_recycle");
 
         public static final MethodHandle HANDLE = Linker.nativeLinker().downcallHandle(ADDR, DESC);
     }
@@ -5741,6 +5844,8 @@ public class libraw_h {
                 traceDowncall("libraw_recycle", x0);
             }
             mh$.invokeExact(x0);
+        } catch (Error | RuntimeException ex) {
+           throw ex;
         } catch (Throwable ex$) {
            throw new AssertionError("should not reach here", ex$);
         }
@@ -5751,7 +5856,7 @@ public class libraw_h {
             libraw_h.C_POINTER
         );
 
-        public static final MemorySegment ADDR = libraw_h.findOrThrow("libraw_close");
+        public static final MemorySegment ADDR = SYMBOL_LOOKUP.findOrThrow("libraw_close");
 
         public static final MethodHandle HANDLE = Linker.nativeLinker().downcallHandle(ADDR, DESC);
     }
@@ -5798,6 +5903,8 @@ public class libraw_h {
                 traceDowncall("libraw_close", x0);
             }
             mh$.invokeExact(x0);
+        } catch (Error | RuntimeException ex) {
+           throw ex;
         } catch (Throwable ex$) {
            throw new AssertionError("should not reach here", ex$);
         }
@@ -5808,7 +5915,7 @@ public class libraw_h {
             libraw_h.C_POINTER
         );
 
-        public static final MemorySegment ADDR = libraw_h.findOrThrow("libraw_subtract_black");
+        public static final MemorySegment ADDR = SYMBOL_LOOKUP.findOrThrow("libraw_subtract_black");
 
         public static final MethodHandle HANDLE = Linker.nativeLinker().downcallHandle(ADDR, DESC);
     }
@@ -5855,6 +5962,8 @@ public class libraw_h {
                 traceDowncall("libraw_subtract_black", x0);
             }
             mh$.invokeExact(x0);
+        } catch (Error | RuntimeException ex) {
+           throw ex;
         } catch (Throwable ex$) {
            throw new AssertionError("should not reach here", ex$);
         }
@@ -5866,7 +5975,7 @@ public class libraw_h {
             libraw_h.C_POINTER
         );
 
-        public static final MemorySegment ADDR = libraw_h.findOrThrow("libraw_raw2image");
+        public static final MemorySegment ADDR = SYMBOL_LOOKUP.findOrThrow("libraw_raw2image");
 
         public static final MethodHandle HANDLE = Linker.nativeLinker().downcallHandle(ADDR, DESC);
     }
@@ -5913,6 +6022,8 @@ public class libraw_h {
                 traceDowncall("libraw_raw2image", x0);
             }
             return (int)mh$.invokeExact(x0);
+        } catch (Error | RuntimeException ex) {
+           throw ex;
         } catch (Throwable ex$) {
            throw new AssertionError("should not reach here", ex$);
         }
@@ -5923,7 +6034,7 @@ public class libraw_h {
             libraw_h.C_POINTER
         );
 
-        public static final MemorySegment ADDR = libraw_h.findOrThrow("libraw_free_image");
+        public static final MemorySegment ADDR = SYMBOL_LOOKUP.findOrThrow("libraw_free_image");
 
         public static final MethodHandle HANDLE = Linker.nativeLinker().downcallHandle(ADDR, DESC);
     }
@@ -5970,288 +6081,242 @@ public class libraw_h {
                 traceDowncall("libraw_free_image", x0);
             }
             mh$.invokeExact(x0);
+        } catch (Error | RuntimeException ex) {
+           throw ex;
         } catch (Throwable ex$) {
            throw new AssertionError("should not reach here", ex$);
         }
     }
 
+    private static class libraw_version {
+        public static final FunctionDescriptor DESC = FunctionDescriptor.of(
+            libraw_h.C_POINTER    );
+
+        public static final MemorySegment ADDR = SYMBOL_LOOKUP.findOrThrow("libraw_version");
+
+        public static final MethodHandle HANDLE = Linker.nativeLinker().downcallHandle(ADDR, DESC);
+    }
+
     /**
-     * Variadic invoker class for:
+     * Function descriptor for:
      * {@snippet lang=c :
      * const char *libraw_version()
      * }
      */
-    public static class libraw_version {
-        private static final FunctionDescriptor BASE_DESC = FunctionDescriptor.of(
-                libraw_h.C_POINTER        );
-        private static final MemorySegment ADDR = libraw_h.findOrThrow("libraw_version");
-
-        private final MethodHandle handle;
-        private final FunctionDescriptor descriptor;
-        private final MethodHandle spreader;
-
-        private libraw_version(MethodHandle handle, FunctionDescriptor descriptor, MethodHandle spreader) {
-            this.handle = handle;
-            this.descriptor = descriptor;
-            this.spreader = spreader;
-        }
-
-        /**
-         * Variadic invoker factory for:
-         * {@snippet lang=c :
-         * const char *libraw_version()
-         * }
-         */
-        public static libraw_version makeInvoker(MemoryLayout... layouts) {
-            FunctionDescriptor desc$ = BASE_DESC.appendArgumentLayouts(layouts);
-            Linker.Option fva$ = Linker.Option.firstVariadicArg(BASE_DESC.argumentLayouts().size());
-            var mh$ = Linker.nativeLinker().downcallHandle(ADDR, desc$, fva$);
-            var spreader$ = mh$.asSpreader(Object[].class, layouts.length);
-            return new libraw_version(mh$, desc$, spreader$);
-        }
-
-        /**
-         * {@return the address}
-         */
-        public static MemorySegment address() {
-            return ADDR;
-        }
-
-        /**
-         * {@return the specialized method handle}
-         */
-        public MethodHandle handle() {
-            return handle;
-        }
-
-        /**
-         * {@return the specialized descriptor}
-         */
-        public FunctionDescriptor descriptor() {
-            return descriptor;
-        }
-
-        public MemorySegment apply(Object... x0) {
-            try {
-                if (TRACE_DOWNCALLS) {
-                    traceDowncall("libraw_version", x0);
-                }
-                return (MemorySegment) spreader.invokeExact(x0);
-            } catch(IllegalArgumentException | ClassCastException ex$)  {
-                throw ex$; // rethrow IAE from passing wrong number/type of args
-            } catch (Throwable ex$) {
-               throw new AssertionError("should not reach here", ex$);
-            }
-        }
+    public static FunctionDescriptor libraw_version$descriptor() {
+        return libraw_version.DESC;
     }
 
     /**
-     * Variadic invoker class for:
+     * Downcall method handle for:
+     * {@snippet lang=c :
+     * const char *libraw_version()
+     * }
+     */
+    public static MethodHandle libraw_version$handle() {
+        return libraw_version.HANDLE;
+    }
+
+    /**
+     * Address for:
+     * {@snippet lang=c :
+     * const char *libraw_version()
+     * }
+     */
+    public static MemorySegment libraw_version$address() {
+        return libraw_version.ADDR;
+    }
+
+    /**
+     * {@snippet lang=c :
+     * const char *libraw_version()
+     * }
+     */
+    public static MemorySegment libraw_version() {
+        var mh$ = libraw_version.HANDLE;
+        try {
+            if (TRACE_DOWNCALLS) {
+                traceDowncall("libraw_version");
+            }
+            return (MemorySegment)mh$.invokeExact();
+        } catch (Error | RuntimeException ex) {
+           throw ex;
+        } catch (Throwable ex$) {
+           throw new AssertionError("should not reach here", ex$);
+        }
+    }
+
+    private static class libraw_versionNumber {
+        public static final FunctionDescriptor DESC = FunctionDescriptor.of(
+            libraw_h.C_INT    );
+
+        public static final MemorySegment ADDR = SYMBOL_LOOKUP.findOrThrow("libraw_versionNumber");
+
+        public static final MethodHandle HANDLE = Linker.nativeLinker().downcallHandle(ADDR, DESC);
+    }
+
+    /**
+     * Function descriptor for:
      * {@snippet lang=c :
      * int libraw_versionNumber()
      * }
      */
-    public static class libraw_versionNumber {
-        private static final FunctionDescriptor BASE_DESC = FunctionDescriptor.of(
-                libraw_h.C_INT        );
-        private static final MemorySegment ADDR = libraw_h.findOrThrow("libraw_versionNumber");
-
-        private final MethodHandle handle;
-        private final FunctionDescriptor descriptor;
-        private final MethodHandle spreader;
-
-        private libraw_versionNumber(MethodHandle handle, FunctionDescriptor descriptor, MethodHandle spreader) {
-            this.handle = handle;
-            this.descriptor = descriptor;
-            this.spreader = spreader;
-        }
-
-        /**
-         * Variadic invoker factory for:
-         * {@snippet lang=c :
-         * int libraw_versionNumber()
-         * }
-         */
-        public static libraw_versionNumber makeInvoker(MemoryLayout... layouts) {
-            FunctionDescriptor desc$ = BASE_DESC.appendArgumentLayouts(layouts);
-            Linker.Option fva$ = Linker.Option.firstVariadicArg(BASE_DESC.argumentLayouts().size());
-            var mh$ = Linker.nativeLinker().downcallHandle(ADDR, desc$, fva$);
-            var spreader$ = mh$.asSpreader(Object[].class, layouts.length);
-            return new libraw_versionNumber(mh$, desc$, spreader$);
-        }
-
-        /**
-         * {@return the address}
-         */
-        public static MemorySegment address() {
-            return ADDR;
-        }
-
-        /**
-         * {@return the specialized method handle}
-         */
-        public MethodHandle handle() {
-            return handle;
-        }
-
-        /**
-         * {@return the specialized descriptor}
-         */
-        public FunctionDescriptor descriptor() {
-            return descriptor;
-        }
-
-        public int apply(Object... x0) {
-            try {
-                if (TRACE_DOWNCALLS) {
-                    traceDowncall("libraw_versionNumber", x0);
-                }
-                return (int) spreader.invokeExact(x0);
-            } catch(IllegalArgumentException | ClassCastException ex$)  {
-                throw ex$; // rethrow IAE from passing wrong number/type of args
-            } catch (Throwable ex$) {
-               throw new AssertionError("should not reach here", ex$);
-            }
-        }
+    public static FunctionDescriptor libraw_versionNumber$descriptor() {
+        return libraw_versionNumber.DESC;
     }
 
     /**
-     * Variadic invoker class for:
+     * Downcall method handle for:
+     * {@snippet lang=c :
+     * int libraw_versionNumber()
+     * }
+     */
+    public static MethodHandle libraw_versionNumber$handle() {
+        return libraw_versionNumber.HANDLE;
+    }
+
+    /**
+     * Address for:
+     * {@snippet lang=c :
+     * int libraw_versionNumber()
+     * }
+     */
+    public static MemorySegment libraw_versionNumber$address() {
+        return libraw_versionNumber.ADDR;
+    }
+
+    /**
+     * {@snippet lang=c :
+     * int libraw_versionNumber()
+     * }
+     */
+    public static int libraw_versionNumber() {
+        var mh$ = libraw_versionNumber.HANDLE;
+        try {
+            if (TRACE_DOWNCALLS) {
+                traceDowncall("libraw_versionNumber");
+            }
+            return (int)mh$.invokeExact();
+        } catch (Error | RuntimeException ex) {
+           throw ex;
+        } catch (Throwable ex$) {
+           throw new AssertionError("should not reach here", ex$);
+        }
+    }
+
+    private static class libraw_cameraList {
+        public static final FunctionDescriptor DESC = FunctionDescriptor.of(
+            libraw_h.C_POINTER    );
+
+        public static final MemorySegment ADDR = SYMBOL_LOOKUP.findOrThrow("libraw_cameraList");
+
+        public static final MethodHandle HANDLE = Linker.nativeLinker().downcallHandle(ADDR, DESC);
+    }
+
+    /**
+     * Function descriptor for:
      * {@snippet lang=c :
      * const char **libraw_cameraList()
      * }
      */
-    public static class libraw_cameraList {
-        private static final FunctionDescriptor BASE_DESC = FunctionDescriptor.of(
-                libraw_h.C_POINTER        );
-        private static final MemorySegment ADDR = libraw_h.findOrThrow("libraw_cameraList");
-
-        private final MethodHandle handle;
-        private final FunctionDescriptor descriptor;
-        private final MethodHandle spreader;
-
-        private libraw_cameraList(MethodHandle handle, FunctionDescriptor descriptor, MethodHandle spreader) {
-            this.handle = handle;
-            this.descriptor = descriptor;
-            this.spreader = spreader;
-        }
-
-        /**
-         * Variadic invoker factory for:
-         * {@snippet lang=c :
-         * const char **libraw_cameraList()
-         * }
-         */
-        public static libraw_cameraList makeInvoker(MemoryLayout... layouts) {
-            FunctionDescriptor desc$ = BASE_DESC.appendArgumentLayouts(layouts);
-            Linker.Option fva$ = Linker.Option.firstVariadicArg(BASE_DESC.argumentLayouts().size());
-            var mh$ = Linker.nativeLinker().downcallHandle(ADDR, desc$, fva$);
-            var spreader$ = mh$.asSpreader(Object[].class, layouts.length);
-            return new libraw_cameraList(mh$, desc$, spreader$);
-        }
-
-        /**
-         * {@return the address}
-         */
-        public static MemorySegment address() {
-            return ADDR;
-        }
-
-        /**
-         * {@return the specialized method handle}
-         */
-        public MethodHandle handle() {
-            return handle;
-        }
-
-        /**
-         * {@return the specialized descriptor}
-         */
-        public FunctionDescriptor descriptor() {
-            return descriptor;
-        }
-
-        public MemorySegment apply(Object... x0) {
-            try {
-                if (TRACE_DOWNCALLS) {
-                    traceDowncall("libraw_cameraList", x0);
-                }
-                return (MemorySegment) spreader.invokeExact(x0);
-            } catch(IllegalArgumentException | ClassCastException ex$)  {
-                throw ex$; // rethrow IAE from passing wrong number/type of args
-            } catch (Throwable ex$) {
-               throw new AssertionError("should not reach here", ex$);
-            }
-        }
+    public static FunctionDescriptor libraw_cameraList$descriptor() {
+        return libraw_cameraList.DESC;
     }
 
     /**
-     * Variadic invoker class for:
+     * Downcall method handle for:
+     * {@snippet lang=c :
+     * const char **libraw_cameraList()
+     * }
+     */
+    public static MethodHandle libraw_cameraList$handle() {
+        return libraw_cameraList.HANDLE;
+    }
+
+    /**
+     * Address for:
+     * {@snippet lang=c :
+     * const char **libraw_cameraList()
+     * }
+     */
+    public static MemorySegment libraw_cameraList$address() {
+        return libraw_cameraList.ADDR;
+    }
+
+    /**
+     * {@snippet lang=c :
+     * const char **libraw_cameraList()
+     * }
+     */
+    public static MemorySegment libraw_cameraList() {
+        var mh$ = libraw_cameraList.HANDLE;
+        try {
+            if (TRACE_DOWNCALLS) {
+                traceDowncall("libraw_cameraList");
+            }
+            return (MemorySegment)mh$.invokeExact();
+        } catch (Error | RuntimeException ex) {
+           throw ex;
+        } catch (Throwable ex$) {
+           throw new AssertionError("should not reach here", ex$);
+        }
+    }
+
+    private static class libraw_cameraCount {
+        public static final FunctionDescriptor DESC = FunctionDescriptor.of(
+            libraw_h.C_INT    );
+
+        public static final MemorySegment ADDR = SYMBOL_LOOKUP.findOrThrow("libraw_cameraCount");
+
+        public static final MethodHandle HANDLE = Linker.nativeLinker().downcallHandle(ADDR, DESC);
+    }
+
+    /**
+     * Function descriptor for:
      * {@snippet lang=c :
      * int libraw_cameraCount()
      * }
      */
-    public static class libraw_cameraCount {
-        private static final FunctionDescriptor BASE_DESC = FunctionDescriptor.of(
-                libraw_h.C_INT        );
-        private static final MemorySegment ADDR = libraw_h.findOrThrow("libraw_cameraCount");
+    public static FunctionDescriptor libraw_cameraCount$descriptor() {
+        return libraw_cameraCount.DESC;
+    }
 
-        private final MethodHandle handle;
-        private final FunctionDescriptor descriptor;
-        private final MethodHandle spreader;
+    /**
+     * Downcall method handle for:
+     * {@snippet lang=c :
+     * int libraw_cameraCount()
+     * }
+     */
+    public static MethodHandle libraw_cameraCount$handle() {
+        return libraw_cameraCount.HANDLE;
+    }
 
-        private libraw_cameraCount(MethodHandle handle, FunctionDescriptor descriptor, MethodHandle spreader) {
-            this.handle = handle;
-            this.descriptor = descriptor;
-            this.spreader = spreader;
-        }
+    /**
+     * Address for:
+     * {@snippet lang=c :
+     * int libraw_cameraCount()
+     * }
+     */
+    public static MemorySegment libraw_cameraCount$address() {
+        return libraw_cameraCount.ADDR;
+    }
 
-        /**
-         * Variadic invoker factory for:
-         * {@snippet lang=c :
-         * int libraw_cameraCount()
-         * }
-         */
-        public static libraw_cameraCount makeInvoker(MemoryLayout... layouts) {
-            FunctionDescriptor desc$ = BASE_DESC.appendArgumentLayouts(layouts);
-            Linker.Option fva$ = Linker.Option.firstVariadicArg(BASE_DESC.argumentLayouts().size());
-            var mh$ = Linker.nativeLinker().downcallHandle(ADDR, desc$, fva$);
-            var spreader$ = mh$.asSpreader(Object[].class, layouts.length);
-            return new libraw_cameraCount(mh$, desc$, spreader$);
-        }
-
-        /**
-         * {@return the address}
-         */
-        public static MemorySegment address() {
-            return ADDR;
-        }
-
-        /**
-         * {@return the specialized method handle}
-         */
-        public MethodHandle handle() {
-            return handle;
-        }
-
-        /**
-         * {@return the specialized descriptor}
-         */
-        public FunctionDescriptor descriptor() {
-            return descriptor;
-        }
-
-        public int apply(Object... x0) {
-            try {
-                if (TRACE_DOWNCALLS) {
-                    traceDowncall("libraw_cameraCount", x0);
-                }
-                return (int) spreader.invokeExact(x0);
-            } catch(IllegalArgumentException | ClassCastException ex$)  {
-                throw ex$; // rethrow IAE from passing wrong number/type of args
-            } catch (Throwable ex$) {
-               throw new AssertionError("should not reach here", ex$);
+    /**
+     * {@snippet lang=c :
+     * int libraw_cameraCount()
+     * }
+     */
+    public static int libraw_cameraCount() {
+        var mh$ = libraw_cameraCount.HANDLE;
+        try {
+            if (TRACE_DOWNCALLS) {
+                traceDowncall("libraw_cameraCount");
             }
+            return (int)mh$.invokeExact();
+        } catch (Error | RuntimeException ex) {
+           throw ex;
+        } catch (Throwable ex$) {
+           throw new AssertionError("should not reach here", ex$);
         }
     }
 
@@ -6262,7 +6327,7 @@ public class libraw_h {
             libraw_h.C_POINTER
         );
 
-        public static final MemorySegment ADDR = libraw_h.findOrThrow("libraw_set_exifparser_handler");
+        public static final MemorySegment ADDR = SYMBOL_LOOKUP.findOrThrow("libraw_set_exifparser_handler");
 
         public static final MethodHandle HANDLE = Linker.nativeLinker().downcallHandle(ADDR, DESC);
     }
@@ -6309,6 +6374,69 @@ public class libraw_h {
                 traceDowncall("libraw_set_exifparser_handler", x0, cb, datap);
             }
             mh$.invokeExact(x0, cb, datap);
+        } catch (Error | RuntimeException ex) {
+           throw ex;
+        } catch (Throwable ex$) {
+           throw new AssertionError("should not reach here", ex$);
+        }
+    }
+
+    private static class libraw_set_makernotes_handler {
+        public static final FunctionDescriptor DESC = FunctionDescriptor.ofVoid(
+            libraw_h.C_POINTER,
+            libraw_h.C_POINTER,
+            libraw_h.C_POINTER
+        );
+
+        public static final MemorySegment ADDR = SYMBOL_LOOKUP.findOrThrow("libraw_set_makernotes_handler");
+
+        public static final MethodHandle HANDLE = Linker.nativeLinker().downcallHandle(ADDR, DESC);
+    }
+
+    /**
+     * Function descriptor for:
+     * {@snippet lang=c :
+     * void libraw_set_makernotes_handler(libraw_data_t *, exif_parser_callback cb, void *datap)
+     * }
+     */
+    public static FunctionDescriptor libraw_set_makernotes_handler$descriptor() {
+        return libraw_set_makernotes_handler.DESC;
+    }
+
+    /**
+     * Downcall method handle for:
+     * {@snippet lang=c :
+     * void libraw_set_makernotes_handler(libraw_data_t *, exif_parser_callback cb, void *datap)
+     * }
+     */
+    public static MethodHandle libraw_set_makernotes_handler$handle() {
+        return libraw_set_makernotes_handler.HANDLE;
+    }
+
+    /**
+     * Address for:
+     * {@snippet lang=c :
+     * void libraw_set_makernotes_handler(libraw_data_t *, exif_parser_callback cb, void *datap)
+     * }
+     */
+    public static MemorySegment libraw_set_makernotes_handler$address() {
+        return libraw_set_makernotes_handler.ADDR;
+    }
+
+    /**
+     * {@snippet lang=c :
+     * void libraw_set_makernotes_handler(libraw_data_t *, exif_parser_callback cb, void *datap)
+     * }
+     */
+    public static void libraw_set_makernotes_handler(MemorySegment x0, MemorySegment cb, MemorySegment datap) {
+        var mh$ = libraw_set_makernotes_handler.HANDLE;
+        try {
+            if (TRACE_DOWNCALLS) {
+                traceDowncall("libraw_set_makernotes_handler", x0, cb, datap);
+            }
+            mh$.invokeExact(x0, cb, datap);
+        } catch (Error | RuntimeException ex) {
+           throw ex;
         } catch (Throwable ex$) {
            throw new AssertionError("should not reach here", ex$);
         }
@@ -6321,7 +6449,7 @@ public class libraw_h {
             libraw_h.C_POINTER
         );
 
-        public static final MemorySegment ADDR = libraw_h.findOrThrow("libraw_set_dataerror_handler");
+        public static final MemorySegment ADDR = SYMBOL_LOOKUP.findOrThrow("libraw_set_dataerror_handler");
 
         public static final MethodHandle HANDLE = Linker.nativeLinker().downcallHandle(ADDR, DESC);
     }
@@ -6368,6 +6496,8 @@ public class libraw_h {
                 traceDowncall("libraw_set_dataerror_handler", x0, func, datap);
             }
             mh$.invokeExact(x0, func, datap);
+        } catch (Error | RuntimeException ex) {
+           throw ex;
         } catch (Throwable ex$) {
            throw new AssertionError("should not reach here", ex$);
         }
@@ -6380,7 +6510,7 @@ public class libraw_h {
             libraw_h.C_POINTER
         );
 
-        public static final MemorySegment ADDR = libraw_h.findOrThrow("libraw_set_progress_handler");
+        public static final MemorySegment ADDR = SYMBOL_LOOKUP.findOrThrow("libraw_set_progress_handler");
 
         public static final MethodHandle HANDLE = Linker.nativeLinker().downcallHandle(ADDR, DESC);
     }
@@ -6427,6 +6557,8 @@ public class libraw_h {
                 traceDowncall("libraw_set_progress_handler", x0, cb, datap);
             }
             mh$.invokeExact(x0, cb, datap);
+        } catch (Error | RuntimeException ex) {
+           throw ex;
         } catch (Throwable ex$) {
            throw new AssertionError("should not reach here", ex$);
         }
@@ -6438,7 +6570,7 @@ public class libraw_h {
             libraw_h.C_POINTER
         );
 
-        public static final MemorySegment ADDR = libraw_h.findOrThrow("libraw_unpack_function_name");
+        public static final MemorySegment ADDR = SYMBOL_LOOKUP.findOrThrow("libraw_unpack_function_name");
 
         public static final MethodHandle HANDLE = Linker.nativeLinker().downcallHandle(ADDR, DESC);
     }
@@ -6485,6 +6617,8 @@ public class libraw_h {
                 traceDowncall("libraw_unpack_function_name", lr);
             }
             return (MemorySegment)mh$.invokeExact(lr);
+        } catch (Error | RuntimeException ex) {
+           throw ex;
         } catch (Throwable ex$) {
            throw new AssertionError("should not reach here", ex$);
         }
@@ -6497,7 +6631,7 @@ public class libraw_h {
             libraw_h.C_POINTER
         );
 
-        public static final MemorySegment ADDR = libraw_h.findOrThrow("libraw_get_decoder_info");
+        public static final MemorySegment ADDR = SYMBOL_LOOKUP.findOrThrow("libraw_get_decoder_info");
 
         public static final MethodHandle HANDLE = Linker.nativeLinker().downcallHandle(ADDR, DESC);
     }
@@ -6544,6 +6678,8 @@ public class libraw_h {
                 traceDowncall("libraw_get_decoder_info", lr, d);
             }
             return (int)mh$.invokeExact(lr, d);
+        } catch (Error | RuntimeException ex) {
+           throw ex;
         } catch (Throwable ex$) {
            throw new AssertionError("should not reach here", ex$);
         }
@@ -6557,7 +6693,7 @@ public class libraw_h {
             libraw_h.C_INT
         );
 
-        public static final MemorySegment ADDR = libraw_h.findOrThrow("libraw_COLOR");
+        public static final MemorySegment ADDR = SYMBOL_LOOKUP.findOrThrow("libraw_COLOR");
 
         public static final MethodHandle HANDLE = Linker.nativeLinker().downcallHandle(ADDR, DESC);
     }
@@ -6604,78 +6740,130 @@ public class libraw_h {
                 traceDowncall("libraw_COLOR", x0, row, col);
             }
             return (int)mh$.invokeExact(x0, row, col);
+        } catch (Error | RuntimeException ex) {
+           throw ex;
         } catch (Throwable ex$) {
            throw new AssertionError("should not reach here", ex$);
         }
     }
 
+    private static class libraw_capabilities {
+        public static final FunctionDescriptor DESC = FunctionDescriptor.of(
+            libraw_h.C_INT    );
+
+        public static final MemorySegment ADDR = SYMBOL_LOOKUP.findOrThrow("libraw_capabilities");
+
+        public static final MethodHandle HANDLE = Linker.nativeLinker().downcallHandle(ADDR, DESC);
+    }
+
     /**
-     * Variadic invoker class for:
+     * Function descriptor for:
      * {@snippet lang=c :
      * unsigned int libraw_capabilities()
      * }
      */
-    public static class libraw_capabilities {
-        private static final FunctionDescriptor BASE_DESC = FunctionDescriptor.of(
-                libraw_h.C_INT        );
-        private static final MemorySegment ADDR = libraw_h.findOrThrow("libraw_capabilities");
+    public static FunctionDescriptor libraw_capabilities$descriptor() {
+        return libraw_capabilities.DESC;
+    }
 
-        private final MethodHandle handle;
-        private final FunctionDescriptor descriptor;
-        private final MethodHandle spreader;
+    /**
+     * Downcall method handle for:
+     * {@snippet lang=c :
+     * unsigned int libraw_capabilities()
+     * }
+     */
+    public static MethodHandle libraw_capabilities$handle() {
+        return libraw_capabilities.HANDLE;
+    }
 
-        private libraw_capabilities(MethodHandle handle, FunctionDescriptor descriptor, MethodHandle spreader) {
-            this.handle = handle;
-            this.descriptor = descriptor;
-            this.spreader = spreader;
-        }
+    /**
+     * Address for:
+     * {@snippet lang=c :
+     * unsigned int libraw_capabilities()
+     * }
+     */
+    public static MemorySegment libraw_capabilities$address() {
+        return libraw_capabilities.ADDR;
+    }
 
-        /**
-         * Variadic invoker factory for:
-         * {@snippet lang=c :
-         * unsigned int libraw_capabilities()
-         * }
-         */
-        public static libraw_capabilities makeInvoker(MemoryLayout... layouts) {
-            FunctionDescriptor desc$ = BASE_DESC.appendArgumentLayouts(layouts);
-            Linker.Option fva$ = Linker.Option.firstVariadicArg(BASE_DESC.argumentLayouts().size());
-            var mh$ = Linker.nativeLinker().downcallHandle(ADDR, desc$, fva$);
-            var spreader$ = mh$.asSpreader(Object[].class, layouts.length);
-            return new libraw_capabilities(mh$, desc$, spreader$);
-        }
-
-        /**
-         * {@return the address}
-         */
-        public static MemorySegment address() {
-            return ADDR;
-        }
-
-        /**
-         * {@return the specialized method handle}
-         */
-        public MethodHandle handle() {
-            return handle;
-        }
-
-        /**
-         * {@return the specialized descriptor}
-         */
-        public FunctionDescriptor descriptor() {
-            return descriptor;
-        }
-
-        public int apply(Object... x0) {
-            try {
-                if (TRACE_DOWNCALLS) {
-                    traceDowncall("libraw_capabilities", x0);
-                }
-                return (int) spreader.invokeExact(x0);
-            } catch(IllegalArgumentException | ClassCastException ex$)  {
-                throw ex$; // rethrow IAE from passing wrong number/type of args
-            } catch (Throwable ex$) {
-               throw new AssertionError("should not reach here", ex$);
+    /**
+     * {@snippet lang=c :
+     * unsigned int libraw_capabilities()
+     * }
+     */
+    public static int libraw_capabilities() {
+        var mh$ = libraw_capabilities.HANDLE;
+        try {
+            if (TRACE_DOWNCALLS) {
+                traceDowncall("libraw_capabilities");
             }
+            return (int)mh$.invokeExact();
+        } catch (Error | RuntimeException ex) {
+           throw ex;
+        } catch (Throwable ex$) {
+           throw new AssertionError("should not reach here", ex$);
+        }
+    }
+
+    private static class libraw_adjust_to_raw_inset_crop {
+        public static final FunctionDescriptor DESC = FunctionDescriptor.of(
+            libraw_h.C_INT,
+            libraw_h.C_POINTER,
+            libraw_h.C_INT,
+            libraw_h.C_FLOAT
+        );
+
+        public static final MemorySegment ADDR = SYMBOL_LOOKUP.findOrThrow("libraw_adjust_to_raw_inset_crop");
+
+        public static final MethodHandle HANDLE = Linker.nativeLinker().downcallHandle(ADDR, DESC);
+    }
+
+    /**
+     * Function descriptor for:
+     * {@snippet lang=c :
+     * int libraw_adjust_to_raw_inset_crop(libraw_data_t *lr, unsigned int mask, float maxcrop)
+     * }
+     */
+    public static FunctionDescriptor libraw_adjust_to_raw_inset_crop$descriptor() {
+        return libraw_adjust_to_raw_inset_crop.DESC;
+    }
+
+    /**
+     * Downcall method handle for:
+     * {@snippet lang=c :
+     * int libraw_adjust_to_raw_inset_crop(libraw_data_t *lr, unsigned int mask, float maxcrop)
+     * }
+     */
+    public static MethodHandle libraw_adjust_to_raw_inset_crop$handle() {
+        return libraw_adjust_to_raw_inset_crop.HANDLE;
+    }
+
+    /**
+     * Address for:
+     * {@snippet lang=c :
+     * int libraw_adjust_to_raw_inset_crop(libraw_data_t *lr, unsigned int mask, float maxcrop)
+     * }
+     */
+    public static MemorySegment libraw_adjust_to_raw_inset_crop$address() {
+        return libraw_adjust_to_raw_inset_crop.ADDR;
+    }
+
+    /**
+     * {@snippet lang=c :
+     * int libraw_adjust_to_raw_inset_crop(libraw_data_t *lr, unsigned int mask, float maxcrop)
+     * }
+     */
+    public static int libraw_adjust_to_raw_inset_crop(MemorySegment lr, int mask, float maxcrop) {
+        var mh$ = libraw_adjust_to_raw_inset_crop.HANDLE;
+        try {
+            if (TRACE_DOWNCALLS) {
+                traceDowncall("libraw_adjust_to_raw_inset_crop", lr, mask, maxcrop);
+            }
+            return (int)mh$.invokeExact(lr, mask, maxcrop);
+        } catch (Error | RuntimeException ex) {
+           throw ex;
+        } catch (Throwable ex$) {
+           throw new AssertionError("should not reach here", ex$);
         }
     }
 
@@ -6685,7 +6873,7 @@ public class libraw_h {
             libraw_h.C_POINTER
         );
 
-        public static final MemorySegment ADDR = libraw_h.findOrThrow("libraw_adjust_sizes_info_only");
+        public static final MemorySegment ADDR = SYMBOL_LOOKUP.findOrThrow("libraw_adjust_sizes_info_only");
 
         public static final MethodHandle HANDLE = Linker.nativeLinker().downcallHandle(ADDR, DESC);
     }
@@ -6732,6 +6920,8 @@ public class libraw_h {
                 traceDowncall("libraw_adjust_sizes_info_only", x0);
             }
             return (int)mh$.invokeExact(x0);
+        } catch (Error | RuntimeException ex) {
+           throw ex;
         } catch (Throwable ex$) {
            throw new AssertionError("should not reach here", ex$);
         }
@@ -6744,7 +6934,7 @@ public class libraw_h {
             libraw_h.C_POINTER
         );
 
-        public static final MemorySegment ADDR = libraw_h.findOrThrow("libraw_dcraw_ppm_tiff_writer");
+        public static final MemorySegment ADDR = SYMBOL_LOOKUP.findOrThrow("libraw_dcraw_ppm_tiff_writer");
 
         public static final MethodHandle HANDLE = Linker.nativeLinker().downcallHandle(ADDR, DESC);
     }
@@ -6791,6 +6981,8 @@ public class libraw_h {
                 traceDowncall("libraw_dcraw_ppm_tiff_writer", lr, filename);
             }
             return (int)mh$.invokeExact(lr, filename);
+        } catch (Error | RuntimeException ex) {
+           throw ex;
         } catch (Throwable ex$) {
            throw new AssertionError("should not reach here", ex$);
         }
@@ -6803,7 +6995,7 @@ public class libraw_h {
             libraw_h.C_POINTER
         );
 
-        public static final MemorySegment ADDR = libraw_h.findOrThrow("libraw_dcraw_thumb_writer");
+        public static final MemorySegment ADDR = SYMBOL_LOOKUP.findOrThrow("libraw_dcraw_thumb_writer");
 
         public static final MethodHandle HANDLE = Linker.nativeLinker().downcallHandle(ADDR, DESC);
     }
@@ -6850,6 +7042,8 @@ public class libraw_h {
                 traceDowncall("libraw_dcraw_thumb_writer", lr, fname);
             }
             return (int)mh$.invokeExact(lr, fname);
+        } catch (Error | RuntimeException ex) {
+           throw ex;
         } catch (Throwable ex$) {
            throw new AssertionError("should not reach here", ex$);
         }
@@ -6861,7 +7055,7 @@ public class libraw_h {
             libraw_h.C_POINTER
         );
 
-        public static final MemorySegment ADDR = libraw_h.findOrThrow("libraw_dcraw_process");
+        public static final MemorySegment ADDR = SYMBOL_LOOKUP.findOrThrow("libraw_dcraw_process");
 
         public static final MethodHandle HANDLE = Linker.nativeLinker().downcallHandle(ADDR, DESC);
     }
@@ -6908,6 +7102,8 @@ public class libraw_h {
                 traceDowncall("libraw_dcraw_process", lr);
             }
             return (int)mh$.invokeExact(lr);
+        } catch (Error | RuntimeException ex) {
+           throw ex;
         } catch (Throwable ex$) {
            throw new AssertionError("should not reach here", ex$);
         }
@@ -6920,7 +7116,7 @@ public class libraw_h {
             libraw_h.C_POINTER
         );
 
-        public static final MemorySegment ADDR = libraw_h.findOrThrow("libraw_dcraw_make_mem_image");
+        public static final MemorySegment ADDR = SYMBOL_LOOKUP.findOrThrow("libraw_dcraw_make_mem_image");
 
         public static final MethodHandle HANDLE = Linker.nativeLinker().downcallHandle(ADDR, DESC);
     }
@@ -6967,6 +7163,8 @@ public class libraw_h {
                 traceDowncall("libraw_dcraw_make_mem_image", lr, errc);
             }
             return (MemorySegment)mh$.invokeExact(lr, errc);
+        } catch (Error | RuntimeException ex) {
+           throw ex;
         } catch (Throwable ex$) {
            throw new AssertionError("should not reach here", ex$);
         }
@@ -6979,7 +7177,7 @@ public class libraw_h {
             libraw_h.C_POINTER
         );
 
-        public static final MemorySegment ADDR = libraw_h.findOrThrow("libraw_dcraw_make_mem_thumb");
+        public static final MemorySegment ADDR = SYMBOL_LOOKUP.findOrThrow("libraw_dcraw_make_mem_thumb");
 
         public static final MethodHandle HANDLE = Linker.nativeLinker().downcallHandle(ADDR, DESC);
     }
@@ -7026,6 +7224,8 @@ public class libraw_h {
                 traceDowncall("libraw_dcraw_make_mem_thumb", lr, errc);
             }
             return (MemorySegment)mh$.invokeExact(lr, errc);
+        } catch (Error | RuntimeException ex) {
+           throw ex;
         } catch (Throwable ex$) {
            throw new AssertionError("should not reach here", ex$);
         }
@@ -7036,7 +7236,7 @@ public class libraw_h {
             libraw_h.C_POINTER
         );
 
-        public static final MemorySegment ADDR = libraw_h.findOrThrow("libraw_dcraw_clear_mem");
+        public static final MemorySegment ADDR = SYMBOL_LOOKUP.findOrThrow("libraw_dcraw_clear_mem");
 
         public static final MethodHandle HANDLE = Linker.nativeLinker().downcallHandle(ADDR, DESC);
     }
@@ -7083,6 +7283,8 @@ public class libraw_h {
                 traceDowncall("libraw_dcraw_clear_mem", x0);
             }
             mh$.invokeExact(x0);
+        } catch (Error | RuntimeException ex) {
+           throw ex;
         } catch (Throwable ex$) {
            throw new AssertionError("should not reach here", ex$);
         }
@@ -7094,7 +7296,7 @@ public class libraw_h {
             libraw_h.C_INT
         );
 
-        public static final MemorySegment ADDR = libraw_h.findOrThrow("libraw_set_demosaic");
+        public static final MemorySegment ADDR = SYMBOL_LOOKUP.findOrThrow("libraw_set_demosaic");
 
         public static final MethodHandle HANDLE = Linker.nativeLinker().downcallHandle(ADDR, DESC);
     }
@@ -7141,6 +7343,8 @@ public class libraw_h {
                 traceDowncall("libraw_set_demosaic", lr, value);
             }
             mh$.invokeExact(lr, value);
+        } catch (Error | RuntimeException ex) {
+           throw ex;
         } catch (Throwable ex$) {
            throw new AssertionError("should not reach here", ex$);
         }
@@ -7152,7 +7356,7 @@ public class libraw_h {
             libraw_h.C_INT
         );
 
-        public static final MemorySegment ADDR = libraw_h.findOrThrow("libraw_set_output_color");
+        public static final MemorySegment ADDR = SYMBOL_LOOKUP.findOrThrow("libraw_set_output_color");
 
         public static final MethodHandle HANDLE = Linker.nativeLinker().downcallHandle(ADDR, DESC);
     }
@@ -7199,6 +7403,8 @@ public class libraw_h {
                 traceDowncall("libraw_set_output_color", lr, value);
             }
             mh$.invokeExact(lr, value);
+        } catch (Error | RuntimeException ex) {
+           throw ex;
         } catch (Throwable ex$) {
            throw new AssertionError("should not reach here", ex$);
         }
@@ -7210,7 +7416,7 @@ public class libraw_h {
             libraw_h.C_FLOAT
         );
 
-        public static final MemorySegment ADDR = libraw_h.findOrThrow("libraw_set_adjust_maximum_thr");
+        public static final MemorySegment ADDR = SYMBOL_LOOKUP.findOrThrow("libraw_set_adjust_maximum_thr");
 
         public static final MethodHandle HANDLE = Linker.nativeLinker().downcallHandle(ADDR, DESC);
     }
@@ -7257,6 +7463,8 @@ public class libraw_h {
                 traceDowncall("libraw_set_adjust_maximum_thr", lr, value);
             }
             mh$.invokeExact(lr, value);
+        } catch (Error | RuntimeException ex) {
+           throw ex;
         } catch (Throwable ex$) {
            throw new AssertionError("should not reach here", ex$);
         }
@@ -7269,7 +7477,7 @@ public class libraw_h {
             libraw_h.C_FLOAT
         );
 
-        public static final MemorySegment ADDR = libraw_h.findOrThrow("libraw_set_user_mul");
+        public static final MemorySegment ADDR = SYMBOL_LOOKUP.findOrThrow("libraw_set_user_mul");
 
         public static final MethodHandle HANDLE = Linker.nativeLinker().downcallHandle(ADDR, DESC);
     }
@@ -7316,6 +7524,8 @@ public class libraw_h {
                 traceDowncall("libraw_set_user_mul", lr, index, val);
             }
             mh$.invokeExact(lr, index, val);
+        } catch (Error | RuntimeException ex) {
+           throw ex;
         } catch (Throwable ex$) {
            throw new AssertionError("should not reach here", ex$);
         }
@@ -7327,7 +7537,7 @@ public class libraw_h {
             libraw_h.C_INT
         );
 
-        public static final MemorySegment ADDR = libraw_h.findOrThrow("libraw_set_output_bps");
+        public static final MemorySegment ADDR = SYMBOL_LOOKUP.findOrThrow("libraw_set_output_bps");
 
         public static final MethodHandle HANDLE = Linker.nativeLinker().downcallHandle(ADDR, DESC);
     }
@@ -7374,6 +7584,8 @@ public class libraw_h {
                 traceDowncall("libraw_set_output_bps", lr, value);
             }
             mh$.invokeExact(lr, value);
+        } catch (Error | RuntimeException ex) {
+           throw ex;
         } catch (Throwable ex$) {
            throw new AssertionError("should not reach here", ex$);
         }
@@ -7386,7 +7598,7 @@ public class libraw_h {
             libraw_h.C_FLOAT
         );
 
-        public static final MemorySegment ADDR = libraw_h.findOrThrow("libraw_set_gamma");
+        public static final MemorySegment ADDR = SYMBOL_LOOKUP.findOrThrow("libraw_set_gamma");
 
         public static final MethodHandle HANDLE = Linker.nativeLinker().downcallHandle(ADDR, DESC);
     }
@@ -7433,6 +7645,8 @@ public class libraw_h {
                 traceDowncall("libraw_set_gamma", lr, index, value);
             }
             mh$.invokeExact(lr, index, value);
+        } catch (Error | RuntimeException ex) {
+           throw ex;
         } catch (Throwable ex$) {
            throw new AssertionError("should not reach here", ex$);
         }
@@ -7444,7 +7658,7 @@ public class libraw_h {
             libraw_h.C_INT
         );
 
-        public static final MemorySegment ADDR = libraw_h.findOrThrow("libraw_set_no_auto_bright");
+        public static final MemorySegment ADDR = SYMBOL_LOOKUP.findOrThrow("libraw_set_no_auto_bright");
 
         public static final MethodHandle HANDLE = Linker.nativeLinker().downcallHandle(ADDR, DESC);
     }
@@ -7491,6 +7705,8 @@ public class libraw_h {
                 traceDowncall("libraw_set_no_auto_bright", lr, value);
             }
             mh$.invokeExact(lr, value);
+        } catch (Error | RuntimeException ex) {
+           throw ex;
         } catch (Throwable ex$) {
            throw new AssertionError("should not reach here", ex$);
         }
@@ -7502,7 +7718,7 @@ public class libraw_h {
             libraw_h.C_FLOAT
         );
 
-        public static final MemorySegment ADDR = libraw_h.findOrThrow("libraw_set_bright");
+        public static final MemorySegment ADDR = SYMBOL_LOOKUP.findOrThrow("libraw_set_bright");
 
         public static final MethodHandle HANDLE = Linker.nativeLinker().downcallHandle(ADDR, DESC);
     }
@@ -7549,6 +7765,8 @@ public class libraw_h {
                 traceDowncall("libraw_set_bright", lr, value);
             }
             mh$.invokeExact(lr, value);
+        } catch (Error | RuntimeException ex) {
+           throw ex;
         } catch (Throwable ex$) {
            throw new AssertionError("should not reach here", ex$);
         }
@@ -7560,7 +7778,7 @@ public class libraw_h {
             libraw_h.C_INT
         );
 
-        public static final MemorySegment ADDR = libraw_h.findOrThrow("libraw_set_highlight");
+        public static final MemorySegment ADDR = SYMBOL_LOOKUP.findOrThrow("libraw_set_highlight");
 
         public static final MethodHandle HANDLE = Linker.nativeLinker().downcallHandle(ADDR, DESC);
     }
@@ -7607,6 +7825,8 @@ public class libraw_h {
                 traceDowncall("libraw_set_highlight", lr, value);
             }
             mh$.invokeExact(lr, value);
+        } catch (Error | RuntimeException ex) {
+           throw ex;
         } catch (Throwable ex$) {
            throw new AssertionError("should not reach here", ex$);
         }
@@ -7618,7 +7838,7 @@ public class libraw_h {
             libraw_h.C_INT
         );
 
-        public static final MemorySegment ADDR = libraw_h.findOrThrow("libraw_set_fbdd_noiserd");
+        public static final MemorySegment ADDR = SYMBOL_LOOKUP.findOrThrow("libraw_set_fbdd_noiserd");
 
         public static final MethodHandle HANDLE = Linker.nativeLinker().downcallHandle(ADDR, DESC);
     }
@@ -7665,6 +7885,8 @@ public class libraw_h {
                 traceDowncall("libraw_set_fbdd_noiserd", lr, value);
             }
             mh$.invokeExact(lr, value);
+        } catch (Error | RuntimeException ex) {
+           throw ex;
         } catch (Throwable ex$) {
            throw new AssertionError("should not reach here", ex$);
         }
@@ -7676,7 +7898,7 @@ public class libraw_h {
             libraw_h.C_POINTER
         );
 
-        public static final MemorySegment ADDR = libraw_h.findOrThrow("libraw_get_raw_height");
+        public static final MemorySegment ADDR = SYMBOL_LOOKUP.findOrThrow("libraw_get_raw_height");
 
         public static final MethodHandle HANDLE = Linker.nativeLinker().downcallHandle(ADDR, DESC);
     }
@@ -7723,6 +7945,8 @@ public class libraw_h {
                 traceDowncall("libraw_get_raw_height", lr);
             }
             return (int)mh$.invokeExact(lr);
+        } catch (Error | RuntimeException ex) {
+           throw ex;
         } catch (Throwable ex$) {
            throw new AssertionError("should not reach here", ex$);
         }
@@ -7734,7 +7958,7 @@ public class libraw_h {
             libraw_h.C_POINTER
         );
 
-        public static final MemorySegment ADDR = libraw_h.findOrThrow("libraw_get_raw_width");
+        public static final MemorySegment ADDR = SYMBOL_LOOKUP.findOrThrow("libraw_get_raw_width");
 
         public static final MethodHandle HANDLE = Linker.nativeLinker().downcallHandle(ADDR, DESC);
     }
@@ -7781,6 +8005,8 @@ public class libraw_h {
                 traceDowncall("libraw_get_raw_width", lr);
             }
             return (int)mh$.invokeExact(lr);
+        } catch (Error | RuntimeException ex) {
+           throw ex;
         } catch (Throwable ex$) {
            throw new AssertionError("should not reach here", ex$);
         }
@@ -7792,7 +8018,7 @@ public class libraw_h {
             libraw_h.C_POINTER
         );
 
-        public static final MemorySegment ADDR = libraw_h.findOrThrow("libraw_get_iheight");
+        public static final MemorySegment ADDR = SYMBOL_LOOKUP.findOrThrow("libraw_get_iheight");
 
         public static final MethodHandle HANDLE = Linker.nativeLinker().downcallHandle(ADDR, DESC);
     }
@@ -7839,6 +8065,8 @@ public class libraw_h {
                 traceDowncall("libraw_get_iheight", lr);
             }
             return (int)mh$.invokeExact(lr);
+        } catch (Error | RuntimeException ex) {
+           throw ex;
         } catch (Throwable ex$) {
            throw new AssertionError("should not reach here", ex$);
         }
@@ -7850,7 +8078,7 @@ public class libraw_h {
             libraw_h.C_POINTER
         );
 
-        public static final MemorySegment ADDR = libraw_h.findOrThrow("libraw_get_iwidth");
+        public static final MemorySegment ADDR = SYMBOL_LOOKUP.findOrThrow("libraw_get_iwidth");
 
         public static final MethodHandle HANDLE = Linker.nativeLinker().downcallHandle(ADDR, DESC);
     }
@@ -7897,6 +8125,8 @@ public class libraw_h {
                 traceDowncall("libraw_get_iwidth", lr);
             }
             return (int)mh$.invokeExact(lr);
+        } catch (Error | RuntimeException ex) {
+           throw ex;
         } catch (Throwable ex$) {
            throw new AssertionError("should not reach here", ex$);
         }
@@ -7909,7 +8139,7 @@ public class libraw_h {
             libraw_h.C_INT
         );
 
-        public static final MemorySegment ADDR = libraw_h.findOrThrow("libraw_get_cam_mul");
+        public static final MemorySegment ADDR = SYMBOL_LOOKUP.findOrThrow("libraw_get_cam_mul");
 
         public static final MethodHandle HANDLE = Linker.nativeLinker().downcallHandle(ADDR, DESC);
     }
@@ -7956,6 +8186,8 @@ public class libraw_h {
                 traceDowncall("libraw_get_cam_mul", lr, index);
             }
             return (float)mh$.invokeExact(lr, index);
+        } catch (Error | RuntimeException ex) {
+           throw ex;
         } catch (Throwable ex$) {
            throw new AssertionError("should not reach here", ex$);
         }
@@ -7968,7 +8200,7 @@ public class libraw_h {
             libraw_h.C_INT
         );
 
-        public static final MemorySegment ADDR = libraw_h.findOrThrow("libraw_get_pre_mul");
+        public static final MemorySegment ADDR = SYMBOL_LOOKUP.findOrThrow("libraw_get_pre_mul");
 
         public static final MethodHandle HANDLE = Linker.nativeLinker().downcallHandle(ADDR, DESC);
     }
@@ -8015,6 +8247,8 @@ public class libraw_h {
                 traceDowncall("libraw_get_pre_mul", lr, index);
             }
             return (float)mh$.invokeExact(lr, index);
+        } catch (Error | RuntimeException ex) {
+           throw ex;
         } catch (Throwable ex$) {
            throw new AssertionError("should not reach here", ex$);
         }
@@ -8028,7 +8262,7 @@ public class libraw_h {
             libraw_h.C_INT
         );
 
-        public static final MemorySegment ADDR = libraw_h.findOrThrow("libraw_get_rgb_cam");
+        public static final MemorySegment ADDR = SYMBOL_LOOKUP.findOrThrow("libraw_get_rgb_cam");
 
         public static final MethodHandle HANDLE = Linker.nativeLinker().downcallHandle(ADDR, DESC);
     }
@@ -8075,6 +8309,8 @@ public class libraw_h {
                 traceDowncall("libraw_get_rgb_cam", lr, index1, index2);
             }
             return (float)mh$.invokeExact(lr, index1, index2);
+        } catch (Error | RuntimeException ex) {
+           throw ex;
         } catch (Throwable ex$) {
            throw new AssertionError("should not reach here", ex$);
         }
@@ -8086,7 +8322,7 @@ public class libraw_h {
             libraw_h.C_POINTER
         );
 
-        public static final MemorySegment ADDR = libraw_h.findOrThrow("libraw_get_color_maximum");
+        public static final MemorySegment ADDR = SYMBOL_LOOKUP.findOrThrow("libraw_get_color_maximum");
 
         public static final MethodHandle HANDLE = Linker.nativeLinker().downcallHandle(ADDR, DESC);
     }
@@ -8133,6 +8369,8 @@ public class libraw_h {
                 traceDowncall("libraw_get_color_maximum", lr);
             }
             return (int)mh$.invokeExact(lr);
+        } catch (Error | RuntimeException ex) {
+           throw ex;
         } catch (Throwable ex$) {
            throw new AssertionError("should not reach here", ex$);
         }
@@ -8144,7 +8382,7 @@ public class libraw_h {
             libraw_h.C_INT
         );
 
-        public static final MemorySegment ADDR = libraw_h.findOrThrow("libraw_set_output_tif");
+        public static final MemorySegment ADDR = SYMBOL_LOOKUP.findOrThrow("libraw_set_output_tif");
 
         public static final MethodHandle HANDLE = Linker.nativeLinker().downcallHandle(ADDR, DESC);
     }
@@ -8191,6 +8429,8 @@ public class libraw_h {
                 traceDowncall("libraw_set_output_tif", lr, value);
             }
             mh$.invokeExact(lr, value);
+        } catch (Error | RuntimeException ex) {
+           throw ex;
         } catch (Throwable ex$) {
            throw new AssertionError("should not reach here", ex$);
         }
@@ -8202,7 +8442,7 @@ public class libraw_h {
             libraw_h.C_POINTER
         );
 
-        public static final MemorySegment ADDR = libraw_h.findOrThrow("libraw_get_iparams");
+        public static final MemorySegment ADDR = SYMBOL_LOOKUP.findOrThrow("libraw_get_iparams");
 
         public static final MethodHandle HANDLE = Linker.nativeLinker().downcallHandle(ADDR, DESC);
     }
@@ -8249,6 +8489,8 @@ public class libraw_h {
                 traceDowncall("libraw_get_iparams", lr);
             }
             return (MemorySegment)mh$.invokeExact(lr);
+        } catch (Error | RuntimeException ex) {
+           throw ex;
         } catch (Throwable ex$) {
            throw new AssertionError("should not reach here", ex$);
         }
@@ -8260,7 +8502,7 @@ public class libraw_h {
             libraw_h.C_POINTER
         );
 
-        public static final MemorySegment ADDR = libraw_h.findOrThrow("libraw_get_lensinfo");
+        public static final MemorySegment ADDR = SYMBOL_LOOKUP.findOrThrow("libraw_get_lensinfo");
 
         public static final MethodHandle HANDLE = Linker.nativeLinker().downcallHandle(ADDR, DESC);
     }
@@ -8307,6 +8549,8 @@ public class libraw_h {
                 traceDowncall("libraw_get_lensinfo", lr);
             }
             return (MemorySegment)mh$.invokeExact(lr);
+        } catch (Error | RuntimeException ex) {
+           throw ex;
         } catch (Throwable ex$) {
            throw new AssertionError("should not reach here", ex$);
         }
@@ -8318,7 +8562,7 @@ public class libraw_h {
             libraw_h.C_POINTER
         );
 
-        public static final MemorySegment ADDR = libraw_h.findOrThrow("libraw_get_imgother");
+        public static final MemorySegment ADDR = SYMBOL_LOOKUP.findOrThrow("libraw_get_imgother");
 
         public static final MethodHandle HANDLE = Linker.nativeLinker().downcallHandle(ADDR, DESC);
     }
@@ -8365,6 +8609,8 @@ public class libraw_h {
                 traceDowncall("libraw_get_imgother", lr);
             }
             return (MemorySegment)mh$.invokeExact(lr);
+        } catch (Error | RuntimeException ex) {
+           throw ex;
         } catch (Throwable ex$) {
            throw new AssertionError("should not reach here", ex$);
         }
@@ -8414,6 +8660,15 @@ public class libraw_h {
     public static long LIBRAW_MAX_NONDNG_RAW_FILE_SIZE() {
         return LIBRAW_MAX_NONDNG_RAW_FILE_SIZE;
     }
+    private static final long LIBRAW_MAX_CR3_RAW_FILE_SIZE = 2147483647L;
+    /**
+     * {@snippet lang=c :
+     * #define LIBRAW_MAX_CR3_RAW_FILE_SIZE 2147483647
+     * }
+     */
+    public static long LIBRAW_MAX_CR3_RAW_FILE_SIZE() {
+        return LIBRAW_MAX_CR3_RAW_FILE_SIZE;
+    }
     private static final long LIBRAW_MAX_DNG_RAW_FILE_SIZE = 2147483647L;
     /**
      * {@snippet lang=c :
@@ -8431,6 +8686,15 @@ public class libraw_h {
      */
     public static long LIBRAW_MAX_THUMBNAIL_MB() {
         return LIBRAW_MAX_THUMBNAIL_MB;
+    }
+    private static final long LIBRAW_X3F_ALLOC_LIMIT_MB = 512L;
+    /**
+     * {@snippet lang=c :
+     * #define LIBRAW_X3F_ALLOC_LIMIT_MB 512
+     * }
+     */
+    public static long LIBRAW_X3F_ALLOC_LIMIT_MB() {
+        return LIBRAW_X3F_ALLOC_LIMIT_MB;
     }
     private static final int LIBRAW_EXIFTOOLTAGTYPE_int8u = (int)1L;
     /**
@@ -8614,20 +8878,20 @@ public class libraw_h {
     }
     /**
      * {@snippet lang=c :
-     * #define LIBRAW_VERSION_STR "0.21.4-Release"
+     * #define LIBRAW_VERSION_STR "0.22.3-Release"
      * }
      */
     public static MemorySegment LIBRAW_VERSION_STR() {
         class Holder {
             static final MemorySegment LIBRAW_VERSION_STR
-                = libraw_h.LIBRARY_ARENA.allocateFrom("0.21.4-Release");
+                = libraw_h.LIBRARY_ARENA.allocateFrom("0.22.3-Release");
         }
         return Holder.LIBRAW_VERSION_STR;
     }
-    private static final int LIBRAW_VERSION = (int)5380L;
+    private static final int LIBRAW_VERSION = (int)5635L;
     /**
      * {@snippet lang=c :
-     * #define LIBRAW_VERSION 5380
+     * #define LIBRAW_VERSION 5635
      * }
      */
     public static int LIBRAW_VERSION() {

@@ -17,6 +17,20 @@ import static java.lang.foreign.MemoryLayout.PathElement.*;
  * struct {
  *     char CameraType2[6];
  *     ushort ValidBits;
+ *     unsigned int tagX640;
+ *     unsigned int tagX641;
+ *     unsigned int tagX642;
+ *     unsigned int tagX643;
+ *     unsigned int tagX644;
+ *     unsigned int tagX645;
+ *     unsigned int tagX646;
+ *     unsigned int tagX647;
+ *     unsigned int tagX648;
+ *     unsigned int tagX649;
+ *     unsigned int tagX650;
+ *     unsigned int tagX651;
+ *     unsigned int tagX652;
+ *     unsigned int tagX653;
  *     int SensorCalibration[2];
  *     ushort DriveMode[5];
  *     ushort ColorSpace;
@@ -52,6 +66,20 @@ public class libraw_olympus_makernotes_t {
     private static final GroupLayout $LAYOUT = MemoryLayout.structLayout(
         MemoryLayout.sequenceLayout(6, libraw_h.C_CHAR).withName("CameraType2"),
         libraw_h.C_SHORT.withName("ValidBits"),
+        libraw_h.C_INT.withName("tagX640"),
+        libraw_h.C_INT.withName("tagX641"),
+        libraw_h.C_INT.withName("tagX642"),
+        libraw_h.C_INT.withName("tagX643"),
+        libraw_h.C_INT.withName("tagX644"),
+        libraw_h.C_INT.withName("tagX645"),
+        libraw_h.C_INT.withName("tagX646"),
+        libraw_h.C_INT.withName("tagX647"),
+        libraw_h.C_INT.withName("tagX648"),
+        libraw_h.C_INT.withName("tagX649"),
+        libraw_h.C_INT.withName("tagX650"),
+        libraw_h.C_INT.withName("tagX651"),
+        libraw_h.C_INT.withName("tagX652"),
+        libraw_h.C_INT.withName("tagX653"),
         MemoryLayout.sequenceLayout(2, libraw_h.C_INT).withName("SensorCalibration"),
         MemoryLayout.sequenceLayout(5, libraw_h.C_SHORT).withName("DriveMode"),
         libraw_h.C_SHORT.withName("ColorSpace"),
@@ -80,7 +108,7 @@ public class libraw_olympus_makernotes_t {
         libraw_h.C_SHORT.withName("Panorama_mode"),
         libraw_h.C_SHORT.withName("Panorama_frameNum"),
         MemoryLayout.paddingLayout(4)
-    ).withName("$anon$519:11");
+    ).withName("$anon$550:11");
 
     /**
      * The layout of this struct
@@ -101,7 +129,7 @@ public class libraw_olympus_makernotes_t {
         return CameraType2$LAYOUT;
     }
 
-    private static final long CameraType2$OFFSET = 0;
+    private static final long CameraType2$OFFSET = $LAYOUT.byteOffset(groupElement("CameraType2"));
 
     /**
      * Offset for field:
@@ -153,7 +181,7 @@ public class libraw_olympus_makernotes_t {
      * }
      */
     public static byte CameraType2(MemorySegment struct, long index0) {
-        return (byte)CameraType2$ELEM_HANDLE.get(struct, 0L, index0);
+        return (byte)CameraType2$ELEM_HANDLE.get(struct, CameraType2$OFFSET, index0);
     }
 
     /**
@@ -163,7 +191,7 @@ public class libraw_olympus_makernotes_t {
      * }
      */
     public static void CameraType2(MemorySegment struct, long index0, byte fieldValue) {
-        CameraType2$ELEM_HANDLE.set(struct, 0L, index0, fieldValue);
+        CameraType2$ELEM_HANDLE.set(struct, CameraType2$OFFSET, index0, fieldValue);
     }
 
     private static final OfShort ValidBits$LAYOUT = (OfShort)$LAYOUT.select(groupElement("ValidBits"));
@@ -178,7 +206,7 @@ public class libraw_olympus_makernotes_t {
         return ValidBits$LAYOUT;
     }
 
-    private static final long ValidBits$OFFSET = 6;
+    private static final long ValidBits$OFFSET = $LAYOUT.byteOffset(groupElement("ValidBits"));
 
     /**
      * Offset for field:
@@ -210,6 +238,622 @@ public class libraw_olympus_makernotes_t {
         struct.set(ValidBits$LAYOUT, ValidBits$OFFSET, fieldValue);
     }
 
+    private static final OfInt tagX640$LAYOUT = (OfInt)$LAYOUT.select(groupElement("tagX640"));
+
+    /**
+     * Layout for field:
+     * {@snippet lang=c :
+     * unsigned int tagX640
+     * }
+     */
+    public static final OfInt tagX640$layout() {
+        return tagX640$LAYOUT;
+    }
+
+    private static final long tagX640$OFFSET = $LAYOUT.byteOffset(groupElement("tagX640"));
+
+    /**
+     * Offset for field:
+     * {@snippet lang=c :
+     * unsigned int tagX640
+     * }
+     */
+    public static final long tagX640$offset() {
+        return tagX640$OFFSET;
+    }
+
+    /**
+     * Getter for field:
+     * {@snippet lang=c :
+     * unsigned int tagX640
+     * }
+     */
+    public static int tagX640(MemorySegment struct) {
+        return struct.get(tagX640$LAYOUT, tagX640$OFFSET);
+    }
+
+    /**
+     * Setter for field:
+     * {@snippet lang=c :
+     * unsigned int tagX640
+     * }
+     */
+    public static void tagX640(MemorySegment struct, int fieldValue) {
+        struct.set(tagX640$LAYOUT, tagX640$OFFSET, fieldValue);
+    }
+
+    private static final OfInt tagX641$LAYOUT = (OfInt)$LAYOUT.select(groupElement("tagX641"));
+
+    /**
+     * Layout for field:
+     * {@snippet lang=c :
+     * unsigned int tagX641
+     * }
+     */
+    public static final OfInt tagX641$layout() {
+        return tagX641$LAYOUT;
+    }
+
+    private static final long tagX641$OFFSET = $LAYOUT.byteOffset(groupElement("tagX641"));
+
+    /**
+     * Offset for field:
+     * {@snippet lang=c :
+     * unsigned int tagX641
+     * }
+     */
+    public static final long tagX641$offset() {
+        return tagX641$OFFSET;
+    }
+
+    /**
+     * Getter for field:
+     * {@snippet lang=c :
+     * unsigned int tagX641
+     * }
+     */
+    public static int tagX641(MemorySegment struct) {
+        return struct.get(tagX641$LAYOUT, tagX641$OFFSET);
+    }
+
+    /**
+     * Setter for field:
+     * {@snippet lang=c :
+     * unsigned int tagX641
+     * }
+     */
+    public static void tagX641(MemorySegment struct, int fieldValue) {
+        struct.set(tagX641$LAYOUT, tagX641$OFFSET, fieldValue);
+    }
+
+    private static final OfInt tagX642$LAYOUT = (OfInt)$LAYOUT.select(groupElement("tagX642"));
+
+    /**
+     * Layout for field:
+     * {@snippet lang=c :
+     * unsigned int tagX642
+     * }
+     */
+    public static final OfInt tagX642$layout() {
+        return tagX642$LAYOUT;
+    }
+
+    private static final long tagX642$OFFSET = $LAYOUT.byteOffset(groupElement("tagX642"));
+
+    /**
+     * Offset for field:
+     * {@snippet lang=c :
+     * unsigned int tagX642
+     * }
+     */
+    public static final long tagX642$offset() {
+        return tagX642$OFFSET;
+    }
+
+    /**
+     * Getter for field:
+     * {@snippet lang=c :
+     * unsigned int tagX642
+     * }
+     */
+    public static int tagX642(MemorySegment struct) {
+        return struct.get(tagX642$LAYOUT, tagX642$OFFSET);
+    }
+
+    /**
+     * Setter for field:
+     * {@snippet lang=c :
+     * unsigned int tagX642
+     * }
+     */
+    public static void tagX642(MemorySegment struct, int fieldValue) {
+        struct.set(tagX642$LAYOUT, tagX642$OFFSET, fieldValue);
+    }
+
+    private static final OfInt tagX643$LAYOUT = (OfInt)$LAYOUT.select(groupElement("tagX643"));
+
+    /**
+     * Layout for field:
+     * {@snippet lang=c :
+     * unsigned int tagX643
+     * }
+     */
+    public static final OfInt tagX643$layout() {
+        return tagX643$LAYOUT;
+    }
+
+    private static final long tagX643$OFFSET = $LAYOUT.byteOffset(groupElement("tagX643"));
+
+    /**
+     * Offset for field:
+     * {@snippet lang=c :
+     * unsigned int tagX643
+     * }
+     */
+    public static final long tagX643$offset() {
+        return tagX643$OFFSET;
+    }
+
+    /**
+     * Getter for field:
+     * {@snippet lang=c :
+     * unsigned int tagX643
+     * }
+     */
+    public static int tagX643(MemorySegment struct) {
+        return struct.get(tagX643$LAYOUT, tagX643$OFFSET);
+    }
+
+    /**
+     * Setter for field:
+     * {@snippet lang=c :
+     * unsigned int tagX643
+     * }
+     */
+    public static void tagX643(MemorySegment struct, int fieldValue) {
+        struct.set(tagX643$LAYOUT, tagX643$OFFSET, fieldValue);
+    }
+
+    private static final OfInt tagX644$LAYOUT = (OfInt)$LAYOUT.select(groupElement("tagX644"));
+
+    /**
+     * Layout for field:
+     * {@snippet lang=c :
+     * unsigned int tagX644
+     * }
+     */
+    public static final OfInt tagX644$layout() {
+        return tagX644$LAYOUT;
+    }
+
+    private static final long tagX644$OFFSET = $LAYOUT.byteOffset(groupElement("tagX644"));
+
+    /**
+     * Offset for field:
+     * {@snippet lang=c :
+     * unsigned int tagX644
+     * }
+     */
+    public static final long tagX644$offset() {
+        return tagX644$OFFSET;
+    }
+
+    /**
+     * Getter for field:
+     * {@snippet lang=c :
+     * unsigned int tagX644
+     * }
+     */
+    public static int tagX644(MemorySegment struct) {
+        return struct.get(tagX644$LAYOUT, tagX644$OFFSET);
+    }
+
+    /**
+     * Setter for field:
+     * {@snippet lang=c :
+     * unsigned int tagX644
+     * }
+     */
+    public static void tagX644(MemorySegment struct, int fieldValue) {
+        struct.set(tagX644$LAYOUT, tagX644$OFFSET, fieldValue);
+    }
+
+    private static final OfInt tagX645$LAYOUT = (OfInt)$LAYOUT.select(groupElement("tagX645"));
+
+    /**
+     * Layout for field:
+     * {@snippet lang=c :
+     * unsigned int tagX645
+     * }
+     */
+    public static final OfInt tagX645$layout() {
+        return tagX645$LAYOUT;
+    }
+
+    private static final long tagX645$OFFSET = $LAYOUT.byteOffset(groupElement("tagX645"));
+
+    /**
+     * Offset for field:
+     * {@snippet lang=c :
+     * unsigned int tagX645
+     * }
+     */
+    public static final long tagX645$offset() {
+        return tagX645$OFFSET;
+    }
+
+    /**
+     * Getter for field:
+     * {@snippet lang=c :
+     * unsigned int tagX645
+     * }
+     */
+    public static int tagX645(MemorySegment struct) {
+        return struct.get(tagX645$LAYOUT, tagX645$OFFSET);
+    }
+
+    /**
+     * Setter for field:
+     * {@snippet lang=c :
+     * unsigned int tagX645
+     * }
+     */
+    public static void tagX645(MemorySegment struct, int fieldValue) {
+        struct.set(tagX645$LAYOUT, tagX645$OFFSET, fieldValue);
+    }
+
+    private static final OfInt tagX646$LAYOUT = (OfInt)$LAYOUT.select(groupElement("tagX646"));
+
+    /**
+     * Layout for field:
+     * {@snippet lang=c :
+     * unsigned int tagX646
+     * }
+     */
+    public static final OfInt tagX646$layout() {
+        return tagX646$LAYOUT;
+    }
+
+    private static final long tagX646$OFFSET = $LAYOUT.byteOffset(groupElement("tagX646"));
+
+    /**
+     * Offset for field:
+     * {@snippet lang=c :
+     * unsigned int tagX646
+     * }
+     */
+    public static final long tagX646$offset() {
+        return tagX646$OFFSET;
+    }
+
+    /**
+     * Getter for field:
+     * {@snippet lang=c :
+     * unsigned int tagX646
+     * }
+     */
+    public static int tagX646(MemorySegment struct) {
+        return struct.get(tagX646$LAYOUT, tagX646$OFFSET);
+    }
+
+    /**
+     * Setter for field:
+     * {@snippet lang=c :
+     * unsigned int tagX646
+     * }
+     */
+    public static void tagX646(MemorySegment struct, int fieldValue) {
+        struct.set(tagX646$LAYOUT, tagX646$OFFSET, fieldValue);
+    }
+
+    private static final OfInt tagX647$LAYOUT = (OfInt)$LAYOUT.select(groupElement("tagX647"));
+
+    /**
+     * Layout for field:
+     * {@snippet lang=c :
+     * unsigned int tagX647
+     * }
+     */
+    public static final OfInt tagX647$layout() {
+        return tagX647$LAYOUT;
+    }
+
+    private static final long tagX647$OFFSET = $LAYOUT.byteOffset(groupElement("tagX647"));
+
+    /**
+     * Offset for field:
+     * {@snippet lang=c :
+     * unsigned int tagX647
+     * }
+     */
+    public static final long tagX647$offset() {
+        return tagX647$OFFSET;
+    }
+
+    /**
+     * Getter for field:
+     * {@snippet lang=c :
+     * unsigned int tagX647
+     * }
+     */
+    public static int tagX647(MemorySegment struct) {
+        return struct.get(tagX647$LAYOUT, tagX647$OFFSET);
+    }
+
+    /**
+     * Setter for field:
+     * {@snippet lang=c :
+     * unsigned int tagX647
+     * }
+     */
+    public static void tagX647(MemorySegment struct, int fieldValue) {
+        struct.set(tagX647$LAYOUT, tagX647$OFFSET, fieldValue);
+    }
+
+    private static final OfInt tagX648$LAYOUT = (OfInt)$LAYOUT.select(groupElement("tagX648"));
+
+    /**
+     * Layout for field:
+     * {@snippet lang=c :
+     * unsigned int tagX648
+     * }
+     */
+    public static final OfInt tagX648$layout() {
+        return tagX648$LAYOUT;
+    }
+
+    private static final long tagX648$OFFSET = $LAYOUT.byteOffset(groupElement("tagX648"));
+
+    /**
+     * Offset for field:
+     * {@snippet lang=c :
+     * unsigned int tagX648
+     * }
+     */
+    public static final long tagX648$offset() {
+        return tagX648$OFFSET;
+    }
+
+    /**
+     * Getter for field:
+     * {@snippet lang=c :
+     * unsigned int tagX648
+     * }
+     */
+    public static int tagX648(MemorySegment struct) {
+        return struct.get(tagX648$LAYOUT, tagX648$OFFSET);
+    }
+
+    /**
+     * Setter for field:
+     * {@snippet lang=c :
+     * unsigned int tagX648
+     * }
+     */
+    public static void tagX648(MemorySegment struct, int fieldValue) {
+        struct.set(tagX648$LAYOUT, tagX648$OFFSET, fieldValue);
+    }
+
+    private static final OfInt tagX649$LAYOUT = (OfInt)$LAYOUT.select(groupElement("tagX649"));
+
+    /**
+     * Layout for field:
+     * {@snippet lang=c :
+     * unsigned int tagX649
+     * }
+     */
+    public static final OfInt tagX649$layout() {
+        return tagX649$LAYOUT;
+    }
+
+    private static final long tagX649$OFFSET = $LAYOUT.byteOffset(groupElement("tagX649"));
+
+    /**
+     * Offset for field:
+     * {@snippet lang=c :
+     * unsigned int tagX649
+     * }
+     */
+    public static final long tagX649$offset() {
+        return tagX649$OFFSET;
+    }
+
+    /**
+     * Getter for field:
+     * {@snippet lang=c :
+     * unsigned int tagX649
+     * }
+     */
+    public static int tagX649(MemorySegment struct) {
+        return struct.get(tagX649$LAYOUT, tagX649$OFFSET);
+    }
+
+    /**
+     * Setter for field:
+     * {@snippet lang=c :
+     * unsigned int tagX649
+     * }
+     */
+    public static void tagX649(MemorySegment struct, int fieldValue) {
+        struct.set(tagX649$LAYOUT, tagX649$OFFSET, fieldValue);
+    }
+
+    private static final OfInt tagX650$LAYOUT = (OfInt)$LAYOUT.select(groupElement("tagX650"));
+
+    /**
+     * Layout for field:
+     * {@snippet lang=c :
+     * unsigned int tagX650
+     * }
+     */
+    public static final OfInt tagX650$layout() {
+        return tagX650$LAYOUT;
+    }
+
+    private static final long tagX650$OFFSET = $LAYOUT.byteOffset(groupElement("tagX650"));
+
+    /**
+     * Offset for field:
+     * {@snippet lang=c :
+     * unsigned int tagX650
+     * }
+     */
+    public static final long tagX650$offset() {
+        return tagX650$OFFSET;
+    }
+
+    /**
+     * Getter for field:
+     * {@snippet lang=c :
+     * unsigned int tagX650
+     * }
+     */
+    public static int tagX650(MemorySegment struct) {
+        return struct.get(tagX650$LAYOUT, tagX650$OFFSET);
+    }
+
+    /**
+     * Setter for field:
+     * {@snippet lang=c :
+     * unsigned int tagX650
+     * }
+     */
+    public static void tagX650(MemorySegment struct, int fieldValue) {
+        struct.set(tagX650$LAYOUT, tagX650$OFFSET, fieldValue);
+    }
+
+    private static final OfInt tagX651$LAYOUT = (OfInt)$LAYOUT.select(groupElement("tagX651"));
+
+    /**
+     * Layout for field:
+     * {@snippet lang=c :
+     * unsigned int tagX651
+     * }
+     */
+    public static final OfInt tagX651$layout() {
+        return tagX651$LAYOUT;
+    }
+
+    private static final long tagX651$OFFSET = $LAYOUT.byteOffset(groupElement("tagX651"));
+
+    /**
+     * Offset for field:
+     * {@snippet lang=c :
+     * unsigned int tagX651
+     * }
+     */
+    public static final long tagX651$offset() {
+        return tagX651$OFFSET;
+    }
+
+    /**
+     * Getter for field:
+     * {@snippet lang=c :
+     * unsigned int tagX651
+     * }
+     */
+    public static int tagX651(MemorySegment struct) {
+        return struct.get(tagX651$LAYOUT, tagX651$OFFSET);
+    }
+
+    /**
+     * Setter for field:
+     * {@snippet lang=c :
+     * unsigned int tagX651
+     * }
+     */
+    public static void tagX651(MemorySegment struct, int fieldValue) {
+        struct.set(tagX651$LAYOUT, tagX651$OFFSET, fieldValue);
+    }
+
+    private static final OfInt tagX652$LAYOUT = (OfInt)$LAYOUT.select(groupElement("tagX652"));
+
+    /**
+     * Layout for field:
+     * {@snippet lang=c :
+     * unsigned int tagX652
+     * }
+     */
+    public static final OfInt tagX652$layout() {
+        return tagX652$LAYOUT;
+    }
+
+    private static final long tagX652$OFFSET = $LAYOUT.byteOffset(groupElement("tagX652"));
+
+    /**
+     * Offset for field:
+     * {@snippet lang=c :
+     * unsigned int tagX652
+     * }
+     */
+    public static final long tagX652$offset() {
+        return tagX652$OFFSET;
+    }
+
+    /**
+     * Getter for field:
+     * {@snippet lang=c :
+     * unsigned int tagX652
+     * }
+     */
+    public static int tagX652(MemorySegment struct) {
+        return struct.get(tagX652$LAYOUT, tagX652$OFFSET);
+    }
+
+    /**
+     * Setter for field:
+     * {@snippet lang=c :
+     * unsigned int tagX652
+     * }
+     */
+    public static void tagX652(MemorySegment struct, int fieldValue) {
+        struct.set(tagX652$LAYOUT, tagX652$OFFSET, fieldValue);
+    }
+
+    private static final OfInt tagX653$LAYOUT = (OfInt)$LAYOUT.select(groupElement("tagX653"));
+
+    /**
+     * Layout for field:
+     * {@snippet lang=c :
+     * unsigned int tagX653
+     * }
+     */
+    public static final OfInt tagX653$layout() {
+        return tagX653$LAYOUT;
+    }
+
+    private static final long tagX653$OFFSET = $LAYOUT.byteOffset(groupElement("tagX653"));
+
+    /**
+     * Offset for field:
+     * {@snippet lang=c :
+     * unsigned int tagX653
+     * }
+     */
+    public static final long tagX653$offset() {
+        return tagX653$OFFSET;
+    }
+
+    /**
+     * Getter for field:
+     * {@snippet lang=c :
+     * unsigned int tagX653
+     * }
+     */
+    public static int tagX653(MemorySegment struct) {
+        return struct.get(tagX653$LAYOUT, tagX653$OFFSET);
+    }
+
+    /**
+     * Setter for field:
+     * {@snippet lang=c :
+     * unsigned int tagX653
+     * }
+     */
+    public static void tagX653(MemorySegment struct, int fieldValue) {
+        struct.set(tagX653$LAYOUT, tagX653$OFFSET, fieldValue);
+    }
+
     private static final SequenceLayout SensorCalibration$LAYOUT = (SequenceLayout)$LAYOUT.select(groupElement("SensorCalibration"));
 
     /**
@@ -222,7 +866,7 @@ public class libraw_olympus_makernotes_t {
         return SensorCalibration$LAYOUT;
     }
 
-    private static final long SensorCalibration$OFFSET = 8;
+    private static final long SensorCalibration$OFFSET = $LAYOUT.byteOffset(groupElement("SensorCalibration"));
 
     /**
      * Offset for field:
@@ -274,7 +918,7 @@ public class libraw_olympus_makernotes_t {
      * }
      */
     public static int SensorCalibration(MemorySegment struct, long index0) {
-        return (int)SensorCalibration$ELEM_HANDLE.get(struct, 0L, index0);
+        return (int)SensorCalibration$ELEM_HANDLE.get(struct, SensorCalibration$OFFSET, index0);
     }
 
     /**
@@ -284,7 +928,7 @@ public class libraw_olympus_makernotes_t {
      * }
      */
     public static void SensorCalibration(MemorySegment struct, long index0, int fieldValue) {
-        SensorCalibration$ELEM_HANDLE.set(struct, 0L, index0, fieldValue);
+        SensorCalibration$ELEM_HANDLE.set(struct, SensorCalibration$OFFSET, index0, fieldValue);
     }
 
     private static final SequenceLayout DriveMode$LAYOUT = (SequenceLayout)$LAYOUT.select(groupElement("DriveMode"));
@@ -299,7 +943,7 @@ public class libraw_olympus_makernotes_t {
         return DriveMode$LAYOUT;
     }
 
-    private static final long DriveMode$OFFSET = 16;
+    private static final long DriveMode$OFFSET = $LAYOUT.byteOffset(groupElement("DriveMode"));
 
     /**
      * Offset for field:
@@ -351,7 +995,7 @@ public class libraw_olympus_makernotes_t {
      * }
      */
     public static short DriveMode(MemorySegment struct, long index0) {
-        return (short)DriveMode$ELEM_HANDLE.get(struct, 0L, index0);
+        return (short)DriveMode$ELEM_HANDLE.get(struct, DriveMode$OFFSET, index0);
     }
 
     /**
@@ -361,7 +1005,7 @@ public class libraw_olympus_makernotes_t {
      * }
      */
     public static void DriveMode(MemorySegment struct, long index0, short fieldValue) {
-        DriveMode$ELEM_HANDLE.set(struct, 0L, index0, fieldValue);
+        DriveMode$ELEM_HANDLE.set(struct, DriveMode$OFFSET, index0, fieldValue);
     }
 
     private static final OfShort ColorSpace$LAYOUT = (OfShort)$LAYOUT.select(groupElement("ColorSpace"));
@@ -376,7 +1020,7 @@ public class libraw_olympus_makernotes_t {
         return ColorSpace$LAYOUT;
     }
 
-    private static final long ColorSpace$OFFSET = 26;
+    private static final long ColorSpace$OFFSET = $LAYOUT.byteOffset(groupElement("ColorSpace"));
 
     /**
      * Offset for field:
@@ -420,7 +1064,7 @@ public class libraw_olympus_makernotes_t {
         return FocusMode$LAYOUT;
     }
 
-    private static final long FocusMode$OFFSET = 28;
+    private static final long FocusMode$OFFSET = $LAYOUT.byteOffset(groupElement("FocusMode"));
 
     /**
      * Offset for field:
@@ -472,7 +1116,7 @@ public class libraw_olympus_makernotes_t {
      * }
      */
     public static short FocusMode(MemorySegment struct, long index0) {
-        return (short)FocusMode$ELEM_HANDLE.get(struct, 0L, index0);
+        return (short)FocusMode$ELEM_HANDLE.get(struct, FocusMode$OFFSET, index0);
     }
 
     /**
@@ -482,7 +1126,7 @@ public class libraw_olympus_makernotes_t {
      * }
      */
     public static void FocusMode(MemorySegment struct, long index0, short fieldValue) {
-        FocusMode$ELEM_HANDLE.set(struct, 0L, index0, fieldValue);
+        FocusMode$ELEM_HANDLE.set(struct, FocusMode$OFFSET, index0, fieldValue);
     }
 
     private static final OfShort AutoFocus$LAYOUT = (OfShort)$LAYOUT.select(groupElement("AutoFocus"));
@@ -497,7 +1141,7 @@ public class libraw_olympus_makernotes_t {
         return AutoFocus$LAYOUT;
     }
 
-    private static final long AutoFocus$OFFSET = 32;
+    private static final long AutoFocus$OFFSET = $LAYOUT.byteOffset(groupElement("AutoFocus"));
 
     /**
      * Offset for field:
@@ -541,7 +1185,7 @@ public class libraw_olympus_makernotes_t {
         return AFPoint$LAYOUT;
     }
 
-    private static final long AFPoint$OFFSET = 34;
+    private static final long AFPoint$OFFSET = $LAYOUT.byteOffset(groupElement("AFPoint"));
 
     /**
      * Offset for field:
@@ -585,7 +1229,7 @@ public class libraw_olympus_makernotes_t {
         return AFAreas$LAYOUT;
     }
 
-    private static final long AFAreas$OFFSET = 36;
+    private static final long AFAreas$OFFSET = $LAYOUT.byteOffset(groupElement("AFAreas"));
 
     /**
      * Offset for field:
@@ -637,7 +1281,7 @@ public class libraw_olympus_makernotes_t {
      * }
      */
     public static int AFAreas(MemorySegment struct, long index0) {
-        return (int)AFAreas$ELEM_HANDLE.get(struct, 0L, index0);
+        return (int)AFAreas$ELEM_HANDLE.get(struct, AFAreas$OFFSET, index0);
     }
 
     /**
@@ -647,7 +1291,7 @@ public class libraw_olympus_makernotes_t {
      * }
      */
     public static void AFAreas(MemorySegment struct, long index0, int fieldValue) {
-        AFAreas$ELEM_HANDLE.set(struct, 0L, index0, fieldValue);
+        AFAreas$ELEM_HANDLE.set(struct, AFAreas$OFFSET, index0, fieldValue);
     }
 
     private static final SequenceLayout AFPointSelected$LAYOUT = (SequenceLayout)$LAYOUT.select(groupElement("AFPointSelected"));
@@ -662,7 +1306,7 @@ public class libraw_olympus_makernotes_t {
         return AFPointSelected$LAYOUT;
     }
 
-    private static final long AFPointSelected$OFFSET = 296;
+    private static final long AFPointSelected$OFFSET = $LAYOUT.byteOffset(groupElement("AFPointSelected"));
 
     /**
      * Offset for field:
@@ -714,7 +1358,7 @@ public class libraw_olympus_makernotes_t {
      * }
      */
     public static double AFPointSelected(MemorySegment struct, long index0) {
-        return (double)AFPointSelected$ELEM_HANDLE.get(struct, 0L, index0);
+        return (double)AFPointSelected$ELEM_HANDLE.get(struct, AFPointSelected$OFFSET, index0);
     }
 
     /**
@@ -724,7 +1368,7 @@ public class libraw_olympus_makernotes_t {
      * }
      */
     public static void AFPointSelected(MemorySegment struct, long index0, double fieldValue) {
-        AFPointSelected$ELEM_HANDLE.set(struct, 0L, index0, fieldValue);
+        AFPointSelected$ELEM_HANDLE.set(struct, AFPointSelected$OFFSET, index0, fieldValue);
     }
 
     private static final OfShort AFResult$LAYOUT = (OfShort)$LAYOUT.select(groupElement("AFResult"));
@@ -739,7 +1383,7 @@ public class libraw_olympus_makernotes_t {
         return AFResult$LAYOUT;
     }
 
-    private static final long AFResult$OFFSET = 336;
+    private static final long AFResult$OFFSET = $LAYOUT.byteOffset(groupElement("AFResult"));
 
     /**
      * Offset for field:
@@ -783,7 +1427,7 @@ public class libraw_olympus_makernotes_t {
         return AFFineTune$LAYOUT;
     }
 
-    private static final long AFFineTune$OFFSET = 338;
+    private static final long AFFineTune$OFFSET = $LAYOUT.byteOffset(groupElement("AFFineTune"));
 
     /**
      * Offset for field:
@@ -827,7 +1471,7 @@ public class libraw_olympus_makernotes_t {
         return AFFineTuneAdj$LAYOUT;
     }
 
-    private static final long AFFineTuneAdj$OFFSET = 340;
+    private static final long AFFineTuneAdj$OFFSET = $LAYOUT.byteOffset(groupElement("AFFineTuneAdj"));
 
     /**
      * Offset for field:
@@ -879,7 +1523,7 @@ public class libraw_olympus_makernotes_t {
      * }
      */
     public static short AFFineTuneAdj(MemorySegment struct, long index0) {
-        return (short)AFFineTuneAdj$ELEM_HANDLE.get(struct, 0L, index0);
+        return (short)AFFineTuneAdj$ELEM_HANDLE.get(struct, AFFineTuneAdj$OFFSET, index0);
     }
 
     /**
@@ -889,7 +1533,7 @@ public class libraw_olympus_makernotes_t {
      * }
      */
     public static void AFFineTuneAdj(MemorySegment struct, long index0, short fieldValue) {
-        AFFineTuneAdj$ELEM_HANDLE.set(struct, 0L, index0, fieldValue);
+        AFFineTuneAdj$ELEM_HANDLE.set(struct, AFFineTuneAdj$OFFSET, index0, fieldValue);
     }
 
     private static final SequenceLayout SpecialMode$LAYOUT = (SequenceLayout)$LAYOUT.select(groupElement("SpecialMode"));
@@ -904,7 +1548,7 @@ public class libraw_olympus_makernotes_t {
         return SpecialMode$LAYOUT;
     }
 
-    private static final long SpecialMode$OFFSET = 348;
+    private static final long SpecialMode$OFFSET = $LAYOUT.byteOffset(groupElement("SpecialMode"));
 
     /**
      * Offset for field:
@@ -956,7 +1600,7 @@ public class libraw_olympus_makernotes_t {
      * }
      */
     public static int SpecialMode(MemorySegment struct, long index0) {
-        return (int)SpecialMode$ELEM_HANDLE.get(struct, 0L, index0);
+        return (int)SpecialMode$ELEM_HANDLE.get(struct, SpecialMode$OFFSET, index0);
     }
 
     /**
@@ -966,7 +1610,7 @@ public class libraw_olympus_makernotes_t {
      * }
      */
     public static void SpecialMode(MemorySegment struct, long index0, int fieldValue) {
-        SpecialMode$ELEM_HANDLE.set(struct, 0L, index0, fieldValue);
+        SpecialMode$ELEM_HANDLE.set(struct, SpecialMode$OFFSET, index0, fieldValue);
     }
 
     private static final OfShort ZoomStepCount$LAYOUT = (OfShort)$LAYOUT.select(groupElement("ZoomStepCount"));
@@ -981,7 +1625,7 @@ public class libraw_olympus_makernotes_t {
         return ZoomStepCount$LAYOUT;
     }
 
-    private static final long ZoomStepCount$OFFSET = 360;
+    private static final long ZoomStepCount$OFFSET = $LAYOUT.byteOffset(groupElement("ZoomStepCount"));
 
     /**
      * Offset for field:
@@ -1025,7 +1669,7 @@ public class libraw_olympus_makernotes_t {
         return FocusStepCount$LAYOUT;
     }
 
-    private static final long FocusStepCount$OFFSET = 362;
+    private static final long FocusStepCount$OFFSET = $LAYOUT.byteOffset(groupElement("FocusStepCount"));
 
     /**
      * Offset for field:
@@ -1069,7 +1713,7 @@ public class libraw_olympus_makernotes_t {
         return FocusStepInfinity$LAYOUT;
     }
 
-    private static final long FocusStepInfinity$OFFSET = 364;
+    private static final long FocusStepInfinity$OFFSET = $LAYOUT.byteOffset(groupElement("FocusStepInfinity"));
 
     /**
      * Offset for field:
@@ -1113,7 +1757,7 @@ public class libraw_olympus_makernotes_t {
         return FocusStepNear$LAYOUT;
     }
 
-    private static final long FocusStepNear$OFFSET = 366;
+    private static final long FocusStepNear$OFFSET = $LAYOUT.byteOffset(groupElement("FocusStepNear"));
 
     /**
      * Offset for field:
@@ -1157,7 +1801,7 @@ public class libraw_olympus_makernotes_t {
         return FocusDistance$LAYOUT;
     }
 
-    private static final long FocusDistance$OFFSET = 368;
+    private static final long FocusDistance$OFFSET = $LAYOUT.byteOffset(groupElement("FocusDistance"));
 
     /**
      * Offset for field:
@@ -1201,7 +1845,7 @@ public class libraw_olympus_makernotes_t {
         return AspectFrame$LAYOUT;
     }
 
-    private static final long AspectFrame$OFFSET = 376;
+    private static final long AspectFrame$OFFSET = $LAYOUT.byteOffset(groupElement("AspectFrame"));
 
     /**
      * Offset for field:
@@ -1253,7 +1897,7 @@ public class libraw_olympus_makernotes_t {
      * }
      */
     public static short AspectFrame(MemorySegment struct, long index0) {
-        return (short)AspectFrame$ELEM_HANDLE.get(struct, 0L, index0);
+        return (short)AspectFrame$ELEM_HANDLE.get(struct, AspectFrame$OFFSET, index0);
     }
 
     /**
@@ -1263,7 +1907,7 @@ public class libraw_olympus_makernotes_t {
      * }
      */
     public static void AspectFrame(MemorySegment struct, long index0, short fieldValue) {
-        AspectFrame$ELEM_HANDLE.set(struct, 0L, index0, fieldValue);
+        AspectFrame$ELEM_HANDLE.set(struct, AspectFrame$OFFSET, index0, fieldValue);
     }
 
     private static final SequenceLayout StackedImage$LAYOUT = (SequenceLayout)$LAYOUT.select(groupElement("StackedImage"));
@@ -1278,7 +1922,7 @@ public class libraw_olympus_makernotes_t {
         return StackedImage$LAYOUT;
     }
 
-    private static final long StackedImage$OFFSET = 384;
+    private static final long StackedImage$OFFSET = $LAYOUT.byteOffset(groupElement("StackedImage"));
 
     /**
      * Offset for field:
@@ -1330,7 +1974,7 @@ public class libraw_olympus_makernotes_t {
      * }
      */
     public static int StackedImage(MemorySegment struct, long index0) {
-        return (int)StackedImage$ELEM_HANDLE.get(struct, 0L, index0);
+        return (int)StackedImage$ELEM_HANDLE.get(struct, StackedImage$OFFSET, index0);
     }
 
     /**
@@ -1340,7 +1984,7 @@ public class libraw_olympus_makernotes_t {
      * }
      */
     public static void StackedImage(MemorySegment struct, long index0, int fieldValue) {
-        StackedImage$ELEM_HANDLE.set(struct, 0L, index0, fieldValue);
+        StackedImage$ELEM_HANDLE.set(struct, StackedImage$OFFSET, index0, fieldValue);
     }
 
     private static final OfByte isLiveND$LAYOUT = (OfByte)$LAYOUT.select(groupElement("isLiveND"));
@@ -1355,7 +1999,7 @@ public class libraw_olympus_makernotes_t {
         return isLiveND$LAYOUT;
     }
 
-    private static final long isLiveND$OFFSET = 392;
+    private static final long isLiveND$OFFSET = $LAYOUT.byteOffset(groupElement("isLiveND"));
 
     /**
      * Offset for field:
@@ -1399,7 +2043,7 @@ public class libraw_olympus_makernotes_t {
         return LiveNDfactor$LAYOUT;
     }
 
-    private static final long LiveNDfactor$OFFSET = 396;
+    private static final long LiveNDfactor$OFFSET = $LAYOUT.byteOffset(groupElement("LiveNDfactor"));
 
     /**
      * Offset for field:
@@ -1443,7 +2087,7 @@ public class libraw_olympus_makernotes_t {
         return Panorama_mode$LAYOUT;
     }
 
-    private static final long Panorama_mode$OFFSET = 400;
+    private static final long Panorama_mode$OFFSET = $LAYOUT.byteOffset(groupElement("Panorama_mode"));
 
     /**
      * Offset for field:
@@ -1487,7 +2131,7 @@ public class libraw_olympus_makernotes_t {
         return Panorama_frameNum$LAYOUT;
     }
 
-    private static final long Panorama_frameNum$OFFSET = 402;
+    private static final long Panorama_frameNum$OFFSET = $LAYOUT.byteOffset(groupElement("Panorama_frameNum"));
 
     /**
      * Offset for field:

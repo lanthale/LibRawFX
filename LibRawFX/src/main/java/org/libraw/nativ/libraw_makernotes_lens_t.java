@@ -15,11 +15,11 @@ import static java.lang.foreign.MemoryLayout.PathElement.*;
 /**
  * {@snippet lang=c :
  * struct {
- *     unsigned long long LensID;
+ *     UINT64 LensID;
  *     char Lens[128];
  *     ushort LensFormat;
  *     ushort LensMount;
- *     unsigned long long CamID;
+ *     UINT64 CamID;
  *     ushort CameraFormat;
  *     ushort CameraMount;
  *     char body[64];
@@ -41,11 +41,11 @@ import static java.lang.foreign.MemoryLayout.PathElement.*;
  *     float MinFocusDistance;
  *     float FocusRangeIndex;
  *     float LensFStops;
- *     unsigned long long TeleconverterID;
+ *     UINT64 TeleconverterID;
  *     char Teleconverter[128];
- *     unsigned long long AdapterID;
+ *     UINT64 AdapterID;
  *     char Adapter[128];
- *     unsigned long long AttachmentID;
+ *     UINT64 AttachmentID;
  *     char Attachment[128];
  *     ushort FocalUnits;
  *     float FocalLengthIn35mmFormat;
@@ -97,7 +97,7 @@ public class libraw_makernotes_lens_t {
         libraw_h.C_SHORT.withName("FocalUnits"),
         MemoryLayout.paddingLayout(2),
         libraw_h.C_FLOAT.withName("FocalLengthIn35mmFormat")
-    ).withName("$anon$977:11");
+    ).withName("$anon$1020:11");
 
     /**
      * The layout of this struct
@@ -111,19 +111,19 @@ public class libraw_makernotes_lens_t {
     /**
      * Layout for field:
      * {@snippet lang=c :
-     * unsigned long long LensID
+     * UINT64 LensID
      * }
      */
     public static final OfLong LensID$layout() {
         return LensID$LAYOUT;
     }
 
-    private static final long LensID$OFFSET = 0;
+    private static final long LensID$OFFSET = $LAYOUT.byteOffset(groupElement("LensID"));
 
     /**
      * Offset for field:
      * {@snippet lang=c :
-     * unsigned long long LensID
+     * UINT64 LensID
      * }
      */
     public static final long LensID$offset() {
@@ -133,7 +133,7 @@ public class libraw_makernotes_lens_t {
     /**
      * Getter for field:
      * {@snippet lang=c :
-     * unsigned long long LensID
+     * UINT64 LensID
      * }
      */
     public static long LensID(MemorySegment struct) {
@@ -143,7 +143,7 @@ public class libraw_makernotes_lens_t {
     /**
      * Setter for field:
      * {@snippet lang=c :
-     * unsigned long long LensID
+     * UINT64 LensID
      * }
      */
     public static void LensID(MemorySegment struct, long fieldValue) {
@@ -162,7 +162,7 @@ public class libraw_makernotes_lens_t {
         return Lens$LAYOUT;
     }
 
-    private static final long Lens$OFFSET = 8;
+    private static final long Lens$OFFSET = $LAYOUT.byteOffset(groupElement("Lens"));
 
     /**
      * Offset for field:
@@ -214,7 +214,7 @@ public class libraw_makernotes_lens_t {
      * }
      */
     public static byte Lens(MemorySegment struct, long index0) {
-        return (byte)Lens$ELEM_HANDLE.get(struct, 0L, index0);
+        return (byte)Lens$ELEM_HANDLE.get(struct, Lens$OFFSET, index0);
     }
 
     /**
@@ -224,7 +224,7 @@ public class libraw_makernotes_lens_t {
      * }
      */
     public static void Lens(MemorySegment struct, long index0, byte fieldValue) {
-        Lens$ELEM_HANDLE.set(struct, 0L, index0, fieldValue);
+        Lens$ELEM_HANDLE.set(struct, Lens$OFFSET, index0, fieldValue);
     }
 
     private static final OfShort LensFormat$LAYOUT = (OfShort)$LAYOUT.select(groupElement("LensFormat"));
@@ -239,7 +239,7 @@ public class libraw_makernotes_lens_t {
         return LensFormat$LAYOUT;
     }
 
-    private static final long LensFormat$OFFSET = 136;
+    private static final long LensFormat$OFFSET = $LAYOUT.byteOffset(groupElement("LensFormat"));
 
     /**
      * Offset for field:
@@ -283,7 +283,7 @@ public class libraw_makernotes_lens_t {
         return LensMount$LAYOUT;
     }
 
-    private static final long LensMount$OFFSET = 138;
+    private static final long LensMount$OFFSET = $LAYOUT.byteOffset(groupElement("LensMount"));
 
     /**
      * Offset for field:
@@ -320,19 +320,19 @@ public class libraw_makernotes_lens_t {
     /**
      * Layout for field:
      * {@snippet lang=c :
-     * unsigned long long CamID
+     * UINT64 CamID
      * }
      */
     public static final OfLong CamID$layout() {
         return CamID$LAYOUT;
     }
 
-    private static final long CamID$OFFSET = 144;
+    private static final long CamID$OFFSET = $LAYOUT.byteOffset(groupElement("CamID"));
 
     /**
      * Offset for field:
      * {@snippet lang=c :
-     * unsigned long long CamID
+     * UINT64 CamID
      * }
      */
     public static final long CamID$offset() {
@@ -342,7 +342,7 @@ public class libraw_makernotes_lens_t {
     /**
      * Getter for field:
      * {@snippet lang=c :
-     * unsigned long long CamID
+     * UINT64 CamID
      * }
      */
     public static long CamID(MemorySegment struct) {
@@ -352,7 +352,7 @@ public class libraw_makernotes_lens_t {
     /**
      * Setter for field:
      * {@snippet lang=c :
-     * unsigned long long CamID
+     * UINT64 CamID
      * }
      */
     public static void CamID(MemorySegment struct, long fieldValue) {
@@ -371,7 +371,7 @@ public class libraw_makernotes_lens_t {
         return CameraFormat$LAYOUT;
     }
 
-    private static final long CameraFormat$OFFSET = 152;
+    private static final long CameraFormat$OFFSET = $LAYOUT.byteOffset(groupElement("CameraFormat"));
 
     /**
      * Offset for field:
@@ -415,7 +415,7 @@ public class libraw_makernotes_lens_t {
         return CameraMount$LAYOUT;
     }
 
-    private static final long CameraMount$OFFSET = 154;
+    private static final long CameraMount$OFFSET = $LAYOUT.byteOffset(groupElement("CameraMount"));
 
     /**
      * Offset for field:
@@ -459,7 +459,7 @@ public class libraw_makernotes_lens_t {
         return body$LAYOUT;
     }
 
-    private static final long body$OFFSET = 156;
+    private static final long body$OFFSET = $LAYOUT.byteOffset(groupElement("body"));
 
     /**
      * Offset for field:
@@ -511,7 +511,7 @@ public class libraw_makernotes_lens_t {
      * }
      */
     public static byte body(MemorySegment struct, long index0) {
-        return (byte)body$ELEM_HANDLE.get(struct, 0L, index0);
+        return (byte)body$ELEM_HANDLE.get(struct, body$OFFSET, index0);
     }
 
     /**
@@ -521,7 +521,7 @@ public class libraw_makernotes_lens_t {
      * }
      */
     public static void body(MemorySegment struct, long index0, byte fieldValue) {
-        body$ELEM_HANDLE.set(struct, 0L, index0, fieldValue);
+        body$ELEM_HANDLE.set(struct, body$OFFSET, index0, fieldValue);
     }
 
     private static final OfShort FocalType$LAYOUT = (OfShort)$LAYOUT.select(groupElement("FocalType"));
@@ -536,7 +536,7 @@ public class libraw_makernotes_lens_t {
         return FocalType$LAYOUT;
     }
 
-    private static final long FocalType$OFFSET = 220;
+    private static final long FocalType$OFFSET = $LAYOUT.byteOffset(groupElement("FocalType"));
 
     /**
      * Offset for field:
@@ -580,7 +580,7 @@ public class libraw_makernotes_lens_t {
         return LensFeatures_pre$LAYOUT;
     }
 
-    private static final long LensFeatures_pre$OFFSET = 222;
+    private static final long LensFeatures_pre$OFFSET = $LAYOUT.byteOffset(groupElement("LensFeatures_pre"));
 
     /**
      * Offset for field:
@@ -632,7 +632,7 @@ public class libraw_makernotes_lens_t {
      * }
      */
     public static byte LensFeatures_pre(MemorySegment struct, long index0) {
-        return (byte)LensFeatures_pre$ELEM_HANDLE.get(struct, 0L, index0);
+        return (byte)LensFeatures_pre$ELEM_HANDLE.get(struct, LensFeatures_pre$OFFSET, index0);
     }
 
     /**
@@ -642,7 +642,7 @@ public class libraw_makernotes_lens_t {
      * }
      */
     public static void LensFeatures_pre(MemorySegment struct, long index0, byte fieldValue) {
-        LensFeatures_pre$ELEM_HANDLE.set(struct, 0L, index0, fieldValue);
+        LensFeatures_pre$ELEM_HANDLE.set(struct, LensFeatures_pre$OFFSET, index0, fieldValue);
     }
 
     private static final SequenceLayout LensFeatures_suf$LAYOUT = (SequenceLayout)$LAYOUT.select(groupElement("LensFeatures_suf"));
@@ -657,7 +657,7 @@ public class libraw_makernotes_lens_t {
         return LensFeatures_suf$LAYOUT;
     }
 
-    private static final long LensFeatures_suf$OFFSET = 238;
+    private static final long LensFeatures_suf$OFFSET = $LAYOUT.byteOffset(groupElement("LensFeatures_suf"));
 
     /**
      * Offset for field:
@@ -709,7 +709,7 @@ public class libraw_makernotes_lens_t {
      * }
      */
     public static byte LensFeatures_suf(MemorySegment struct, long index0) {
-        return (byte)LensFeatures_suf$ELEM_HANDLE.get(struct, 0L, index0);
+        return (byte)LensFeatures_suf$ELEM_HANDLE.get(struct, LensFeatures_suf$OFFSET, index0);
     }
 
     /**
@@ -719,7 +719,7 @@ public class libraw_makernotes_lens_t {
      * }
      */
     public static void LensFeatures_suf(MemorySegment struct, long index0, byte fieldValue) {
-        LensFeatures_suf$ELEM_HANDLE.set(struct, 0L, index0, fieldValue);
+        LensFeatures_suf$ELEM_HANDLE.set(struct, LensFeatures_suf$OFFSET, index0, fieldValue);
     }
 
     private static final OfFloat MinFocal$LAYOUT = (OfFloat)$LAYOUT.select(groupElement("MinFocal"));
@@ -734,7 +734,7 @@ public class libraw_makernotes_lens_t {
         return MinFocal$LAYOUT;
     }
 
-    private static final long MinFocal$OFFSET = 256;
+    private static final long MinFocal$OFFSET = $LAYOUT.byteOffset(groupElement("MinFocal"));
 
     /**
      * Offset for field:
@@ -778,7 +778,7 @@ public class libraw_makernotes_lens_t {
         return MaxFocal$LAYOUT;
     }
 
-    private static final long MaxFocal$OFFSET = 260;
+    private static final long MaxFocal$OFFSET = $LAYOUT.byteOffset(groupElement("MaxFocal"));
 
     /**
      * Offset for field:
@@ -822,7 +822,7 @@ public class libraw_makernotes_lens_t {
         return MaxAp4MinFocal$LAYOUT;
     }
 
-    private static final long MaxAp4MinFocal$OFFSET = 264;
+    private static final long MaxAp4MinFocal$OFFSET = $LAYOUT.byteOffset(groupElement("MaxAp4MinFocal"));
 
     /**
      * Offset for field:
@@ -866,7 +866,7 @@ public class libraw_makernotes_lens_t {
         return MaxAp4MaxFocal$LAYOUT;
     }
 
-    private static final long MaxAp4MaxFocal$OFFSET = 268;
+    private static final long MaxAp4MaxFocal$OFFSET = $LAYOUT.byteOffset(groupElement("MaxAp4MaxFocal"));
 
     /**
      * Offset for field:
@@ -910,7 +910,7 @@ public class libraw_makernotes_lens_t {
         return MinAp4MinFocal$LAYOUT;
     }
 
-    private static final long MinAp4MinFocal$OFFSET = 272;
+    private static final long MinAp4MinFocal$OFFSET = $LAYOUT.byteOffset(groupElement("MinAp4MinFocal"));
 
     /**
      * Offset for field:
@@ -954,7 +954,7 @@ public class libraw_makernotes_lens_t {
         return MinAp4MaxFocal$LAYOUT;
     }
 
-    private static final long MinAp4MaxFocal$OFFSET = 276;
+    private static final long MinAp4MaxFocal$OFFSET = $LAYOUT.byteOffset(groupElement("MinAp4MaxFocal"));
 
     /**
      * Offset for field:
@@ -998,7 +998,7 @@ public class libraw_makernotes_lens_t {
         return MaxAp$LAYOUT;
     }
 
-    private static final long MaxAp$OFFSET = 280;
+    private static final long MaxAp$OFFSET = $LAYOUT.byteOffset(groupElement("MaxAp"));
 
     /**
      * Offset for field:
@@ -1042,7 +1042,7 @@ public class libraw_makernotes_lens_t {
         return MinAp$LAYOUT;
     }
 
-    private static final long MinAp$OFFSET = 284;
+    private static final long MinAp$OFFSET = $LAYOUT.byteOffset(groupElement("MinAp"));
 
     /**
      * Offset for field:
@@ -1086,7 +1086,7 @@ public class libraw_makernotes_lens_t {
         return CurFocal$LAYOUT;
     }
 
-    private static final long CurFocal$OFFSET = 288;
+    private static final long CurFocal$OFFSET = $LAYOUT.byteOffset(groupElement("CurFocal"));
 
     /**
      * Offset for field:
@@ -1130,7 +1130,7 @@ public class libraw_makernotes_lens_t {
         return CurAp$LAYOUT;
     }
 
-    private static final long CurAp$OFFSET = 292;
+    private static final long CurAp$OFFSET = $LAYOUT.byteOffset(groupElement("CurAp"));
 
     /**
      * Offset for field:
@@ -1174,7 +1174,7 @@ public class libraw_makernotes_lens_t {
         return MaxAp4CurFocal$LAYOUT;
     }
 
-    private static final long MaxAp4CurFocal$OFFSET = 296;
+    private static final long MaxAp4CurFocal$OFFSET = $LAYOUT.byteOffset(groupElement("MaxAp4CurFocal"));
 
     /**
      * Offset for field:
@@ -1218,7 +1218,7 @@ public class libraw_makernotes_lens_t {
         return MinAp4CurFocal$LAYOUT;
     }
 
-    private static final long MinAp4CurFocal$OFFSET = 300;
+    private static final long MinAp4CurFocal$OFFSET = $LAYOUT.byteOffset(groupElement("MinAp4CurFocal"));
 
     /**
      * Offset for field:
@@ -1262,7 +1262,7 @@ public class libraw_makernotes_lens_t {
         return MinFocusDistance$LAYOUT;
     }
 
-    private static final long MinFocusDistance$OFFSET = 304;
+    private static final long MinFocusDistance$OFFSET = $LAYOUT.byteOffset(groupElement("MinFocusDistance"));
 
     /**
      * Offset for field:
@@ -1306,7 +1306,7 @@ public class libraw_makernotes_lens_t {
         return FocusRangeIndex$LAYOUT;
     }
 
-    private static final long FocusRangeIndex$OFFSET = 308;
+    private static final long FocusRangeIndex$OFFSET = $LAYOUT.byteOffset(groupElement("FocusRangeIndex"));
 
     /**
      * Offset for field:
@@ -1350,7 +1350,7 @@ public class libraw_makernotes_lens_t {
         return LensFStops$LAYOUT;
     }
 
-    private static final long LensFStops$OFFSET = 312;
+    private static final long LensFStops$OFFSET = $LAYOUT.byteOffset(groupElement("LensFStops"));
 
     /**
      * Offset for field:
@@ -1387,19 +1387,19 @@ public class libraw_makernotes_lens_t {
     /**
      * Layout for field:
      * {@snippet lang=c :
-     * unsigned long long TeleconverterID
+     * UINT64 TeleconverterID
      * }
      */
     public static final OfLong TeleconverterID$layout() {
         return TeleconverterID$LAYOUT;
     }
 
-    private static final long TeleconverterID$OFFSET = 320;
+    private static final long TeleconverterID$OFFSET = $LAYOUT.byteOffset(groupElement("TeleconverterID"));
 
     /**
      * Offset for field:
      * {@snippet lang=c :
-     * unsigned long long TeleconverterID
+     * UINT64 TeleconverterID
      * }
      */
     public static final long TeleconverterID$offset() {
@@ -1409,7 +1409,7 @@ public class libraw_makernotes_lens_t {
     /**
      * Getter for field:
      * {@snippet lang=c :
-     * unsigned long long TeleconverterID
+     * UINT64 TeleconverterID
      * }
      */
     public static long TeleconverterID(MemorySegment struct) {
@@ -1419,7 +1419,7 @@ public class libraw_makernotes_lens_t {
     /**
      * Setter for field:
      * {@snippet lang=c :
-     * unsigned long long TeleconverterID
+     * UINT64 TeleconverterID
      * }
      */
     public static void TeleconverterID(MemorySegment struct, long fieldValue) {
@@ -1438,7 +1438,7 @@ public class libraw_makernotes_lens_t {
         return Teleconverter$LAYOUT;
     }
 
-    private static final long Teleconverter$OFFSET = 328;
+    private static final long Teleconverter$OFFSET = $LAYOUT.byteOffset(groupElement("Teleconverter"));
 
     /**
      * Offset for field:
@@ -1490,7 +1490,7 @@ public class libraw_makernotes_lens_t {
      * }
      */
     public static byte Teleconverter(MemorySegment struct, long index0) {
-        return (byte)Teleconverter$ELEM_HANDLE.get(struct, 0L, index0);
+        return (byte)Teleconverter$ELEM_HANDLE.get(struct, Teleconverter$OFFSET, index0);
     }
 
     /**
@@ -1500,7 +1500,7 @@ public class libraw_makernotes_lens_t {
      * }
      */
     public static void Teleconverter(MemorySegment struct, long index0, byte fieldValue) {
-        Teleconverter$ELEM_HANDLE.set(struct, 0L, index0, fieldValue);
+        Teleconverter$ELEM_HANDLE.set(struct, Teleconverter$OFFSET, index0, fieldValue);
     }
 
     private static final OfLong AdapterID$LAYOUT = (OfLong)$LAYOUT.select(groupElement("AdapterID"));
@@ -1508,19 +1508,19 @@ public class libraw_makernotes_lens_t {
     /**
      * Layout for field:
      * {@snippet lang=c :
-     * unsigned long long AdapterID
+     * UINT64 AdapterID
      * }
      */
     public static final OfLong AdapterID$layout() {
         return AdapterID$LAYOUT;
     }
 
-    private static final long AdapterID$OFFSET = 456;
+    private static final long AdapterID$OFFSET = $LAYOUT.byteOffset(groupElement("AdapterID"));
 
     /**
      * Offset for field:
      * {@snippet lang=c :
-     * unsigned long long AdapterID
+     * UINT64 AdapterID
      * }
      */
     public static final long AdapterID$offset() {
@@ -1530,7 +1530,7 @@ public class libraw_makernotes_lens_t {
     /**
      * Getter for field:
      * {@snippet lang=c :
-     * unsigned long long AdapterID
+     * UINT64 AdapterID
      * }
      */
     public static long AdapterID(MemorySegment struct) {
@@ -1540,7 +1540,7 @@ public class libraw_makernotes_lens_t {
     /**
      * Setter for field:
      * {@snippet lang=c :
-     * unsigned long long AdapterID
+     * UINT64 AdapterID
      * }
      */
     public static void AdapterID(MemorySegment struct, long fieldValue) {
@@ -1559,7 +1559,7 @@ public class libraw_makernotes_lens_t {
         return Adapter$LAYOUT;
     }
 
-    private static final long Adapter$OFFSET = 464;
+    private static final long Adapter$OFFSET = $LAYOUT.byteOffset(groupElement("Adapter"));
 
     /**
      * Offset for field:
@@ -1611,7 +1611,7 @@ public class libraw_makernotes_lens_t {
      * }
      */
     public static byte Adapter(MemorySegment struct, long index0) {
-        return (byte)Adapter$ELEM_HANDLE.get(struct, 0L, index0);
+        return (byte)Adapter$ELEM_HANDLE.get(struct, Adapter$OFFSET, index0);
     }
 
     /**
@@ -1621,7 +1621,7 @@ public class libraw_makernotes_lens_t {
      * }
      */
     public static void Adapter(MemorySegment struct, long index0, byte fieldValue) {
-        Adapter$ELEM_HANDLE.set(struct, 0L, index0, fieldValue);
+        Adapter$ELEM_HANDLE.set(struct, Adapter$OFFSET, index0, fieldValue);
     }
 
     private static final OfLong AttachmentID$LAYOUT = (OfLong)$LAYOUT.select(groupElement("AttachmentID"));
@@ -1629,19 +1629,19 @@ public class libraw_makernotes_lens_t {
     /**
      * Layout for field:
      * {@snippet lang=c :
-     * unsigned long long AttachmentID
+     * UINT64 AttachmentID
      * }
      */
     public static final OfLong AttachmentID$layout() {
         return AttachmentID$LAYOUT;
     }
 
-    private static final long AttachmentID$OFFSET = 592;
+    private static final long AttachmentID$OFFSET = $LAYOUT.byteOffset(groupElement("AttachmentID"));
 
     /**
      * Offset for field:
      * {@snippet lang=c :
-     * unsigned long long AttachmentID
+     * UINT64 AttachmentID
      * }
      */
     public static final long AttachmentID$offset() {
@@ -1651,7 +1651,7 @@ public class libraw_makernotes_lens_t {
     /**
      * Getter for field:
      * {@snippet lang=c :
-     * unsigned long long AttachmentID
+     * UINT64 AttachmentID
      * }
      */
     public static long AttachmentID(MemorySegment struct) {
@@ -1661,7 +1661,7 @@ public class libraw_makernotes_lens_t {
     /**
      * Setter for field:
      * {@snippet lang=c :
-     * unsigned long long AttachmentID
+     * UINT64 AttachmentID
      * }
      */
     public static void AttachmentID(MemorySegment struct, long fieldValue) {
@@ -1680,7 +1680,7 @@ public class libraw_makernotes_lens_t {
         return Attachment$LAYOUT;
     }
 
-    private static final long Attachment$OFFSET = 600;
+    private static final long Attachment$OFFSET = $LAYOUT.byteOffset(groupElement("Attachment"));
 
     /**
      * Offset for field:
@@ -1732,7 +1732,7 @@ public class libraw_makernotes_lens_t {
      * }
      */
     public static byte Attachment(MemorySegment struct, long index0) {
-        return (byte)Attachment$ELEM_HANDLE.get(struct, 0L, index0);
+        return (byte)Attachment$ELEM_HANDLE.get(struct, Attachment$OFFSET, index0);
     }
 
     /**
@@ -1742,7 +1742,7 @@ public class libraw_makernotes_lens_t {
      * }
      */
     public static void Attachment(MemorySegment struct, long index0, byte fieldValue) {
-        Attachment$ELEM_HANDLE.set(struct, 0L, index0, fieldValue);
+        Attachment$ELEM_HANDLE.set(struct, Attachment$OFFSET, index0, fieldValue);
     }
 
     private static final OfShort FocalUnits$LAYOUT = (OfShort)$LAYOUT.select(groupElement("FocalUnits"));
@@ -1757,7 +1757,7 @@ public class libraw_makernotes_lens_t {
         return FocalUnits$LAYOUT;
     }
 
-    private static final long FocalUnits$OFFSET = 728;
+    private static final long FocalUnits$OFFSET = $LAYOUT.byteOffset(groupElement("FocalUnits"));
 
     /**
      * Offset for field:
@@ -1801,7 +1801,7 @@ public class libraw_makernotes_lens_t {
         return FocalLengthIn35mmFormat$LAYOUT;
     }
 
-    private static final long FocalLengthIn35mmFormat$OFFSET = 732;
+    private static final long FocalLengthIn35mmFormat$OFFSET = $LAYOUT.byteOffset(groupElement("FocalLengthIn35mmFormat"));
 
     /**
      * Offset for field:

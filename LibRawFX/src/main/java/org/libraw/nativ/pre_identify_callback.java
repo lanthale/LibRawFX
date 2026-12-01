@@ -17,9 +17,9 @@ import static java.lang.foreign.MemoryLayout.PathElement.*;
  * typedef int (*pre_identify_callback)(void *)
  * }
  */
-public class pre_identify_callback {
+public final class pre_identify_callback {
 
-    pre_identify_callback() {
+    private pre_identify_callback() {
         // Should not be called directly
     }
 
@@ -57,9 +57,11 @@ public class pre_identify_callback {
     /**
      * Invoke the upcall stub {@code funcPtr}, with given parameters
      */
-    public static int invoke(MemorySegment funcPtr,MemorySegment ctx) {
+    public static int invoke(MemorySegment funcPtr, MemorySegment ctx) {
         try {
             return (int) DOWN$MH.invokeExact(funcPtr, ctx);
+        } catch (Error | RuntimeException ex) {
+            throw ex;
         } catch (Throwable ex$) {
             throw new AssertionError("should not reach here", ex$);
         }

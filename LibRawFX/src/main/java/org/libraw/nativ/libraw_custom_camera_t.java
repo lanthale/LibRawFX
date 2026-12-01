@@ -55,7 +55,7 @@ public class libraw_custom_camera_t {
         MemoryLayout.paddingLayout(1),
         libraw_h.C_SHORT.withName("offset"),
         MemoryLayout.paddingLayout(2)
-    ).withName("$anon$1059:11");
+    ).withName("$anon$1102:11");
 
     /**
      * The layout of this struct
@@ -76,7 +76,7 @@ public class libraw_custom_camera_t {
         return fsize$LAYOUT;
     }
 
-    private static final long fsize$OFFSET = 0;
+    private static final long fsize$OFFSET = $LAYOUT.byteOffset(groupElement("fsize"));
 
     /**
      * Offset for field:
@@ -120,7 +120,7 @@ public class libraw_custom_camera_t {
         return rw$LAYOUT;
     }
 
-    private static final long rw$OFFSET = 4;
+    private static final long rw$OFFSET = $LAYOUT.byteOffset(groupElement("rw"));
 
     /**
      * Offset for field:
@@ -164,7 +164,7 @@ public class libraw_custom_camera_t {
         return rh$LAYOUT;
     }
 
-    private static final long rh$OFFSET = 6;
+    private static final long rh$OFFSET = $LAYOUT.byteOffset(groupElement("rh"));
 
     /**
      * Offset for field:
@@ -208,7 +208,7 @@ public class libraw_custom_camera_t {
         return lm$LAYOUT;
     }
 
-    private static final long lm$OFFSET = 8;
+    private static final long lm$OFFSET = $LAYOUT.byteOffset(groupElement("lm"));
 
     /**
      * Offset for field:
@@ -252,7 +252,7 @@ public class libraw_custom_camera_t {
         return tm$LAYOUT;
     }
 
-    private static final long tm$OFFSET = 9;
+    private static final long tm$OFFSET = $LAYOUT.byteOffset(groupElement("tm"));
 
     /**
      * Offset for field:
@@ -296,7 +296,7 @@ public class libraw_custom_camera_t {
         return rm$LAYOUT;
     }
 
-    private static final long rm$OFFSET = 10;
+    private static final long rm$OFFSET = $LAYOUT.byteOffset(groupElement("rm"));
 
     /**
      * Offset for field:
@@ -340,7 +340,7 @@ public class libraw_custom_camera_t {
         return bm$LAYOUT;
     }
 
-    private static final long bm$OFFSET = 11;
+    private static final long bm$OFFSET = $LAYOUT.byteOffset(groupElement("bm"));
 
     /**
      * Offset for field:
@@ -384,7 +384,7 @@ public class libraw_custom_camera_t {
         return lf$LAYOUT;
     }
 
-    private static final long lf$OFFSET = 12;
+    private static final long lf$OFFSET = $LAYOUT.byteOffset(groupElement("lf"));
 
     /**
      * Offset for field:
@@ -428,7 +428,7 @@ public class libraw_custom_camera_t {
         return cf$LAYOUT;
     }
 
-    private static final long cf$OFFSET = 14;
+    private static final long cf$OFFSET = $LAYOUT.byteOffset(groupElement("cf"));
 
     /**
      * Offset for field:
@@ -472,7 +472,7 @@ public class libraw_custom_camera_t {
         return max$LAYOUT;
     }
 
-    private static final long max$OFFSET = 15;
+    private static final long max$OFFSET = $LAYOUT.byteOffset(groupElement("max"));
 
     /**
      * Offset for field:
@@ -516,7 +516,7 @@ public class libraw_custom_camera_t {
         return flags$LAYOUT;
     }
 
-    private static final long flags$OFFSET = 16;
+    private static final long flags$OFFSET = $LAYOUT.byteOffset(groupElement("flags"));
 
     /**
      * Offset for field:
@@ -560,7 +560,7 @@ public class libraw_custom_camera_t {
         return t_make$LAYOUT;
     }
 
-    private static final long t_make$OFFSET = 17;
+    private static final long t_make$OFFSET = $LAYOUT.byteOffset(groupElement("t_make"));
 
     /**
      * Offset for field:
@@ -612,7 +612,7 @@ public class libraw_custom_camera_t {
      * }
      */
     public static byte t_make(MemorySegment struct, long index0) {
-        return (byte)t_make$ELEM_HANDLE.get(struct, 0L, index0);
+        return (byte)t_make$ELEM_HANDLE.get(struct, t_make$OFFSET, index0);
     }
 
     /**
@@ -622,7 +622,7 @@ public class libraw_custom_camera_t {
      * }
      */
     public static void t_make(MemorySegment struct, long index0, byte fieldValue) {
-        t_make$ELEM_HANDLE.set(struct, 0L, index0, fieldValue);
+        t_make$ELEM_HANDLE.set(struct, t_make$OFFSET, index0, fieldValue);
     }
 
     private static final SequenceLayout t_model$LAYOUT = (SequenceLayout)$LAYOUT.select(groupElement("t_model"));
@@ -637,7 +637,7 @@ public class libraw_custom_camera_t {
         return t_model$LAYOUT;
     }
 
-    private static final long t_model$OFFSET = 27;
+    private static final long t_model$OFFSET = $LAYOUT.byteOffset(groupElement("t_model"));
 
     /**
      * Offset for field:
@@ -689,7 +689,7 @@ public class libraw_custom_camera_t {
      * }
      */
     public static byte t_model(MemorySegment struct, long index0) {
-        return (byte)t_model$ELEM_HANDLE.get(struct, 0L, index0);
+        return (byte)t_model$ELEM_HANDLE.get(struct, t_model$OFFSET, index0);
     }
 
     /**
@@ -699,7 +699,7 @@ public class libraw_custom_camera_t {
      * }
      */
     public static void t_model(MemorySegment struct, long index0, byte fieldValue) {
-        t_model$ELEM_HANDLE.set(struct, 0L, index0, fieldValue);
+        t_model$ELEM_HANDLE.set(struct, t_model$OFFSET, index0, fieldValue);
     }
 
     private static final OfShort offset$LAYOUT = (OfShort)$LAYOUT.select(groupElement("offset"));
@@ -714,7 +714,7 @@ public class libraw_custom_camera_t {
         return offset$LAYOUT;
     }
 
-    private static final long offset$OFFSET = 48;
+    private static final long offset$OFFSET = $LAYOUT.byteOffset(groupElement("offset"));
 
     /**
      * Offset for field:

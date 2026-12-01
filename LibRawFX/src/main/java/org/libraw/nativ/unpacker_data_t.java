@@ -25,7 +25,7 @@ import static java.lang.foreign.MemoryLayout.PathElement.*;
  *     INT64 exif_offset;
  *     INT64 exif_subdir_offset;
  *     INT64 ifd0_offset;
- *     unsigned int data_size;
+ *     INT64 data_size;
  *     unsigned int meta_length;
  *     unsigned int cr3_exif_length;
  *     unsigned int cr3_ifd0_length;
@@ -52,6 +52,7 @@ import static java.lang.foreign.MemoryLayout.PathElement.*;
  *     int fuji_lossless;
  *     int pana_encoding;
  *     int pana_bpp;
+ *     pana8_tags_t pana8;
  *     crx_data_header_t crx_header[16];
  *     int crx_track_selected;
  *     int crx_track_count;
@@ -87,7 +88,7 @@ public class unpacker_data_t {
         libraw_h.C_LONG_LONG.withName("exif_offset"),
         libraw_h.C_LONG_LONG.withName("exif_subdir_offset"),
         libraw_h.C_LONG_LONG.withName("ifd0_offset"),
-        libraw_h.C_INT.withName("data_size"),
+        libraw_h.C_LONG_LONG.withName("data_size"),
         libraw_h.C_INT.withName("meta_length"),
         libraw_h.C_INT.withName("cr3_exif_length"),
         libraw_h.C_INT.withName("cr3_ifd0_length"),
@@ -104,7 +105,6 @@ public class unpacker_data_t {
         libraw_h.C_INT.withName("load_flags"),
         libraw_h.C_INT.withName("data_error"),
         libraw_h.C_INT.withName("hasselblad_parser_flag"),
-        MemoryLayout.paddingLayout(4),
         libraw_h.C_LONG_LONG.withName("posRAFData"),
         libraw_h.C_INT.withName("lenRAFData"),
         libraw_h.C_INT.withName("fuji_total_lines"),
@@ -116,6 +116,7 @@ public class unpacker_data_t {
         libraw_h.C_INT.withName("pana_encoding"),
         libraw_h.C_INT.withName("pana_bpp"),
         MemoryLayout.paddingLayout(4),
+        pana8_tags_t.layout().withName("pana8"),
         MemoryLayout.sequenceLayout(16, crx_data_header_t.layout()).withName("crx_header"),
         libraw_h.C_INT.withName("crx_track_selected"),
         libraw_h.C_INT.withName("crx_track_count"),
@@ -131,7 +132,7 @@ public class unpacker_data_t {
         MemoryLayout.sequenceLayout(20, libraw_h.C_INT).withName("dng_frames"),
         libraw_h.C_SHORT.withName("raw_stride"),
         MemoryLayout.paddingLayout(6)
-    ).withName("$anon$153:9");
+    ).withName("$anon$169:9");
 
     /**
      * The layout of this struct
@@ -152,7 +153,7 @@ public class unpacker_data_t {
         return order$LAYOUT;
     }
 
-    private static final long order$OFFSET = 0;
+    private static final long order$OFFSET = $LAYOUT.byteOffset(groupElement("order"));
 
     /**
      * Offset for field:
@@ -196,7 +197,7 @@ public class unpacker_data_t {
         return sraw_mul$LAYOUT;
     }
 
-    private static final long sraw_mul$OFFSET = 2;
+    private static final long sraw_mul$OFFSET = $LAYOUT.byteOffset(groupElement("sraw_mul"));
 
     /**
      * Offset for field:
@@ -248,7 +249,7 @@ public class unpacker_data_t {
      * }
      */
     public static short sraw_mul(MemorySegment struct, long index0) {
-        return (short)sraw_mul$ELEM_HANDLE.get(struct, 0L, index0);
+        return (short)sraw_mul$ELEM_HANDLE.get(struct, sraw_mul$OFFSET, index0);
     }
 
     /**
@@ -258,7 +259,7 @@ public class unpacker_data_t {
      * }
      */
     public static void sraw_mul(MemorySegment struct, long index0, short fieldValue) {
-        sraw_mul$ELEM_HANDLE.set(struct, 0L, index0, fieldValue);
+        sraw_mul$ELEM_HANDLE.set(struct, sraw_mul$OFFSET, index0, fieldValue);
     }
 
     private static final SequenceLayout cr2_slice$LAYOUT = (SequenceLayout)$LAYOUT.select(groupElement("cr2_slice"));
@@ -273,7 +274,7 @@ public class unpacker_data_t {
         return cr2_slice$LAYOUT;
     }
 
-    private static final long cr2_slice$OFFSET = 10;
+    private static final long cr2_slice$OFFSET = $LAYOUT.byteOffset(groupElement("cr2_slice"));
 
     /**
      * Offset for field:
@@ -325,7 +326,7 @@ public class unpacker_data_t {
      * }
      */
     public static short cr2_slice(MemorySegment struct, long index0) {
-        return (short)cr2_slice$ELEM_HANDLE.get(struct, 0L, index0);
+        return (short)cr2_slice$ELEM_HANDLE.get(struct, cr2_slice$OFFSET, index0);
     }
 
     /**
@@ -335,7 +336,7 @@ public class unpacker_data_t {
      * }
      */
     public static void cr2_slice(MemorySegment struct, long index0, short fieldValue) {
-        cr2_slice$ELEM_HANDLE.set(struct, 0L, index0, fieldValue);
+        cr2_slice$ELEM_HANDLE.set(struct, cr2_slice$OFFSET, index0, fieldValue);
     }
 
     private static final OfInt kodak_cbpp$LAYOUT = (OfInt)$LAYOUT.select(groupElement("kodak_cbpp"));
@@ -350,7 +351,7 @@ public class unpacker_data_t {
         return kodak_cbpp$LAYOUT;
     }
 
-    private static final long kodak_cbpp$OFFSET = 16;
+    private static final long kodak_cbpp$OFFSET = $LAYOUT.byteOffset(groupElement("kodak_cbpp"));
 
     /**
      * Offset for field:
@@ -394,7 +395,7 @@ public class unpacker_data_t {
         return strip_offset$LAYOUT;
     }
 
-    private static final long strip_offset$OFFSET = 24;
+    private static final long strip_offset$OFFSET = $LAYOUT.byteOffset(groupElement("strip_offset"));
 
     /**
      * Offset for field:
@@ -438,7 +439,7 @@ public class unpacker_data_t {
         return data_offset$LAYOUT;
     }
 
-    private static final long data_offset$OFFSET = 32;
+    private static final long data_offset$OFFSET = $LAYOUT.byteOffset(groupElement("data_offset"));
 
     /**
      * Offset for field:
@@ -482,7 +483,7 @@ public class unpacker_data_t {
         return meta_offset$LAYOUT;
     }
 
-    private static final long meta_offset$OFFSET = 40;
+    private static final long meta_offset$OFFSET = $LAYOUT.byteOffset(groupElement("meta_offset"));
 
     /**
      * Offset for field:
@@ -526,7 +527,7 @@ public class unpacker_data_t {
         return exif_offset$LAYOUT;
     }
 
-    private static final long exif_offset$OFFSET = 48;
+    private static final long exif_offset$OFFSET = $LAYOUT.byteOffset(groupElement("exif_offset"));
 
     /**
      * Offset for field:
@@ -570,7 +571,7 @@ public class unpacker_data_t {
         return exif_subdir_offset$LAYOUT;
     }
 
-    private static final long exif_subdir_offset$OFFSET = 56;
+    private static final long exif_subdir_offset$OFFSET = $LAYOUT.byteOffset(groupElement("exif_subdir_offset"));
 
     /**
      * Offset for field:
@@ -614,7 +615,7 @@ public class unpacker_data_t {
         return ifd0_offset$LAYOUT;
     }
 
-    private static final long ifd0_offset$OFFSET = 64;
+    private static final long ifd0_offset$OFFSET = $LAYOUT.byteOffset(groupElement("ifd0_offset"));
 
     /**
      * Offset for field:
@@ -646,24 +647,24 @@ public class unpacker_data_t {
         struct.set(ifd0_offset$LAYOUT, ifd0_offset$OFFSET, fieldValue);
     }
 
-    private static final OfInt data_size$LAYOUT = (OfInt)$LAYOUT.select(groupElement("data_size"));
+    private static final OfLong data_size$LAYOUT = (OfLong)$LAYOUT.select(groupElement("data_size"));
 
     /**
      * Layout for field:
      * {@snippet lang=c :
-     * unsigned int data_size
+     * INT64 data_size
      * }
      */
-    public static final OfInt data_size$layout() {
+    public static final OfLong data_size$layout() {
         return data_size$LAYOUT;
     }
 
-    private static final long data_size$OFFSET = 72;
+    private static final long data_size$OFFSET = $LAYOUT.byteOffset(groupElement("data_size"));
 
     /**
      * Offset for field:
      * {@snippet lang=c :
-     * unsigned int data_size
+     * INT64 data_size
      * }
      */
     public static final long data_size$offset() {
@@ -673,20 +674,20 @@ public class unpacker_data_t {
     /**
      * Getter for field:
      * {@snippet lang=c :
-     * unsigned int data_size
+     * INT64 data_size
      * }
      */
-    public static int data_size(MemorySegment struct) {
+    public static long data_size(MemorySegment struct) {
         return struct.get(data_size$LAYOUT, data_size$OFFSET);
     }
 
     /**
      * Setter for field:
      * {@snippet lang=c :
-     * unsigned int data_size
+     * INT64 data_size
      * }
      */
-    public static void data_size(MemorySegment struct, int fieldValue) {
+    public static void data_size(MemorySegment struct, long fieldValue) {
         struct.set(data_size$LAYOUT, data_size$OFFSET, fieldValue);
     }
 
@@ -702,7 +703,7 @@ public class unpacker_data_t {
         return meta_length$LAYOUT;
     }
 
-    private static final long meta_length$OFFSET = 76;
+    private static final long meta_length$OFFSET = $LAYOUT.byteOffset(groupElement("meta_length"));
 
     /**
      * Offset for field:
@@ -746,7 +747,7 @@ public class unpacker_data_t {
         return cr3_exif_length$LAYOUT;
     }
 
-    private static final long cr3_exif_length$OFFSET = 80;
+    private static final long cr3_exif_length$OFFSET = $LAYOUT.byteOffset(groupElement("cr3_exif_length"));
 
     /**
      * Offset for field:
@@ -790,7 +791,7 @@ public class unpacker_data_t {
         return cr3_ifd0_length$LAYOUT;
     }
 
-    private static final long cr3_ifd0_length$OFFSET = 84;
+    private static final long cr3_ifd0_length$OFFSET = $LAYOUT.byteOffset(groupElement("cr3_ifd0_length"));
 
     /**
      * Offset for field:
@@ -834,7 +835,7 @@ public class unpacker_data_t {
         return thumb_misc$LAYOUT;
     }
 
-    private static final long thumb_misc$OFFSET = 88;
+    private static final long thumb_misc$OFFSET = $LAYOUT.byteOffset(groupElement("thumb_misc"));
 
     /**
      * Offset for field:
@@ -878,7 +879,7 @@ public class unpacker_data_t {
         return thumb_format$LAYOUT;
     }
 
-    private static final long thumb_format$OFFSET = 92;
+    private static final long thumb_format$OFFSET = $LAYOUT.byteOffset(groupElement("thumb_format"));
 
     /**
      * Offset for field:
@@ -922,7 +923,7 @@ public class unpacker_data_t {
         return fuji_layout$LAYOUT;
     }
 
-    private static final long fuji_layout$OFFSET = 96;
+    private static final long fuji_layout$OFFSET = $LAYOUT.byteOffset(groupElement("fuji_layout"));
 
     /**
      * Offset for field:
@@ -966,7 +967,7 @@ public class unpacker_data_t {
         return tiff_samples$LAYOUT;
     }
 
-    private static final long tiff_samples$OFFSET = 100;
+    private static final long tiff_samples$OFFSET = $LAYOUT.byteOffset(groupElement("tiff_samples"));
 
     /**
      * Offset for field:
@@ -1010,7 +1011,7 @@ public class unpacker_data_t {
         return tiff_bps$LAYOUT;
     }
 
-    private static final long tiff_bps$OFFSET = 104;
+    private static final long tiff_bps$OFFSET = $LAYOUT.byteOffset(groupElement("tiff_bps"));
 
     /**
      * Offset for field:
@@ -1054,7 +1055,7 @@ public class unpacker_data_t {
         return tiff_compress$LAYOUT;
     }
 
-    private static final long tiff_compress$OFFSET = 108;
+    private static final long tiff_compress$OFFSET = $LAYOUT.byteOffset(groupElement("tiff_compress"));
 
     /**
      * Offset for field:
@@ -1098,7 +1099,7 @@ public class unpacker_data_t {
         return tiff_sampleformat$LAYOUT;
     }
 
-    private static final long tiff_sampleformat$OFFSET = 112;
+    private static final long tiff_sampleformat$OFFSET = $LAYOUT.byteOffset(groupElement("tiff_sampleformat"));
 
     /**
      * Offset for field:
@@ -1142,7 +1143,7 @@ public class unpacker_data_t {
         return zero_after_ff$LAYOUT;
     }
 
-    private static final long zero_after_ff$OFFSET = 116;
+    private static final long zero_after_ff$OFFSET = $LAYOUT.byteOffset(groupElement("zero_after_ff"));
 
     /**
      * Offset for field:
@@ -1186,7 +1187,7 @@ public class unpacker_data_t {
         return tile_width$LAYOUT;
     }
 
-    private static final long tile_width$OFFSET = 120;
+    private static final long tile_width$OFFSET = $LAYOUT.byteOffset(groupElement("tile_width"));
 
     /**
      * Offset for field:
@@ -1230,7 +1231,7 @@ public class unpacker_data_t {
         return tile_length$LAYOUT;
     }
 
-    private static final long tile_length$OFFSET = 124;
+    private static final long tile_length$OFFSET = $LAYOUT.byteOffset(groupElement("tile_length"));
 
     /**
      * Offset for field:
@@ -1274,7 +1275,7 @@ public class unpacker_data_t {
         return load_flags$LAYOUT;
     }
 
-    private static final long load_flags$OFFSET = 128;
+    private static final long load_flags$OFFSET = $LAYOUT.byteOffset(groupElement("load_flags"));
 
     /**
      * Offset for field:
@@ -1318,7 +1319,7 @@ public class unpacker_data_t {
         return data_error$LAYOUT;
     }
 
-    private static final long data_error$OFFSET = 132;
+    private static final long data_error$OFFSET = $LAYOUT.byteOffset(groupElement("data_error"));
 
     /**
      * Offset for field:
@@ -1362,7 +1363,7 @@ public class unpacker_data_t {
         return hasselblad_parser_flag$LAYOUT;
     }
 
-    private static final long hasselblad_parser_flag$OFFSET = 136;
+    private static final long hasselblad_parser_flag$OFFSET = $LAYOUT.byteOffset(groupElement("hasselblad_parser_flag"));
 
     /**
      * Offset for field:
@@ -1406,7 +1407,7 @@ public class unpacker_data_t {
         return posRAFData$LAYOUT;
     }
 
-    private static final long posRAFData$OFFSET = 144;
+    private static final long posRAFData$OFFSET = $LAYOUT.byteOffset(groupElement("posRAFData"));
 
     /**
      * Offset for field:
@@ -1450,7 +1451,7 @@ public class unpacker_data_t {
         return lenRAFData$LAYOUT;
     }
 
-    private static final long lenRAFData$OFFSET = 152;
+    private static final long lenRAFData$OFFSET = $LAYOUT.byteOffset(groupElement("lenRAFData"));
 
     /**
      * Offset for field:
@@ -1494,7 +1495,7 @@ public class unpacker_data_t {
         return fuji_total_lines$LAYOUT;
     }
 
-    private static final long fuji_total_lines$OFFSET = 156;
+    private static final long fuji_total_lines$OFFSET = $LAYOUT.byteOffset(groupElement("fuji_total_lines"));
 
     /**
      * Offset for field:
@@ -1538,7 +1539,7 @@ public class unpacker_data_t {
         return fuji_total_blocks$LAYOUT;
     }
 
-    private static final long fuji_total_blocks$OFFSET = 160;
+    private static final long fuji_total_blocks$OFFSET = $LAYOUT.byteOffset(groupElement("fuji_total_blocks"));
 
     /**
      * Offset for field:
@@ -1582,7 +1583,7 @@ public class unpacker_data_t {
         return fuji_block_width$LAYOUT;
     }
 
-    private static final long fuji_block_width$OFFSET = 164;
+    private static final long fuji_block_width$OFFSET = $LAYOUT.byteOffset(groupElement("fuji_block_width"));
 
     /**
      * Offset for field:
@@ -1626,7 +1627,7 @@ public class unpacker_data_t {
         return fuji_bits$LAYOUT;
     }
 
-    private static final long fuji_bits$OFFSET = 168;
+    private static final long fuji_bits$OFFSET = $LAYOUT.byteOffset(groupElement("fuji_bits"));
 
     /**
      * Offset for field:
@@ -1670,7 +1671,7 @@ public class unpacker_data_t {
         return fuji_raw_type$LAYOUT;
     }
 
-    private static final long fuji_raw_type$OFFSET = 172;
+    private static final long fuji_raw_type$OFFSET = $LAYOUT.byteOffset(groupElement("fuji_raw_type"));
 
     /**
      * Offset for field:
@@ -1714,7 +1715,7 @@ public class unpacker_data_t {
         return fuji_lossless$LAYOUT;
     }
 
-    private static final long fuji_lossless$OFFSET = 176;
+    private static final long fuji_lossless$OFFSET = $LAYOUT.byteOffset(groupElement("fuji_lossless"));
 
     /**
      * Offset for field:
@@ -1758,7 +1759,7 @@ public class unpacker_data_t {
         return pana_encoding$LAYOUT;
     }
 
-    private static final long pana_encoding$OFFSET = 180;
+    private static final long pana_encoding$OFFSET = $LAYOUT.byteOffset(groupElement("pana_encoding"));
 
     /**
      * Offset for field:
@@ -1802,7 +1803,7 @@ public class unpacker_data_t {
         return pana_bpp$LAYOUT;
     }
 
-    private static final long pana_bpp$OFFSET = 184;
+    private static final long pana_bpp$OFFSET = $LAYOUT.byteOffset(groupElement("pana_bpp"));
 
     /**
      * Offset for field:
@@ -1834,6 +1835,50 @@ public class unpacker_data_t {
         struct.set(pana_bpp$LAYOUT, pana_bpp$OFFSET, fieldValue);
     }
 
+    private static final GroupLayout pana8$LAYOUT = (GroupLayout)$LAYOUT.select(groupElement("pana8"));
+
+    /**
+     * Layout for field:
+     * {@snippet lang=c :
+     * pana8_tags_t pana8
+     * }
+     */
+    public static final GroupLayout pana8$layout() {
+        return pana8$LAYOUT;
+    }
+
+    private static final long pana8$OFFSET = $LAYOUT.byteOffset(groupElement("pana8"));
+
+    /**
+     * Offset for field:
+     * {@snippet lang=c :
+     * pana8_tags_t pana8
+     * }
+     */
+    public static final long pana8$offset() {
+        return pana8$OFFSET;
+    }
+
+    /**
+     * Getter for field:
+     * {@snippet lang=c :
+     * pana8_tags_t pana8
+     * }
+     */
+    public static MemorySegment pana8(MemorySegment struct) {
+        return struct.asSlice(pana8$OFFSET, pana8$LAYOUT.byteSize());
+    }
+
+    /**
+     * Setter for field:
+     * {@snippet lang=c :
+     * pana8_tags_t pana8
+     * }
+     */
+    public static void pana8(MemorySegment struct, MemorySegment fieldValue) {
+        MemorySegment.copy(fieldValue, 0L, struct, pana8$OFFSET, pana8$LAYOUT.byteSize());
+    }
+
     private static final SequenceLayout crx_header$LAYOUT = (SequenceLayout)$LAYOUT.select(groupElement("crx_header"));
 
     /**
@@ -1846,7 +1891,7 @@ public class unpacker_data_t {
         return crx_header$LAYOUT;
     }
 
-    private static final long crx_header$OFFSET = 192;
+    private static final long crx_header$OFFSET = $LAYOUT.byteOffset(groupElement("crx_header"));
 
     /**
      * Offset for field:
@@ -1899,7 +1944,9 @@ public class unpacker_data_t {
      */
     public static MemorySegment crx_header(MemorySegment struct, long index0) {
         try {
-            return (MemorySegment)crx_header$ELEM_HANDLE.invokeExact(struct, 0L, index0);
+            return (MemorySegment)crx_header$ELEM_HANDLE.invokeExact(struct, crx_header$OFFSET, index0);
+        } catch (Error | RuntimeException ex) {
+            throw ex;
         } catch (Throwable ex$) {
             throw new AssertionError("should not reach here", ex$);
         }
@@ -1927,7 +1974,7 @@ public class unpacker_data_t {
         return crx_track_selected$LAYOUT;
     }
 
-    private static final long crx_track_selected$OFFSET = 2240;
+    private static final long crx_track_selected$OFFSET = $LAYOUT.byteOffset(groupElement("crx_track_selected"));
 
     /**
      * Offset for field:
@@ -1971,7 +2018,7 @@ public class unpacker_data_t {
         return crx_track_count$LAYOUT;
     }
 
-    private static final long crx_track_count$OFFSET = 2244;
+    private static final long crx_track_count$OFFSET = $LAYOUT.byteOffset(groupElement("crx_track_count"));
 
     /**
      * Offset for field:
@@ -2015,7 +2062,7 @@ public class unpacker_data_t {
         return CR3_CTMDtag$LAYOUT;
     }
 
-    private static final long CR3_CTMDtag$OFFSET = 2248;
+    private static final long CR3_CTMDtag$OFFSET = $LAYOUT.byteOffset(groupElement("CR3_CTMDtag"));
 
     /**
      * Offset for field:
@@ -2059,7 +2106,7 @@ public class unpacker_data_t {
         return CR3_Version$LAYOUT;
     }
 
-    private static final long CR3_Version$OFFSET = 2250;
+    private static final long CR3_Version$OFFSET = $LAYOUT.byteOffset(groupElement("CR3_Version"));
 
     /**
      * Offset for field:
@@ -2103,7 +2150,7 @@ public class unpacker_data_t {
         return CM_found$LAYOUT;
     }
 
-    private static final long CM_found$OFFSET = 2252;
+    private static final long CM_found$OFFSET = $LAYOUT.byteOffset(groupElement("CM_found"));
 
     /**
      * Offset for field:
@@ -2147,7 +2194,7 @@ public class unpacker_data_t {
         return is_NikonTransfer$LAYOUT;
     }
 
-    private static final long is_NikonTransfer$OFFSET = 2256;
+    private static final long is_NikonTransfer$OFFSET = $LAYOUT.byteOffset(groupElement("is_NikonTransfer"));
 
     /**
      * Offset for field:
@@ -2191,7 +2238,7 @@ public class unpacker_data_t {
         return is_Olympus$LAYOUT;
     }
 
-    private static final long is_Olympus$OFFSET = 2260;
+    private static final long is_Olympus$OFFSET = $LAYOUT.byteOffset(groupElement("is_Olympus"));
 
     /**
      * Offset for field:
@@ -2235,7 +2282,7 @@ public class unpacker_data_t {
         return OlympusDNG_SubDirOffsetValid$LAYOUT;
     }
 
-    private static final long OlympusDNG_SubDirOffsetValid$OFFSET = 2264;
+    private static final long OlympusDNG_SubDirOffsetValid$OFFSET = $LAYOUT.byteOffset(groupElement("OlympusDNG_SubDirOffsetValid"));
 
     /**
      * Offset for field:
@@ -2279,7 +2326,7 @@ public class unpacker_data_t {
         return is_Sony$LAYOUT;
     }
 
-    private static final long is_Sony$OFFSET = 2268;
+    private static final long is_Sony$OFFSET = $LAYOUT.byteOffset(groupElement("is_Sony"));
 
     /**
      * Offset for field:
@@ -2323,7 +2370,7 @@ public class unpacker_data_t {
         return is_pana_raw$LAYOUT;
     }
 
-    private static final long is_pana_raw$OFFSET = 2272;
+    private static final long is_pana_raw$OFFSET = $LAYOUT.byteOffset(groupElement("is_pana_raw"));
 
     /**
      * Offset for field:
@@ -2367,7 +2414,7 @@ public class unpacker_data_t {
         return is_PentaxRicohMakernotes$LAYOUT;
     }
 
-    private static final long is_PentaxRicohMakernotes$OFFSET = 2276;
+    private static final long is_PentaxRicohMakernotes$OFFSET = $LAYOUT.byteOffset(groupElement("is_PentaxRicohMakernotes"));
 
     /**
      * Offset for field:
@@ -2411,7 +2458,7 @@ public class unpacker_data_t {
         return dng_frames$LAYOUT;
     }
 
-    private static final long dng_frames$OFFSET = 2280;
+    private static final long dng_frames$OFFSET = $LAYOUT.byteOffset(groupElement("dng_frames"));
 
     /**
      * Offset for field:
@@ -2463,7 +2510,7 @@ public class unpacker_data_t {
      * }
      */
     public static int dng_frames(MemorySegment struct, long index0) {
-        return (int)dng_frames$ELEM_HANDLE.get(struct, 0L, index0);
+        return (int)dng_frames$ELEM_HANDLE.get(struct, dng_frames$OFFSET, index0);
     }
 
     /**
@@ -2473,7 +2520,7 @@ public class unpacker_data_t {
      * }
      */
     public static void dng_frames(MemorySegment struct, long index0, int fieldValue) {
-        dng_frames$ELEM_HANDLE.set(struct, 0L, index0, fieldValue);
+        dng_frames$ELEM_HANDLE.set(struct, dng_frames$OFFSET, index0, fieldValue);
     }
 
     private static final OfShort raw_stride$LAYOUT = (OfShort)$LAYOUT.select(groupElement("raw_stride"));
@@ -2488,7 +2535,7 @@ public class unpacker_data_t {
         return raw_stride$LAYOUT;
     }
 
-    private static final long raw_stride$OFFSET = 2360;
+    private static final long raw_stride$OFFSET = $LAYOUT.byteOffset(groupElement("raw_stride"));
 
     /**
      * Offset for field:

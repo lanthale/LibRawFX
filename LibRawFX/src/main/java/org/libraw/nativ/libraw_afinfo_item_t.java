@@ -36,7 +36,7 @@ public class libraw_afinfo_item_t {
         libraw_h.C_INT.withName("AFInfoData_version"),
         libraw_h.C_INT.withName("AFInfoData_length"),
         libraw_h.C_POINTER.withName("AFInfoData")
-    ).withName("$anon$852:11");
+    ).withName("$anon$894:11");
 
     /**
      * The layout of this struct
@@ -57,7 +57,7 @@ public class libraw_afinfo_item_t {
         return AFInfoData_tag$LAYOUT;
     }
 
-    private static final long AFInfoData_tag$OFFSET = 0;
+    private static final long AFInfoData_tag$OFFSET = $LAYOUT.byteOffset(groupElement("AFInfoData_tag"));
 
     /**
      * Offset for field:
@@ -101,7 +101,7 @@ public class libraw_afinfo_item_t {
         return AFInfoData_order$LAYOUT;
     }
 
-    private static final long AFInfoData_order$OFFSET = 4;
+    private static final long AFInfoData_order$OFFSET = $LAYOUT.byteOffset(groupElement("AFInfoData_order"));
 
     /**
      * Offset for field:
@@ -145,7 +145,7 @@ public class libraw_afinfo_item_t {
         return AFInfoData_version$LAYOUT;
     }
 
-    private static final long AFInfoData_version$OFFSET = 8;
+    private static final long AFInfoData_version$OFFSET = $LAYOUT.byteOffset(groupElement("AFInfoData_version"));
 
     /**
      * Offset for field:
@@ -189,7 +189,7 @@ public class libraw_afinfo_item_t {
         return AFInfoData_length$LAYOUT;
     }
 
-    private static final long AFInfoData_length$OFFSET = 12;
+    private static final long AFInfoData_length$OFFSET = $LAYOUT.byteOffset(groupElement("AFInfoData_length"));
 
     /**
      * Offset for field:
@@ -233,7 +233,7 @@ public class libraw_afinfo_item_t {
         return AFInfoData$LAYOUT;
     }
 
-    private static final long AFInfoData$OFFSET = 16;
+    private static final long AFInfoData$OFFSET = $LAYOUT.byteOffset(groupElement("AFInfoData"));
 
     /**
      * Offset for field:

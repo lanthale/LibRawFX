@@ -22,6 +22,7 @@ import static java.lang.foreign.MemoryLayout.PathElement.*;
  *     int AFPointsInFocus_version;
  *     unsigned int AFPointsInFocus;
  *     ushort FocusPosition;
+ *     uchar DynamicRangeExpansion[4];
  *     short AFAdjustment;
  *     uchar AFPointMode;
  *     uchar MultiExposure;
@@ -44,11 +45,12 @@ public class libraw_pentax_makernotes_t {
         libraw_h.C_INT.withName("AFPointsInFocus_version"),
         libraw_h.C_INT.withName("AFPointsInFocus"),
         libraw_h.C_SHORT.withName("FocusPosition"),
+        MemoryLayout.sequenceLayout(4, libraw_h.C_CHAR).withName("DynamicRangeExpansion"),
         libraw_h.C_SHORT.withName("AFAdjustment"),
         libraw_h.C_CHAR.withName("AFPointMode"),
         libraw_h.C_CHAR.withName("MultiExposure"),
         libraw_h.C_SHORT.withName("Quality")
-    ).withName("$anon$569:11");
+    ).withName("$anon$604:11");
 
     /**
      * The layout of this struct
@@ -69,7 +71,7 @@ public class libraw_pentax_makernotes_t {
         return DriveMode$LAYOUT;
     }
 
-    private static final long DriveMode$OFFSET = 0;
+    private static final long DriveMode$OFFSET = $LAYOUT.byteOffset(groupElement("DriveMode"));
 
     /**
      * Offset for field:
@@ -121,7 +123,7 @@ public class libraw_pentax_makernotes_t {
      * }
      */
     public static byte DriveMode(MemorySegment struct, long index0) {
-        return (byte)DriveMode$ELEM_HANDLE.get(struct, 0L, index0);
+        return (byte)DriveMode$ELEM_HANDLE.get(struct, DriveMode$OFFSET, index0);
     }
 
     /**
@@ -131,7 +133,7 @@ public class libraw_pentax_makernotes_t {
      * }
      */
     public static void DriveMode(MemorySegment struct, long index0, byte fieldValue) {
-        DriveMode$ELEM_HANDLE.set(struct, 0L, index0, fieldValue);
+        DriveMode$ELEM_HANDLE.set(struct, DriveMode$OFFSET, index0, fieldValue);
     }
 
     private static final SequenceLayout FocusMode$LAYOUT = (SequenceLayout)$LAYOUT.select(groupElement("FocusMode"));
@@ -146,7 +148,7 @@ public class libraw_pentax_makernotes_t {
         return FocusMode$LAYOUT;
     }
 
-    private static final long FocusMode$OFFSET = 4;
+    private static final long FocusMode$OFFSET = $LAYOUT.byteOffset(groupElement("FocusMode"));
 
     /**
      * Offset for field:
@@ -198,7 +200,7 @@ public class libraw_pentax_makernotes_t {
      * }
      */
     public static short FocusMode(MemorySegment struct, long index0) {
-        return (short)FocusMode$ELEM_HANDLE.get(struct, 0L, index0);
+        return (short)FocusMode$ELEM_HANDLE.get(struct, FocusMode$OFFSET, index0);
     }
 
     /**
@@ -208,7 +210,7 @@ public class libraw_pentax_makernotes_t {
      * }
      */
     public static void FocusMode(MemorySegment struct, long index0, short fieldValue) {
-        FocusMode$ELEM_HANDLE.set(struct, 0L, index0, fieldValue);
+        FocusMode$ELEM_HANDLE.set(struct, FocusMode$OFFSET, index0, fieldValue);
     }
 
     private static final SequenceLayout AFPointSelected$LAYOUT = (SequenceLayout)$LAYOUT.select(groupElement("AFPointSelected"));
@@ -223,7 +225,7 @@ public class libraw_pentax_makernotes_t {
         return AFPointSelected$LAYOUT;
     }
 
-    private static final long AFPointSelected$OFFSET = 8;
+    private static final long AFPointSelected$OFFSET = $LAYOUT.byteOffset(groupElement("AFPointSelected"));
 
     /**
      * Offset for field:
@@ -275,7 +277,7 @@ public class libraw_pentax_makernotes_t {
      * }
      */
     public static short AFPointSelected(MemorySegment struct, long index0) {
-        return (short)AFPointSelected$ELEM_HANDLE.get(struct, 0L, index0);
+        return (short)AFPointSelected$ELEM_HANDLE.get(struct, AFPointSelected$OFFSET, index0);
     }
 
     /**
@@ -285,7 +287,7 @@ public class libraw_pentax_makernotes_t {
      * }
      */
     public static void AFPointSelected(MemorySegment struct, long index0, short fieldValue) {
-        AFPointSelected$ELEM_HANDLE.set(struct, 0L, index0, fieldValue);
+        AFPointSelected$ELEM_HANDLE.set(struct, AFPointSelected$OFFSET, index0, fieldValue);
     }
 
     private static final OfShort AFPointSelected_Area$LAYOUT = (OfShort)$LAYOUT.select(groupElement("AFPointSelected_Area"));
@@ -300,7 +302,7 @@ public class libraw_pentax_makernotes_t {
         return AFPointSelected_Area$LAYOUT;
     }
 
-    private static final long AFPointSelected_Area$OFFSET = 12;
+    private static final long AFPointSelected_Area$OFFSET = $LAYOUT.byteOffset(groupElement("AFPointSelected_Area"));
 
     /**
      * Offset for field:
@@ -344,7 +346,7 @@ public class libraw_pentax_makernotes_t {
         return AFPointsInFocus_version$LAYOUT;
     }
 
-    private static final long AFPointsInFocus_version$OFFSET = 16;
+    private static final long AFPointsInFocus_version$OFFSET = $LAYOUT.byteOffset(groupElement("AFPointsInFocus_version"));
 
     /**
      * Offset for field:
@@ -388,7 +390,7 @@ public class libraw_pentax_makernotes_t {
         return AFPointsInFocus$LAYOUT;
     }
 
-    private static final long AFPointsInFocus$OFFSET = 20;
+    private static final long AFPointsInFocus$OFFSET = $LAYOUT.byteOffset(groupElement("AFPointsInFocus"));
 
     /**
      * Offset for field:
@@ -432,7 +434,7 @@ public class libraw_pentax_makernotes_t {
         return FocusPosition$LAYOUT;
     }
 
-    private static final long FocusPosition$OFFSET = 24;
+    private static final long FocusPosition$OFFSET = $LAYOUT.byteOffset(groupElement("FocusPosition"));
 
     /**
      * Offset for field:
@@ -464,6 +466,83 @@ public class libraw_pentax_makernotes_t {
         struct.set(FocusPosition$LAYOUT, FocusPosition$OFFSET, fieldValue);
     }
 
+    private static final SequenceLayout DynamicRangeExpansion$LAYOUT = (SequenceLayout)$LAYOUT.select(groupElement("DynamicRangeExpansion"));
+
+    /**
+     * Layout for field:
+     * {@snippet lang=c :
+     * uchar DynamicRangeExpansion[4]
+     * }
+     */
+    public static final SequenceLayout DynamicRangeExpansion$layout() {
+        return DynamicRangeExpansion$LAYOUT;
+    }
+
+    private static final long DynamicRangeExpansion$OFFSET = $LAYOUT.byteOffset(groupElement("DynamicRangeExpansion"));
+
+    /**
+     * Offset for field:
+     * {@snippet lang=c :
+     * uchar DynamicRangeExpansion[4]
+     * }
+     */
+    public static final long DynamicRangeExpansion$offset() {
+        return DynamicRangeExpansion$OFFSET;
+    }
+
+    /**
+     * Getter for field:
+     * {@snippet lang=c :
+     * uchar DynamicRangeExpansion[4]
+     * }
+     */
+    public static MemorySegment DynamicRangeExpansion(MemorySegment struct) {
+        return struct.asSlice(DynamicRangeExpansion$OFFSET, DynamicRangeExpansion$LAYOUT.byteSize());
+    }
+
+    /**
+     * Setter for field:
+     * {@snippet lang=c :
+     * uchar DynamicRangeExpansion[4]
+     * }
+     */
+    public static void DynamicRangeExpansion(MemorySegment struct, MemorySegment fieldValue) {
+        MemorySegment.copy(fieldValue, 0L, struct, DynamicRangeExpansion$OFFSET, DynamicRangeExpansion$LAYOUT.byteSize());
+    }
+
+    private static long[] DynamicRangeExpansion$DIMS = { 4 };
+
+    /**
+     * Dimensions for array field:
+     * {@snippet lang=c :
+     * uchar DynamicRangeExpansion[4]
+     * }
+     */
+    public static long[] DynamicRangeExpansion$dimensions() {
+        return DynamicRangeExpansion$DIMS;
+    }
+    private static final VarHandle DynamicRangeExpansion$ELEM_HANDLE = DynamicRangeExpansion$LAYOUT.varHandle(sequenceElement());
+
+    /**
+     * Indexed getter for field:
+     * {@snippet lang=c :
+     * uchar DynamicRangeExpansion[4]
+     * }
+     */
+    public static byte DynamicRangeExpansion(MemorySegment struct, long index0) {
+        return (byte)DynamicRangeExpansion$ELEM_HANDLE.get(struct, DynamicRangeExpansion$OFFSET, index0);
+    }
+
+    /**
+     * Indexed setter for field:
+     * {@snippet lang=c :
+     * uchar DynamicRangeExpansion[4]
+     * }
+     */
+    public static void DynamicRangeExpansion(MemorySegment struct, long index0, byte fieldValue) {
+        DynamicRangeExpansion$ELEM_HANDLE.set(struct, DynamicRangeExpansion$OFFSET, index0, fieldValue);
+    }
+
     private static final OfShort AFAdjustment$LAYOUT = (OfShort)$LAYOUT.select(groupElement("AFAdjustment"));
 
     /**
@@ -476,7 +555,7 @@ public class libraw_pentax_makernotes_t {
         return AFAdjustment$LAYOUT;
     }
 
-    private static final long AFAdjustment$OFFSET = 26;
+    private static final long AFAdjustment$OFFSET = $LAYOUT.byteOffset(groupElement("AFAdjustment"));
 
     /**
      * Offset for field:
@@ -520,7 +599,7 @@ public class libraw_pentax_makernotes_t {
         return AFPointMode$LAYOUT;
     }
 
-    private static final long AFPointMode$OFFSET = 28;
+    private static final long AFPointMode$OFFSET = $LAYOUT.byteOffset(groupElement("AFPointMode"));
 
     /**
      * Offset for field:
@@ -564,7 +643,7 @@ public class libraw_pentax_makernotes_t {
         return MultiExposure$LAYOUT;
     }
 
-    private static final long MultiExposure$OFFSET = 29;
+    private static final long MultiExposure$OFFSET = $LAYOUT.byteOffset(groupElement("MultiExposure"));
 
     /**
      * Offset for field:
@@ -608,7 +687,7 @@ public class libraw_pentax_makernotes_t {
         return Quality$LAYOUT;
     }
 
-    private static final long Quality$OFFSET = 30;
+    private static final long Quality$OFFSET = $LAYOUT.byteOffset(groupElement("Quality"));
 
     /**
      * Offset for field:

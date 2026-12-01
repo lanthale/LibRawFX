@@ -57,7 +57,7 @@ public class libraw_hasselblad_makernotes_t {
         MemoryLayout.sequenceLayout(2, libraw_h.C_INT).withName("RecommendedCrop"),
         MemoryLayout.paddingLayout(4),
         MemoryLayout.sequenceLayout(4, MemoryLayout.sequenceLayout(3, libraw_h.C_DOUBLE)).withName("mnColorMatrix")
-    ).withName("$anon$321:11");
+    ).withName("$anon$339:11");
 
     /**
      * The layout of this struct
@@ -78,7 +78,7 @@ public class libraw_hasselblad_makernotes_t {
         return BaseISO$LAYOUT;
     }
 
-    private static final long BaseISO$OFFSET = 0;
+    private static final long BaseISO$OFFSET = $LAYOUT.byteOffset(groupElement("BaseISO"));
 
     /**
      * Offset for field:
@@ -122,7 +122,7 @@ public class libraw_hasselblad_makernotes_t {
         return Gain$LAYOUT;
     }
 
-    private static final long Gain$OFFSET = 8;
+    private static final long Gain$OFFSET = $LAYOUT.byteOffset(groupElement("Gain"));
 
     /**
      * Offset for field:
@@ -166,7 +166,7 @@ public class libraw_hasselblad_makernotes_t {
         return Sensor$LAYOUT;
     }
 
-    private static final long Sensor$OFFSET = 16;
+    private static final long Sensor$OFFSET = $LAYOUT.byteOffset(groupElement("Sensor"));
 
     /**
      * Offset for field:
@@ -218,7 +218,7 @@ public class libraw_hasselblad_makernotes_t {
      * }
      */
     public static byte Sensor(MemorySegment struct, long index0) {
-        return (byte)Sensor$ELEM_HANDLE.get(struct, 0L, index0);
+        return (byte)Sensor$ELEM_HANDLE.get(struct, Sensor$OFFSET, index0);
     }
 
     /**
@@ -228,7 +228,7 @@ public class libraw_hasselblad_makernotes_t {
      * }
      */
     public static void Sensor(MemorySegment struct, long index0, byte fieldValue) {
-        Sensor$ELEM_HANDLE.set(struct, 0L, index0, fieldValue);
+        Sensor$ELEM_HANDLE.set(struct, Sensor$OFFSET, index0, fieldValue);
     }
 
     private static final SequenceLayout SensorUnit$LAYOUT = (SequenceLayout)$LAYOUT.select(groupElement("SensorUnit"));
@@ -243,7 +243,7 @@ public class libraw_hasselblad_makernotes_t {
         return SensorUnit$LAYOUT;
     }
 
-    private static final long SensorUnit$OFFSET = 24;
+    private static final long SensorUnit$OFFSET = $LAYOUT.byteOffset(groupElement("SensorUnit"));
 
     /**
      * Offset for field:
@@ -295,7 +295,7 @@ public class libraw_hasselblad_makernotes_t {
      * }
      */
     public static byte SensorUnit(MemorySegment struct, long index0) {
-        return (byte)SensorUnit$ELEM_HANDLE.get(struct, 0L, index0);
+        return (byte)SensorUnit$ELEM_HANDLE.get(struct, SensorUnit$OFFSET, index0);
     }
 
     /**
@@ -305,7 +305,7 @@ public class libraw_hasselblad_makernotes_t {
      * }
      */
     public static void SensorUnit(MemorySegment struct, long index0, byte fieldValue) {
-        SensorUnit$ELEM_HANDLE.set(struct, 0L, index0, fieldValue);
+        SensorUnit$ELEM_HANDLE.set(struct, SensorUnit$OFFSET, index0, fieldValue);
     }
 
     private static final SequenceLayout HostBody$LAYOUT = (SequenceLayout)$LAYOUT.select(groupElement("HostBody"));
@@ -320,7 +320,7 @@ public class libraw_hasselblad_makernotes_t {
         return HostBody$LAYOUT;
     }
 
-    private static final long HostBody$OFFSET = 88;
+    private static final long HostBody$OFFSET = $LAYOUT.byteOffset(groupElement("HostBody"));
 
     /**
      * Offset for field:
@@ -372,7 +372,7 @@ public class libraw_hasselblad_makernotes_t {
      * }
      */
     public static byte HostBody(MemorySegment struct, long index0) {
-        return (byte)HostBody$ELEM_HANDLE.get(struct, 0L, index0);
+        return (byte)HostBody$ELEM_HANDLE.get(struct, HostBody$OFFSET, index0);
     }
 
     /**
@@ -382,7 +382,7 @@ public class libraw_hasselblad_makernotes_t {
      * }
      */
     public static void HostBody(MemorySegment struct, long index0, byte fieldValue) {
-        HostBody$ELEM_HANDLE.set(struct, 0L, index0, fieldValue);
+        HostBody$ELEM_HANDLE.set(struct, HostBody$OFFSET, index0, fieldValue);
     }
 
     private static final OfInt SensorCode$LAYOUT = (OfInt)$LAYOUT.select(groupElement("SensorCode"));
@@ -397,7 +397,7 @@ public class libraw_hasselblad_makernotes_t {
         return SensorCode$LAYOUT;
     }
 
-    private static final long SensorCode$OFFSET = 152;
+    private static final long SensorCode$OFFSET = $LAYOUT.byteOffset(groupElement("SensorCode"));
 
     /**
      * Offset for field:
@@ -441,7 +441,7 @@ public class libraw_hasselblad_makernotes_t {
         return SensorSubCode$LAYOUT;
     }
 
-    private static final long SensorSubCode$OFFSET = 156;
+    private static final long SensorSubCode$OFFSET = $LAYOUT.byteOffset(groupElement("SensorSubCode"));
 
     /**
      * Offset for field:
@@ -485,7 +485,7 @@ public class libraw_hasselblad_makernotes_t {
         return CoatingCode$LAYOUT;
     }
 
-    private static final long CoatingCode$OFFSET = 160;
+    private static final long CoatingCode$OFFSET = $LAYOUT.byteOffset(groupElement("CoatingCode"));
 
     /**
      * Offset for field:
@@ -529,7 +529,7 @@ public class libraw_hasselblad_makernotes_t {
         return uncropped$LAYOUT;
     }
 
-    private static final long uncropped$OFFSET = 164;
+    private static final long uncropped$OFFSET = $LAYOUT.byteOffset(groupElement("uncropped"));
 
     /**
      * Offset for field:
@@ -573,7 +573,7 @@ public class libraw_hasselblad_makernotes_t {
         return CaptureSequenceInitiator$LAYOUT;
     }
 
-    private static final long CaptureSequenceInitiator$OFFSET = 168;
+    private static final long CaptureSequenceInitiator$OFFSET = $LAYOUT.byteOffset(groupElement("CaptureSequenceInitiator"));
 
     /**
      * Offset for field:
@@ -625,7 +625,7 @@ public class libraw_hasselblad_makernotes_t {
      * }
      */
     public static byte CaptureSequenceInitiator(MemorySegment struct, long index0) {
-        return (byte)CaptureSequenceInitiator$ELEM_HANDLE.get(struct, 0L, index0);
+        return (byte)CaptureSequenceInitiator$ELEM_HANDLE.get(struct, CaptureSequenceInitiator$OFFSET, index0);
     }
 
     /**
@@ -635,7 +635,7 @@ public class libraw_hasselblad_makernotes_t {
      * }
      */
     public static void CaptureSequenceInitiator(MemorySegment struct, long index0, byte fieldValue) {
-        CaptureSequenceInitiator$ELEM_HANDLE.set(struct, 0L, index0, fieldValue);
+        CaptureSequenceInitiator$ELEM_HANDLE.set(struct, CaptureSequenceInitiator$OFFSET, index0, fieldValue);
     }
 
     private static final SequenceLayout SensorUnitConnector$LAYOUT = (SequenceLayout)$LAYOUT.select(groupElement("SensorUnitConnector"));
@@ -650,7 +650,7 @@ public class libraw_hasselblad_makernotes_t {
         return SensorUnitConnector$LAYOUT;
     }
 
-    private static final long SensorUnitConnector$OFFSET = 200;
+    private static final long SensorUnitConnector$OFFSET = $LAYOUT.byteOffset(groupElement("SensorUnitConnector"));
 
     /**
      * Offset for field:
@@ -702,7 +702,7 @@ public class libraw_hasselblad_makernotes_t {
      * }
      */
     public static byte SensorUnitConnector(MemorySegment struct, long index0) {
-        return (byte)SensorUnitConnector$ELEM_HANDLE.get(struct, 0L, index0);
+        return (byte)SensorUnitConnector$ELEM_HANDLE.get(struct, SensorUnitConnector$OFFSET, index0);
     }
 
     /**
@@ -712,7 +712,7 @@ public class libraw_hasselblad_makernotes_t {
      * }
      */
     public static void SensorUnitConnector(MemorySegment struct, long index0, byte fieldValue) {
-        SensorUnitConnector$ELEM_HANDLE.set(struct, 0L, index0, fieldValue);
+        SensorUnitConnector$ELEM_HANDLE.set(struct, SensorUnitConnector$OFFSET, index0, fieldValue);
     }
 
     private static final OfInt format$LAYOUT = (OfInt)$LAYOUT.select(groupElement("format"));
@@ -727,7 +727,7 @@ public class libraw_hasselblad_makernotes_t {
         return format$LAYOUT;
     }
 
-    private static final long format$OFFSET = 264;
+    private static final long format$OFFSET = $LAYOUT.byteOffset(groupElement("format"));
 
     /**
      * Offset for field:
@@ -771,7 +771,7 @@ public class libraw_hasselblad_makernotes_t {
         return nIFD_CM$LAYOUT;
     }
 
-    private static final long nIFD_CM$OFFSET = 268;
+    private static final long nIFD_CM$OFFSET = $LAYOUT.byteOffset(groupElement("nIFD_CM"));
 
     /**
      * Offset for field:
@@ -823,7 +823,7 @@ public class libraw_hasselblad_makernotes_t {
      * }
      */
     public static int nIFD_CM(MemorySegment struct, long index0) {
-        return (int)nIFD_CM$ELEM_HANDLE.get(struct, 0L, index0);
+        return (int)nIFD_CM$ELEM_HANDLE.get(struct, nIFD_CM$OFFSET, index0);
     }
 
     /**
@@ -833,7 +833,7 @@ public class libraw_hasselblad_makernotes_t {
      * }
      */
     public static void nIFD_CM(MemorySegment struct, long index0, int fieldValue) {
-        nIFD_CM$ELEM_HANDLE.set(struct, 0L, index0, fieldValue);
+        nIFD_CM$ELEM_HANDLE.set(struct, nIFD_CM$OFFSET, index0, fieldValue);
     }
 
     private static final SequenceLayout RecommendedCrop$LAYOUT = (SequenceLayout)$LAYOUT.select(groupElement("RecommendedCrop"));
@@ -848,7 +848,7 @@ public class libraw_hasselblad_makernotes_t {
         return RecommendedCrop$LAYOUT;
     }
 
-    private static final long RecommendedCrop$OFFSET = 276;
+    private static final long RecommendedCrop$OFFSET = $LAYOUT.byteOffset(groupElement("RecommendedCrop"));
 
     /**
      * Offset for field:
@@ -900,7 +900,7 @@ public class libraw_hasselblad_makernotes_t {
      * }
      */
     public static int RecommendedCrop(MemorySegment struct, long index0) {
-        return (int)RecommendedCrop$ELEM_HANDLE.get(struct, 0L, index0);
+        return (int)RecommendedCrop$ELEM_HANDLE.get(struct, RecommendedCrop$OFFSET, index0);
     }
 
     /**
@@ -910,7 +910,7 @@ public class libraw_hasselblad_makernotes_t {
      * }
      */
     public static void RecommendedCrop(MemorySegment struct, long index0, int fieldValue) {
-        RecommendedCrop$ELEM_HANDLE.set(struct, 0L, index0, fieldValue);
+        RecommendedCrop$ELEM_HANDLE.set(struct, RecommendedCrop$OFFSET, index0, fieldValue);
     }
 
     private static final SequenceLayout mnColorMatrix$LAYOUT = (SequenceLayout)$LAYOUT.select(groupElement("mnColorMatrix"));
@@ -925,7 +925,7 @@ public class libraw_hasselblad_makernotes_t {
         return mnColorMatrix$LAYOUT;
     }
 
-    private static final long mnColorMatrix$OFFSET = 288;
+    private static final long mnColorMatrix$OFFSET = $LAYOUT.byteOffset(groupElement("mnColorMatrix"));
 
     /**
      * Offset for field:
@@ -977,7 +977,7 @@ public class libraw_hasselblad_makernotes_t {
      * }
      */
     public static double mnColorMatrix(MemorySegment struct, long index0, long index1) {
-        return (double)mnColorMatrix$ELEM_HANDLE.get(struct, 0L, index0, index1);
+        return (double)mnColorMatrix$ELEM_HANDLE.get(struct, mnColorMatrix$OFFSET, index0, index1);
     }
 
     /**
@@ -987,7 +987,7 @@ public class libraw_hasselblad_makernotes_t {
      * }
      */
     public static void mnColorMatrix(MemorySegment struct, long index0, long index1, double fieldValue) {
-        mnColorMatrix$ELEM_HANDLE.set(struct, 0L, index0, index1, fieldValue);
+        mnColorMatrix$ELEM_HANDLE.set(struct, mnColorMatrix$OFFSET, index0, index1, fieldValue);
     }
 
     /**

@@ -59,7 +59,7 @@ public class fuji_compressed_params {
         return qt$LAYOUT;
     }
 
-    private static final long qt$OFFSET = 0;
+    private static final long qt$OFFSET = $LAYOUT.byteOffset(groupElement("qt"));
 
     /**
      * Offset for field:
@@ -112,7 +112,9 @@ public class fuji_compressed_params {
      */
     public static MemorySegment qt(MemorySegment struct, long index0) {
         try {
-            return (MemorySegment)qt$ELEM_HANDLE.invokeExact(struct, 0L, index0);
+            return (MemorySegment)qt$ELEM_HANDLE.invokeExact(struct, qt$OFFSET, index0);
+        } catch (Error | RuntimeException ex) {
+            throw ex;
         } catch (Throwable ex$) {
             throw new AssertionError("should not reach here", ex$);
         }
@@ -140,7 +142,7 @@ public class fuji_compressed_params {
         return buf$LAYOUT;
     }
 
-    private static final long buf$OFFSET = 128;
+    private static final long buf$OFFSET = $LAYOUT.byteOffset(groupElement("buf"));
 
     /**
      * Offset for field:
@@ -184,7 +186,7 @@ public class fuji_compressed_params {
         return max_bits$LAYOUT;
     }
 
-    private static final long max_bits$OFFSET = 136;
+    private static final long max_bits$OFFSET = $LAYOUT.byteOffset(groupElement("max_bits"));
 
     /**
      * Offset for field:
@@ -228,7 +230,7 @@ public class fuji_compressed_params {
         return min_value$LAYOUT;
     }
 
-    private static final long min_value$OFFSET = 140;
+    private static final long min_value$OFFSET = $LAYOUT.byteOffset(groupElement("min_value"));
 
     /**
      * Offset for field:
@@ -272,7 +274,7 @@ public class fuji_compressed_params {
         return max_value$LAYOUT;
     }
 
-    private static final long max_value$OFFSET = 144;
+    private static final long max_value$OFFSET = $LAYOUT.byteOffset(groupElement("max_value"));
 
     /**
      * Offset for field:
@@ -316,7 +318,7 @@ public class fuji_compressed_params {
         return line_width$LAYOUT;
     }
 
-    private static final long line_width$OFFSET = 148;
+    private static final long line_width$OFFSET = $LAYOUT.byteOffset(groupElement("line_width"));
 
     /**
      * Offset for field:

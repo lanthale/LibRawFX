@@ -50,7 +50,7 @@ public class output_data_t {
         return histogram$LAYOUT;
     }
 
-    private static final long histogram$OFFSET = 0;
+    private static final long histogram$OFFSET = $LAYOUT.byteOffset(groupElement("histogram"));
 
     /**
      * Offset for field:
@@ -94,7 +94,7 @@ public class output_data_t {
         return oprof$LAYOUT;
     }
 
-    private static final long oprof$OFFSET = 8;
+    private static final long oprof$OFFSET = $LAYOUT.byteOffset(groupElement("oprof"));
 
     /**
      * Offset for field:

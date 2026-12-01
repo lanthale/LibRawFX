@@ -35,7 +35,7 @@ public class libraw_internal_data_t {
         output_data_t.layout().withName("output_data"),
         identify_data_t.layout().withName("identify_data"),
         unpacker_data_t.layout().withName("unpacker_data")
-    ).withName("$anon$197:9");
+    ).withName("$anon$214:9");
 
     /**
      * The layout of this struct
@@ -56,7 +56,7 @@ public class libraw_internal_data_t {
         return internal_data$LAYOUT;
     }
 
-    private static final long internal_data$OFFSET = 0;
+    private static final long internal_data$OFFSET = $LAYOUT.byteOffset(groupElement("internal_data"));
 
     /**
      * Offset for field:
@@ -100,7 +100,7 @@ public class libraw_internal_data_t {
         return internal_output_params$LAYOUT;
     }
 
-    private static final long internal_output_params$OFFSET = 64;
+    private static final long internal_output_params$OFFSET = $LAYOUT.byteOffset(groupElement("internal_output_params"));
 
     /**
      * Offset for field:
@@ -144,7 +144,7 @@ public class libraw_internal_data_t {
         return output_data$LAYOUT;
     }
 
-    private static final long output_data$OFFSET = 80;
+    private static final long output_data$OFFSET = $LAYOUT.byteOffset(groupElement("output_data"));
 
     /**
      * Offset for field:
@@ -188,7 +188,7 @@ public class libraw_internal_data_t {
         return identify_data$LAYOUT;
     }
 
-    private static final long identify_data$OFFSET = 96;
+    private static final long identify_data$OFFSET = $LAYOUT.byteOffset(groupElement("identify_data"));
 
     /**
      * Offset for field:
@@ -232,7 +232,7 @@ public class libraw_internal_data_t {
         return unpacker_data$LAYOUT;
     }
 
-    private static final long unpacker_data$OFFSET = 136;
+    private static final long unpacker_data$OFFSET = $LAYOUT.byteOffset(groupElement("unpacker_data"));
 
     /**
      * Offset for field:

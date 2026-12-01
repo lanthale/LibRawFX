@@ -37,7 +37,7 @@ public class libraw_thumbnail_t {
         libraw_h.C_INT.withName("tlength"),
         libraw_h.C_INT.withName("tcolors"),
         libraw_h.C_POINTER.withName("thumb")
-    ).withName("$anon$804:11");
+    ).withName("$anon$846:11");
 
     /**
      * The layout of this struct
@@ -58,7 +58,7 @@ public class libraw_thumbnail_t {
         return tformat$LAYOUT;
     }
 
-    private static final long tformat$OFFSET = 0;
+    private static final long tformat$OFFSET = $LAYOUT.byteOffset(groupElement("tformat"));
 
     /**
      * Offset for field:
@@ -102,7 +102,7 @@ public class libraw_thumbnail_t {
         return twidth$LAYOUT;
     }
 
-    private static final long twidth$OFFSET = 4;
+    private static final long twidth$OFFSET = $LAYOUT.byteOffset(groupElement("twidth"));
 
     /**
      * Offset for field:
@@ -146,7 +146,7 @@ public class libraw_thumbnail_t {
         return theight$LAYOUT;
     }
 
-    private static final long theight$OFFSET = 6;
+    private static final long theight$OFFSET = $LAYOUT.byteOffset(groupElement("theight"));
 
     /**
      * Offset for field:
@@ -190,7 +190,7 @@ public class libraw_thumbnail_t {
         return tlength$LAYOUT;
     }
 
-    private static final long tlength$OFFSET = 8;
+    private static final long tlength$OFFSET = $LAYOUT.byteOffset(groupElement("tlength"));
 
     /**
      * Offset for field:
@@ -234,7 +234,7 @@ public class libraw_thumbnail_t {
         return tcolors$LAYOUT;
     }
 
-    private static final long tcolors$OFFSET = 12;
+    private static final long tcolors$OFFSET = $LAYOUT.byteOffset(groupElement("tcolors"));
 
     /**
      * Offset for field:
@@ -278,7 +278,7 @@ public class libraw_thumbnail_t {
         return thumb$LAYOUT;
     }
 
-    private static final long thumb$OFFSET = 16;
+    private static final long thumb$OFFSET = $LAYOUT.byteOffset(groupElement("thumb"));
 
     /**
      * Offset for field:

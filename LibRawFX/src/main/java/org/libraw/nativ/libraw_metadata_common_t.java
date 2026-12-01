@@ -69,7 +69,7 @@ public class libraw_metadata_common_t {
         MemoryLayout.sequenceLayout(4, libraw_afinfo_item_t.layout()).withName("afdata"),
         libraw_h.C_INT.withName("afcount"),
         MemoryLayout.paddingLayout(4)
-    ).withName("$anon$861:11");
+    ).withName("$anon$903:11");
 
     /**
      * The layout of this struct
@@ -90,7 +90,7 @@ public class libraw_metadata_common_t {
         return FlashEC$LAYOUT;
     }
 
-    private static final long FlashEC$OFFSET = 0;
+    private static final long FlashEC$OFFSET = $LAYOUT.byteOffset(groupElement("FlashEC"));
 
     /**
      * Offset for field:
@@ -134,7 +134,7 @@ public class libraw_metadata_common_t {
         return FlashGN$LAYOUT;
     }
 
-    private static final long FlashGN$OFFSET = 4;
+    private static final long FlashGN$OFFSET = $LAYOUT.byteOffset(groupElement("FlashGN"));
 
     /**
      * Offset for field:
@@ -178,7 +178,7 @@ public class libraw_metadata_common_t {
         return CameraTemperature$LAYOUT;
     }
 
-    private static final long CameraTemperature$OFFSET = 8;
+    private static final long CameraTemperature$OFFSET = $LAYOUT.byteOffset(groupElement("CameraTemperature"));
 
     /**
      * Offset for field:
@@ -222,7 +222,7 @@ public class libraw_metadata_common_t {
         return SensorTemperature$LAYOUT;
     }
 
-    private static final long SensorTemperature$OFFSET = 12;
+    private static final long SensorTemperature$OFFSET = $LAYOUT.byteOffset(groupElement("SensorTemperature"));
 
     /**
      * Offset for field:
@@ -266,7 +266,7 @@ public class libraw_metadata_common_t {
         return SensorTemperature2$LAYOUT;
     }
 
-    private static final long SensorTemperature2$OFFSET = 16;
+    private static final long SensorTemperature2$OFFSET = $LAYOUT.byteOffset(groupElement("SensorTemperature2"));
 
     /**
      * Offset for field:
@@ -310,7 +310,7 @@ public class libraw_metadata_common_t {
         return LensTemperature$LAYOUT;
     }
 
-    private static final long LensTemperature$OFFSET = 20;
+    private static final long LensTemperature$OFFSET = $LAYOUT.byteOffset(groupElement("LensTemperature"));
 
     /**
      * Offset for field:
@@ -354,7 +354,7 @@ public class libraw_metadata_common_t {
         return AmbientTemperature$LAYOUT;
     }
 
-    private static final long AmbientTemperature$OFFSET = 24;
+    private static final long AmbientTemperature$OFFSET = $LAYOUT.byteOffset(groupElement("AmbientTemperature"));
 
     /**
      * Offset for field:
@@ -398,7 +398,7 @@ public class libraw_metadata_common_t {
         return BatteryTemperature$LAYOUT;
     }
 
-    private static final long BatteryTemperature$OFFSET = 28;
+    private static final long BatteryTemperature$OFFSET = $LAYOUT.byteOffset(groupElement("BatteryTemperature"));
 
     /**
      * Offset for field:
@@ -442,7 +442,7 @@ public class libraw_metadata_common_t {
         return exifAmbientTemperature$LAYOUT;
     }
 
-    private static final long exifAmbientTemperature$OFFSET = 32;
+    private static final long exifAmbientTemperature$OFFSET = $LAYOUT.byteOffset(groupElement("exifAmbientTemperature"));
 
     /**
      * Offset for field:
@@ -486,7 +486,7 @@ public class libraw_metadata_common_t {
         return exifHumidity$LAYOUT;
     }
 
-    private static final long exifHumidity$OFFSET = 36;
+    private static final long exifHumidity$OFFSET = $LAYOUT.byteOffset(groupElement("exifHumidity"));
 
     /**
      * Offset for field:
@@ -530,7 +530,7 @@ public class libraw_metadata_common_t {
         return exifPressure$LAYOUT;
     }
 
-    private static final long exifPressure$OFFSET = 40;
+    private static final long exifPressure$OFFSET = $LAYOUT.byteOffset(groupElement("exifPressure"));
 
     /**
      * Offset for field:
@@ -574,7 +574,7 @@ public class libraw_metadata_common_t {
         return exifWaterDepth$LAYOUT;
     }
 
-    private static final long exifWaterDepth$OFFSET = 44;
+    private static final long exifWaterDepth$OFFSET = $LAYOUT.byteOffset(groupElement("exifWaterDepth"));
 
     /**
      * Offset for field:
@@ -618,7 +618,7 @@ public class libraw_metadata_common_t {
         return exifAcceleration$LAYOUT;
     }
 
-    private static final long exifAcceleration$OFFSET = 48;
+    private static final long exifAcceleration$OFFSET = $LAYOUT.byteOffset(groupElement("exifAcceleration"));
 
     /**
      * Offset for field:
@@ -662,7 +662,7 @@ public class libraw_metadata_common_t {
         return exifCameraElevationAngle$LAYOUT;
     }
 
-    private static final long exifCameraElevationAngle$OFFSET = 52;
+    private static final long exifCameraElevationAngle$OFFSET = $LAYOUT.byteOffset(groupElement("exifCameraElevationAngle"));
 
     /**
      * Offset for field:
@@ -706,7 +706,7 @@ public class libraw_metadata_common_t {
         return real_ISO$LAYOUT;
     }
 
-    private static final long real_ISO$OFFSET = 56;
+    private static final long real_ISO$OFFSET = $LAYOUT.byteOffset(groupElement("real_ISO"));
 
     /**
      * Offset for field:
@@ -750,7 +750,7 @@ public class libraw_metadata_common_t {
         return exifExposureIndex$LAYOUT;
     }
 
-    private static final long exifExposureIndex$OFFSET = 60;
+    private static final long exifExposureIndex$OFFSET = $LAYOUT.byteOffset(groupElement("exifExposureIndex"));
 
     /**
      * Offset for field:
@@ -794,7 +794,7 @@ public class libraw_metadata_common_t {
         return ColorSpace$LAYOUT;
     }
 
-    private static final long ColorSpace$OFFSET = 64;
+    private static final long ColorSpace$OFFSET = $LAYOUT.byteOffset(groupElement("ColorSpace"));
 
     /**
      * Offset for field:
@@ -838,7 +838,7 @@ public class libraw_metadata_common_t {
         return firmware$LAYOUT;
     }
 
-    private static final long firmware$OFFSET = 66;
+    private static final long firmware$OFFSET = $LAYOUT.byteOffset(groupElement("firmware"));
 
     /**
      * Offset for field:
@@ -890,7 +890,7 @@ public class libraw_metadata_common_t {
      * }
      */
     public static byte firmware(MemorySegment struct, long index0) {
-        return (byte)firmware$ELEM_HANDLE.get(struct, 0L, index0);
+        return (byte)firmware$ELEM_HANDLE.get(struct, firmware$OFFSET, index0);
     }
 
     /**
@@ -900,7 +900,7 @@ public class libraw_metadata_common_t {
      * }
      */
     public static void firmware(MemorySegment struct, long index0, byte fieldValue) {
-        firmware$ELEM_HANDLE.set(struct, 0L, index0, fieldValue);
+        firmware$ELEM_HANDLE.set(struct, firmware$OFFSET, index0, fieldValue);
     }
 
     private static final OfFloat ExposureCalibrationShift$LAYOUT = (OfFloat)$LAYOUT.select(groupElement("ExposureCalibrationShift"));
@@ -915,7 +915,7 @@ public class libraw_metadata_common_t {
         return ExposureCalibrationShift$LAYOUT;
     }
 
-    private static final long ExposureCalibrationShift$OFFSET = 196;
+    private static final long ExposureCalibrationShift$OFFSET = $LAYOUT.byteOffset(groupElement("ExposureCalibrationShift"));
 
     /**
      * Offset for field:
@@ -959,7 +959,7 @@ public class libraw_metadata_common_t {
         return afdata$LAYOUT;
     }
 
-    private static final long afdata$OFFSET = 200;
+    private static final long afdata$OFFSET = $LAYOUT.byteOffset(groupElement("afdata"));
 
     /**
      * Offset for field:
@@ -1012,7 +1012,9 @@ public class libraw_metadata_common_t {
      */
     public static MemorySegment afdata(MemorySegment struct, long index0) {
         try {
-            return (MemorySegment)afdata$ELEM_HANDLE.invokeExact(struct, 0L, index0);
+            return (MemorySegment)afdata$ELEM_HANDLE.invokeExact(struct, afdata$OFFSET, index0);
+        } catch (Error | RuntimeException ex) {
+            throw ex;
         } catch (Throwable ex$) {
             throw new AssertionError("should not reach here", ex$);
         }
@@ -1040,7 +1042,7 @@ public class libraw_metadata_common_t {
         return afcount$LAYOUT;
     }
 
-    private static final long afcount$OFFSET = 296;
+    private static final long afcount$OFFSET = $LAYOUT.byteOffset(groupElement("afcount"));
 
     /**
      * Offset for field:

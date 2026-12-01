@@ -59,7 +59,16 @@ import static java.lang.foreign.MemoryLayout.PathElement.*;
  *     ushort SensorWidth;
  *     ushort SensorHeight;
  *     ushort Active_D_Lighting;
+ *     unsigned int PictureControlVersion;
+ *     char PictureControlName[20];
+ *     char PictureControlBase[20];
  *     unsigned int ShotInfoVersion;
+ *     char ShotInfoFirmware[9];
+ *     unsigned int BurstTable_0x0056_len;
+ *     uchar *BurstTable_0x0056;
+ *     ushort BurstTable_0x0056_ver;
+ *     ushort BurstTable_0x0056_gid;
+ *     uchar BurstTable_0x0056_fnum;
  *     short MakernotesFlip;
  *     double RollAngle;
  *     double PitchAngle;
@@ -124,13 +133,24 @@ public class libraw_nikon_makernotes_t {
         libraw_h.C_SHORT.withName("SensorHeight"),
         libraw_h.C_SHORT.withName("Active_D_Lighting"),
         MemoryLayout.paddingLayout(2),
+        libraw_h.C_INT.withName("PictureControlVersion"),
+        MemoryLayout.sequenceLayout(20, libraw_h.C_CHAR).withName("PictureControlName"),
+        MemoryLayout.sequenceLayout(20, libraw_h.C_CHAR).withName("PictureControlBase"),
         libraw_h.C_INT.withName("ShotInfoVersion"),
+        MemoryLayout.sequenceLayout(9, libraw_h.C_CHAR).withName("ShotInfoFirmware"),
+        MemoryLayout.paddingLayout(3),
+        libraw_h.C_INT.withName("BurstTable_0x0056_len"),
+        MemoryLayout.paddingLayout(4),
+        libraw_h.C_POINTER.withName("BurstTable_0x0056"),
+        libraw_h.C_SHORT.withName("BurstTable_0x0056_ver"),
+        libraw_h.C_SHORT.withName("BurstTable_0x0056_gid"),
+        libraw_h.C_CHAR.withName("BurstTable_0x0056_fnum"),
+        MemoryLayout.paddingLayout(1),
         libraw_h.C_SHORT.withName("MakernotesFlip"),
-        MemoryLayout.paddingLayout(6),
         libraw_h.C_DOUBLE.withName("RollAngle"),
         libraw_h.C_DOUBLE.withName("PitchAngle"),
         libraw_h.C_DOUBLE.withName("YawAngle")
-    ).withName("$anon$446:11");
+    ).withName("$anon$466:11");
 
     /**
      * The layout of this struct
@@ -151,7 +171,7 @@ public class libraw_nikon_makernotes_t {
         return ExposureBracketValue$LAYOUT;
     }
 
-    private static final long ExposureBracketValue$OFFSET = 0;
+    private static final long ExposureBracketValue$OFFSET = $LAYOUT.byteOffset(groupElement("ExposureBracketValue"));
 
     /**
      * Offset for field:
@@ -195,7 +215,7 @@ public class libraw_nikon_makernotes_t {
         return ActiveDLighting$LAYOUT;
     }
 
-    private static final long ActiveDLighting$OFFSET = 8;
+    private static final long ActiveDLighting$OFFSET = $LAYOUT.byteOffset(groupElement("ActiveDLighting"));
 
     /**
      * Offset for field:
@@ -239,7 +259,7 @@ public class libraw_nikon_makernotes_t {
         return ShootingMode$LAYOUT;
     }
 
-    private static final long ShootingMode$OFFSET = 10;
+    private static final long ShootingMode$OFFSET = $LAYOUT.byteOffset(groupElement("ShootingMode"));
 
     /**
      * Offset for field:
@@ -283,7 +303,7 @@ public class libraw_nikon_makernotes_t {
         return ImageStabilization$LAYOUT;
     }
 
-    private static final long ImageStabilization$OFFSET = 12;
+    private static final long ImageStabilization$OFFSET = $LAYOUT.byteOffset(groupElement("ImageStabilization"));
 
     /**
      * Offset for field:
@@ -335,7 +355,7 @@ public class libraw_nikon_makernotes_t {
      * }
      */
     public static byte ImageStabilization(MemorySegment struct, long index0) {
-        return (byte)ImageStabilization$ELEM_HANDLE.get(struct, 0L, index0);
+        return (byte)ImageStabilization$ELEM_HANDLE.get(struct, ImageStabilization$OFFSET, index0);
     }
 
     /**
@@ -345,7 +365,7 @@ public class libraw_nikon_makernotes_t {
      * }
      */
     public static void ImageStabilization(MemorySegment struct, long index0, byte fieldValue) {
-        ImageStabilization$ELEM_HANDLE.set(struct, 0L, index0, fieldValue);
+        ImageStabilization$ELEM_HANDLE.set(struct, ImageStabilization$OFFSET, index0, fieldValue);
     }
 
     private static final OfByte VibrationReduction$LAYOUT = (OfByte)$LAYOUT.select(groupElement("VibrationReduction"));
@@ -360,7 +380,7 @@ public class libraw_nikon_makernotes_t {
         return VibrationReduction$LAYOUT;
     }
 
-    private static final long VibrationReduction$OFFSET = 19;
+    private static final long VibrationReduction$OFFSET = $LAYOUT.byteOffset(groupElement("VibrationReduction"));
 
     /**
      * Offset for field:
@@ -404,7 +424,7 @@ public class libraw_nikon_makernotes_t {
         return VRMode$LAYOUT;
     }
 
-    private static final long VRMode$OFFSET = 20;
+    private static final long VRMode$OFFSET = $LAYOUT.byteOffset(groupElement("VRMode"));
 
     /**
      * Offset for field:
@@ -448,7 +468,7 @@ public class libraw_nikon_makernotes_t {
         return FlashSetting$LAYOUT;
     }
 
-    private static final long FlashSetting$OFFSET = 21;
+    private static final long FlashSetting$OFFSET = $LAYOUT.byteOffset(groupElement("FlashSetting"));
 
     /**
      * Offset for field:
@@ -500,7 +520,7 @@ public class libraw_nikon_makernotes_t {
      * }
      */
     public static byte FlashSetting(MemorySegment struct, long index0) {
-        return (byte)FlashSetting$ELEM_HANDLE.get(struct, 0L, index0);
+        return (byte)FlashSetting$ELEM_HANDLE.get(struct, FlashSetting$OFFSET, index0);
     }
 
     /**
@@ -510,7 +530,7 @@ public class libraw_nikon_makernotes_t {
      * }
      */
     public static void FlashSetting(MemorySegment struct, long index0, byte fieldValue) {
-        FlashSetting$ELEM_HANDLE.set(struct, 0L, index0, fieldValue);
+        FlashSetting$ELEM_HANDLE.set(struct, FlashSetting$OFFSET, index0, fieldValue);
     }
 
     private static final SequenceLayout FlashType$LAYOUT = (SequenceLayout)$LAYOUT.select(groupElement("FlashType"));
@@ -525,7 +545,7 @@ public class libraw_nikon_makernotes_t {
         return FlashType$LAYOUT;
     }
 
-    private static final long FlashType$OFFSET = 34;
+    private static final long FlashType$OFFSET = $LAYOUT.byteOffset(groupElement("FlashType"));
 
     /**
      * Offset for field:
@@ -577,7 +597,7 @@ public class libraw_nikon_makernotes_t {
      * }
      */
     public static byte FlashType(MemorySegment struct, long index0) {
-        return (byte)FlashType$ELEM_HANDLE.get(struct, 0L, index0);
+        return (byte)FlashType$ELEM_HANDLE.get(struct, FlashType$OFFSET, index0);
     }
 
     /**
@@ -587,7 +607,7 @@ public class libraw_nikon_makernotes_t {
      * }
      */
     public static void FlashType(MemorySegment struct, long index0, byte fieldValue) {
-        FlashType$ELEM_HANDLE.set(struct, 0L, index0, fieldValue);
+        FlashType$ELEM_HANDLE.set(struct, FlashType$OFFSET, index0, fieldValue);
     }
 
     private static final SequenceLayout FlashExposureCompensation$LAYOUT = (SequenceLayout)$LAYOUT.select(groupElement("FlashExposureCompensation"));
@@ -602,7 +622,7 @@ public class libraw_nikon_makernotes_t {
         return FlashExposureCompensation$LAYOUT;
     }
 
-    private static final long FlashExposureCompensation$OFFSET = 54;
+    private static final long FlashExposureCompensation$OFFSET = $LAYOUT.byteOffset(groupElement("FlashExposureCompensation"));
 
     /**
      * Offset for field:
@@ -654,7 +674,7 @@ public class libraw_nikon_makernotes_t {
      * }
      */
     public static byte FlashExposureCompensation(MemorySegment struct, long index0) {
-        return (byte)FlashExposureCompensation$ELEM_HANDLE.get(struct, 0L, index0);
+        return (byte)FlashExposureCompensation$ELEM_HANDLE.get(struct, FlashExposureCompensation$OFFSET, index0);
     }
 
     /**
@@ -664,7 +684,7 @@ public class libraw_nikon_makernotes_t {
      * }
      */
     public static void FlashExposureCompensation(MemorySegment struct, long index0, byte fieldValue) {
-        FlashExposureCompensation$ELEM_HANDLE.set(struct, 0L, index0, fieldValue);
+        FlashExposureCompensation$ELEM_HANDLE.set(struct, FlashExposureCompensation$OFFSET, index0, fieldValue);
     }
 
     private static final SequenceLayout ExternalFlashExposureComp$LAYOUT = (SequenceLayout)$LAYOUT.select(groupElement("ExternalFlashExposureComp"));
@@ -679,7 +699,7 @@ public class libraw_nikon_makernotes_t {
         return ExternalFlashExposureComp$LAYOUT;
     }
 
-    private static final long ExternalFlashExposureComp$OFFSET = 58;
+    private static final long ExternalFlashExposureComp$OFFSET = $LAYOUT.byteOffset(groupElement("ExternalFlashExposureComp"));
 
     /**
      * Offset for field:
@@ -731,7 +751,7 @@ public class libraw_nikon_makernotes_t {
      * }
      */
     public static byte ExternalFlashExposureComp(MemorySegment struct, long index0) {
-        return (byte)ExternalFlashExposureComp$ELEM_HANDLE.get(struct, 0L, index0);
+        return (byte)ExternalFlashExposureComp$ELEM_HANDLE.get(struct, ExternalFlashExposureComp$OFFSET, index0);
     }
 
     /**
@@ -741,7 +761,7 @@ public class libraw_nikon_makernotes_t {
      * }
      */
     public static void ExternalFlashExposureComp(MemorySegment struct, long index0, byte fieldValue) {
-        ExternalFlashExposureComp$ELEM_HANDLE.set(struct, 0L, index0, fieldValue);
+        ExternalFlashExposureComp$ELEM_HANDLE.set(struct, ExternalFlashExposureComp$OFFSET, index0, fieldValue);
     }
 
     private static final SequenceLayout FlashExposureBracketValue$LAYOUT = (SequenceLayout)$LAYOUT.select(groupElement("FlashExposureBracketValue"));
@@ -756,7 +776,7 @@ public class libraw_nikon_makernotes_t {
         return FlashExposureBracketValue$LAYOUT;
     }
 
-    private static final long FlashExposureBracketValue$OFFSET = 62;
+    private static final long FlashExposureBracketValue$OFFSET = $LAYOUT.byteOffset(groupElement("FlashExposureBracketValue"));
 
     /**
      * Offset for field:
@@ -808,7 +828,7 @@ public class libraw_nikon_makernotes_t {
      * }
      */
     public static byte FlashExposureBracketValue(MemorySegment struct, long index0) {
-        return (byte)FlashExposureBracketValue$ELEM_HANDLE.get(struct, 0L, index0);
+        return (byte)FlashExposureBracketValue$ELEM_HANDLE.get(struct, FlashExposureBracketValue$OFFSET, index0);
     }
 
     /**
@@ -818,7 +838,7 @@ public class libraw_nikon_makernotes_t {
      * }
      */
     public static void FlashExposureBracketValue(MemorySegment struct, long index0, byte fieldValue) {
-        FlashExposureBracketValue$ELEM_HANDLE.set(struct, 0L, index0, fieldValue);
+        FlashExposureBracketValue$ELEM_HANDLE.set(struct, FlashExposureBracketValue$OFFSET, index0, fieldValue);
     }
 
     private static final OfByte FlashMode$LAYOUT = (OfByte)$LAYOUT.select(groupElement("FlashMode"));
@@ -833,7 +853,7 @@ public class libraw_nikon_makernotes_t {
         return FlashMode$LAYOUT;
     }
 
-    private static final long FlashMode$OFFSET = 66;
+    private static final long FlashMode$OFFSET = $LAYOUT.byteOffset(groupElement("FlashMode"));
 
     /**
      * Offset for field:
@@ -877,7 +897,7 @@ public class libraw_nikon_makernotes_t {
         return FlashExposureCompensation2$LAYOUT;
     }
 
-    private static final long FlashExposureCompensation2$OFFSET = 67;
+    private static final long FlashExposureCompensation2$OFFSET = $LAYOUT.byteOffset(groupElement("FlashExposureCompensation2"));
 
     /**
      * Offset for field:
@@ -921,7 +941,7 @@ public class libraw_nikon_makernotes_t {
         return FlashExposureCompensation3$LAYOUT;
     }
 
-    private static final long FlashExposureCompensation3$OFFSET = 68;
+    private static final long FlashExposureCompensation3$OFFSET = $LAYOUT.byteOffset(groupElement("FlashExposureCompensation3"));
 
     /**
      * Offset for field:
@@ -965,7 +985,7 @@ public class libraw_nikon_makernotes_t {
         return FlashExposureCompensation4$LAYOUT;
     }
 
-    private static final long FlashExposureCompensation4$OFFSET = 69;
+    private static final long FlashExposureCompensation4$OFFSET = $LAYOUT.byteOffset(groupElement("FlashExposureCompensation4"));
 
     /**
      * Offset for field:
@@ -1009,7 +1029,7 @@ public class libraw_nikon_makernotes_t {
         return FlashSource$LAYOUT;
     }
 
-    private static final long FlashSource$OFFSET = 70;
+    private static final long FlashSource$OFFSET = $LAYOUT.byteOffset(groupElement("FlashSource"));
 
     /**
      * Offset for field:
@@ -1053,7 +1073,7 @@ public class libraw_nikon_makernotes_t {
         return FlashFirmware$LAYOUT;
     }
 
-    private static final long FlashFirmware$OFFSET = 71;
+    private static final long FlashFirmware$OFFSET = $LAYOUT.byteOffset(groupElement("FlashFirmware"));
 
     /**
      * Offset for field:
@@ -1105,7 +1125,7 @@ public class libraw_nikon_makernotes_t {
      * }
      */
     public static byte FlashFirmware(MemorySegment struct, long index0) {
-        return (byte)FlashFirmware$ELEM_HANDLE.get(struct, 0L, index0);
+        return (byte)FlashFirmware$ELEM_HANDLE.get(struct, FlashFirmware$OFFSET, index0);
     }
 
     /**
@@ -1115,7 +1135,7 @@ public class libraw_nikon_makernotes_t {
      * }
      */
     public static void FlashFirmware(MemorySegment struct, long index0, byte fieldValue) {
-        FlashFirmware$ELEM_HANDLE.set(struct, 0L, index0, fieldValue);
+        FlashFirmware$ELEM_HANDLE.set(struct, FlashFirmware$OFFSET, index0, fieldValue);
     }
 
     private static final OfByte ExternalFlashFlags$LAYOUT = (OfByte)$LAYOUT.select(groupElement("ExternalFlashFlags"));
@@ -1130,7 +1150,7 @@ public class libraw_nikon_makernotes_t {
         return ExternalFlashFlags$LAYOUT;
     }
 
-    private static final long ExternalFlashFlags$OFFSET = 73;
+    private static final long ExternalFlashFlags$OFFSET = $LAYOUT.byteOffset(groupElement("ExternalFlashFlags"));
 
     /**
      * Offset for field:
@@ -1174,7 +1194,7 @@ public class libraw_nikon_makernotes_t {
         return FlashControlCommanderMode$LAYOUT;
     }
 
-    private static final long FlashControlCommanderMode$OFFSET = 74;
+    private static final long FlashControlCommanderMode$OFFSET = $LAYOUT.byteOffset(groupElement("FlashControlCommanderMode"));
 
     /**
      * Offset for field:
@@ -1218,7 +1238,7 @@ public class libraw_nikon_makernotes_t {
         return FlashOutputAndCompensation$LAYOUT;
     }
 
-    private static final long FlashOutputAndCompensation$OFFSET = 75;
+    private static final long FlashOutputAndCompensation$OFFSET = $LAYOUT.byteOffset(groupElement("FlashOutputAndCompensation"));
 
     /**
      * Offset for field:
@@ -1262,7 +1282,7 @@ public class libraw_nikon_makernotes_t {
         return FlashFocalLength$LAYOUT;
     }
 
-    private static final long FlashFocalLength$OFFSET = 76;
+    private static final long FlashFocalLength$OFFSET = $LAYOUT.byteOffset(groupElement("FlashFocalLength"));
 
     /**
      * Offset for field:
@@ -1306,7 +1326,7 @@ public class libraw_nikon_makernotes_t {
         return FlashGNDistance$LAYOUT;
     }
 
-    private static final long FlashGNDistance$OFFSET = 77;
+    private static final long FlashGNDistance$OFFSET = $LAYOUT.byteOffset(groupElement("FlashGNDistance"));
 
     /**
      * Offset for field:
@@ -1350,7 +1370,7 @@ public class libraw_nikon_makernotes_t {
         return FlashGroupControlMode$LAYOUT;
     }
 
-    private static final long FlashGroupControlMode$OFFSET = 78;
+    private static final long FlashGroupControlMode$OFFSET = $LAYOUT.byteOffset(groupElement("FlashGroupControlMode"));
 
     /**
      * Offset for field:
@@ -1402,7 +1422,7 @@ public class libraw_nikon_makernotes_t {
      * }
      */
     public static byte FlashGroupControlMode(MemorySegment struct, long index0) {
-        return (byte)FlashGroupControlMode$ELEM_HANDLE.get(struct, 0L, index0);
+        return (byte)FlashGroupControlMode$ELEM_HANDLE.get(struct, FlashGroupControlMode$OFFSET, index0);
     }
 
     /**
@@ -1412,7 +1432,7 @@ public class libraw_nikon_makernotes_t {
      * }
      */
     public static void FlashGroupControlMode(MemorySegment struct, long index0, byte fieldValue) {
-        FlashGroupControlMode$ELEM_HANDLE.set(struct, 0L, index0, fieldValue);
+        FlashGroupControlMode$ELEM_HANDLE.set(struct, FlashGroupControlMode$OFFSET, index0, fieldValue);
     }
 
     private static final SequenceLayout FlashGroupOutputAndCompensation$LAYOUT = (SequenceLayout)$LAYOUT.select(groupElement("FlashGroupOutputAndCompensation"));
@@ -1427,7 +1447,7 @@ public class libraw_nikon_makernotes_t {
         return FlashGroupOutputAndCompensation$LAYOUT;
     }
 
-    private static final long FlashGroupOutputAndCompensation$OFFSET = 82;
+    private static final long FlashGroupOutputAndCompensation$OFFSET = $LAYOUT.byteOffset(groupElement("FlashGroupOutputAndCompensation"));
 
     /**
      * Offset for field:
@@ -1479,7 +1499,7 @@ public class libraw_nikon_makernotes_t {
      * }
      */
     public static byte FlashGroupOutputAndCompensation(MemorySegment struct, long index0) {
-        return (byte)FlashGroupOutputAndCompensation$ELEM_HANDLE.get(struct, 0L, index0);
+        return (byte)FlashGroupOutputAndCompensation$ELEM_HANDLE.get(struct, FlashGroupOutputAndCompensation$OFFSET, index0);
     }
 
     /**
@@ -1489,7 +1509,7 @@ public class libraw_nikon_makernotes_t {
      * }
      */
     public static void FlashGroupOutputAndCompensation(MemorySegment struct, long index0, byte fieldValue) {
-        FlashGroupOutputAndCompensation$ELEM_HANDLE.set(struct, 0L, index0, fieldValue);
+        FlashGroupOutputAndCompensation$ELEM_HANDLE.set(struct, FlashGroupOutputAndCompensation$OFFSET, index0, fieldValue);
     }
 
     private static final OfByte FlashColorFilter$LAYOUT = (OfByte)$LAYOUT.select(groupElement("FlashColorFilter"));
@@ -1504,7 +1524,7 @@ public class libraw_nikon_makernotes_t {
         return FlashColorFilter$LAYOUT;
     }
 
-    private static final long FlashColorFilter$OFFSET = 86;
+    private static final long FlashColorFilter$OFFSET = $LAYOUT.byteOffset(groupElement("FlashColorFilter"));
 
     /**
      * Offset for field:
@@ -1548,7 +1568,7 @@ public class libraw_nikon_makernotes_t {
         return NEFCompression$LAYOUT;
     }
 
-    private static final long NEFCompression$OFFSET = 88;
+    private static final long NEFCompression$OFFSET = $LAYOUT.byteOffset(groupElement("NEFCompression"));
 
     /**
      * Offset for field:
@@ -1592,7 +1612,7 @@ public class libraw_nikon_makernotes_t {
         return ExposureMode$LAYOUT;
     }
 
-    private static final long ExposureMode$OFFSET = 92;
+    private static final long ExposureMode$OFFSET = $LAYOUT.byteOffset(groupElement("ExposureMode"));
 
     /**
      * Offset for field:
@@ -1636,7 +1656,7 @@ public class libraw_nikon_makernotes_t {
         return ExposureProgram$LAYOUT;
     }
 
-    private static final long ExposureProgram$OFFSET = 96;
+    private static final long ExposureProgram$OFFSET = $LAYOUT.byteOffset(groupElement("ExposureProgram"));
 
     /**
      * Offset for field:
@@ -1680,7 +1700,7 @@ public class libraw_nikon_makernotes_t {
         return nMEshots$LAYOUT;
     }
 
-    private static final long nMEshots$OFFSET = 100;
+    private static final long nMEshots$OFFSET = $LAYOUT.byteOffset(groupElement("nMEshots"));
 
     /**
      * Offset for field:
@@ -1724,7 +1744,7 @@ public class libraw_nikon_makernotes_t {
         return MEgainOn$LAYOUT;
     }
 
-    private static final long MEgainOn$OFFSET = 104;
+    private static final long MEgainOn$OFFSET = $LAYOUT.byteOffset(groupElement("MEgainOn"));
 
     /**
      * Offset for field:
@@ -1768,7 +1788,7 @@ public class libraw_nikon_makernotes_t {
         return ME_WB$LAYOUT;
     }
 
-    private static final long ME_WB$OFFSET = 112;
+    private static final long ME_WB$OFFSET = $LAYOUT.byteOffset(groupElement("ME_WB"));
 
     /**
      * Offset for field:
@@ -1820,7 +1840,7 @@ public class libraw_nikon_makernotes_t {
      * }
      */
     public static double ME_WB(MemorySegment struct, long index0) {
-        return (double)ME_WB$ELEM_HANDLE.get(struct, 0L, index0);
+        return (double)ME_WB$ELEM_HANDLE.get(struct, ME_WB$OFFSET, index0);
     }
 
     /**
@@ -1830,7 +1850,7 @@ public class libraw_nikon_makernotes_t {
      * }
      */
     public static void ME_WB(MemorySegment struct, long index0, double fieldValue) {
-        ME_WB$ELEM_HANDLE.set(struct, 0L, index0, fieldValue);
+        ME_WB$ELEM_HANDLE.set(struct, ME_WB$OFFSET, index0, fieldValue);
     }
 
     private static final OfByte AFFineTune$LAYOUT = (OfByte)$LAYOUT.select(groupElement("AFFineTune"));
@@ -1845,7 +1865,7 @@ public class libraw_nikon_makernotes_t {
         return AFFineTune$LAYOUT;
     }
 
-    private static final long AFFineTune$OFFSET = 144;
+    private static final long AFFineTune$OFFSET = $LAYOUT.byteOffset(groupElement("AFFineTune"));
 
     /**
      * Offset for field:
@@ -1889,7 +1909,7 @@ public class libraw_nikon_makernotes_t {
         return AFFineTuneIndex$LAYOUT;
     }
 
-    private static final long AFFineTuneIndex$OFFSET = 145;
+    private static final long AFFineTuneIndex$OFFSET = $LAYOUT.byteOffset(groupElement("AFFineTuneIndex"));
 
     /**
      * Offset for field:
@@ -1933,7 +1953,7 @@ public class libraw_nikon_makernotes_t {
         return AFFineTuneAdj$LAYOUT;
     }
 
-    private static final long AFFineTuneAdj$OFFSET = 146;
+    private static final long AFFineTuneAdj$OFFSET = $LAYOUT.byteOffset(groupElement("AFFineTuneAdj"));
 
     /**
      * Offset for field:
@@ -1977,7 +1997,7 @@ public class libraw_nikon_makernotes_t {
         return LensDataVersion$LAYOUT;
     }
 
-    private static final long LensDataVersion$OFFSET = 148;
+    private static final long LensDataVersion$OFFSET = $LAYOUT.byteOffset(groupElement("LensDataVersion"));
 
     /**
      * Offset for field:
@@ -2021,7 +2041,7 @@ public class libraw_nikon_makernotes_t {
         return FlashInfoVersion$LAYOUT;
     }
 
-    private static final long FlashInfoVersion$OFFSET = 152;
+    private static final long FlashInfoVersion$OFFSET = $LAYOUT.byteOffset(groupElement("FlashInfoVersion"));
 
     /**
      * Offset for field:
@@ -2065,7 +2085,7 @@ public class libraw_nikon_makernotes_t {
         return ColorBalanceVersion$LAYOUT;
     }
 
-    private static final long ColorBalanceVersion$OFFSET = 156;
+    private static final long ColorBalanceVersion$OFFSET = $LAYOUT.byteOffset(groupElement("ColorBalanceVersion"));
 
     /**
      * Offset for field:
@@ -2109,7 +2129,7 @@ public class libraw_nikon_makernotes_t {
         return key$LAYOUT;
     }
 
-    private static final long key$OFFSET = 160;
+    private static final long key$OFFSET = $LAYOUT.byteOffset(groupElement("key"));
 
     /**
      * Offset for field:
@@ -2153,7 +2173,7 @@ public class libraw_nikon_makernotes_t {
         return NEFBitDepth$LAYOUT;
     }
 
-    private static final long NEFBitDepth$OFFSET = 162;
+    private static final long NEFBitDepth$OFFSET = $LAYOUT.byteOffset(groupElement("NEFBitDepth"));
 
     /**
      * Offset for field:
@@ -2205,7 +2225,7 @@ public class libraw_nikon_makernotes_t {
      * }
      */
     public static short NEFBitDepth(MemorySegment struct, long index0) {
-        return (short)NEFBitDepth$ELEM_HANDLE.get(struct, 0L, index0);
+        return (short)NEFBitDepth$ELEM_HANDLE.get(struct, NEFBitDepth$OFFSET, index0);
     }
 
     /**
@@ -2215,7 +2235,7 @@ public class libraw_nikon_makernotes_t {
      * }
      */
     public static void NEFBitDepth(MemorySegment struct, long index0, short fieldValue) {
-        NEFBitDepth$ELEM_HANDLE.set(struct, 0L, index0, fieldValue);
+        NEFBitDepth$ELEM_HANDLE.set(struct, NEFBitDepth$OFFSET, index0, fieldValue);
     }
 
     private static final OfShort HighSpeedCropFormat$LAYOUT = (OfShort)$LAYOUT.select(groupElement("HighSpeedCropFormat"));
@@ -2230,7 +2250,7 @@ public class libraw_nikon_makernotes_t {
         return HighSpeedCropFormat$LAYOUT;
     }
 
-    private static final long HighSpeedCropFormat$OFFSET = 170;
+    private static final long HighSpeedCropFormat$OFFSET = $LAYOUT.byteOffset(groupElement("HighSpeedCropFormat"));
 
     /**
      * Offset for field:
@@ -2274,7 +2294,7 @@ public class libraw_nikon_makernotes_t {
         return SensorHighSpeedCrop$LAYOUT;
     }
 
-    private static final long SensorHighSpeedCrop$OFFSET = 172;
+    private static final long SensorHighSpeedCrop$OFFSET = $LAYOUT.byteOffset(groupElement("SensorHighSpeedCrop"));
 
     /**
      * Offset for field:
@@ -2318,7 +2338,7 @@ public class libraw_nikon_makernotes_t {
         return SensorWidth$LAYOUT;
     }
 
-    private static final long SensorWidth$OFFSET = 180;
+    private static final long SensorWidth$OFFSET = $LAYOUT.byteOffset(groupElement("SensorWidth"));
 
     /**
      * Offset for field:
@@ -2362,7 +2382,7 @@ public class libraw_nikon_makernotes_t {
         return SensorHeight$LAYOUT;
     }
 
-    private static final long SensorHeight$OFFSET = 182;
+    private static final long SensorHeight$OFFSET = $LAYOUT.byteOffset(groupElement("SensorHeight"));
 
     /**
      * Offset for field:
@@ -2406,7 +2426,7 @@ public class libraw_nikon_makernotes_t {
         return Active_D_Lighting$LAYOUT;
     }
 
-    private static final long Active_D_Lighting$OFFSET = 184;
+    private static final long Active_D_Lighting$OFFSET = $LAYOUT.byteOffset(groupElement("Active_D_Lighting"));
 
     /**
      * Offset for field:
@@ -2438,6 +2458,204 @@ public class libraw_nikon_makernotes_t {
         struct.set(Active_D_Lighting$LAYOUT, Active_D_Lighting$OFFSET, fieldValue);
     }
 
+    private static final OfInt PictureControlVersion$LAYOUT = (OfInt)$LAYOUT.select(groupElement("PictureControlVersion"));
+
+    /**
+     * Layout for field:
+     * {@snippet lang=c :
+     * unsigned int PictureControlVersion
+     * }
+     */
+    public static final OfInt PictureControlVersion$layout() {
+        return PictureControlVersion$LAYOUT;
+    }
+
+    private static final long PictureControlVersion$OFFSET = $LAYOUT.byteOffset(groupElement("PictureControlVersion"));
+
+    /**
+     * Offset for field:
+     * {@snippet lang=c :
+     * unsigned int PictureControlVersion
+     * }
+     */
+    public static final long PictureControlVersion$offset() {
+        return PictureControlVersion$OFFSET;
+    }
+
+    /**
+     * Getter for field:
+     * {@snippet lang=c :
+     * unsigned int PictureControlVersion
+     * }
+     */
+    public static int PictureControlVersion(MemorySegment struct) {
+        return struct.get(PictureControlVersion$LAYOUT, PictureControlVersion$OFFSET);
+    }
+
+    /**
+     * Setter for field:
+     * {@snippet lang=c :
+     * unsigned int PictureControlVersion
+     * }
+     */
+    public static void PictureControlVersion(MemorySegment struct, int fieldValue) {
+        struct.set(PictureControlVersion$LAYOUT, PictureControlVersion$OFFSET, fieldValue);
+    }
+
+    private static final SequenceLayout PictureControlName$LAYOUT = (SequenceLayout)$LAYOUT.select(groupElement("PictureControlName"));
+
+    /**
+     * Layout for field:
+     * {@snippet lang=c :
+     * char PictureControlName[20]
+     * }
+     */
+    public static final SequenceLayout PictureControlName$layout() {
+        return PictureControlName$LAYOUT;
+    }
+
+    private static final long PictureControlName$OFFSET = $LAYOUT.byteOffset(groupElement("PictureControlName"));
+
+    /**
+     * Offset for field:
+     * {@snippet lang=c :
+     * char PictureControlName[20]
+     * }
+     */
+    public static final long PictureControlName$offset() {
+        return PictureControlName$OFFSET;
+    }
+
+    /**
+     * Getter for field:
+     * {@snippet lang=c :
+     * char PictureControlName[20]
+     * }
+     */
+    public static MemorySegment PictureControlName(MemorySegment struct) {
+        return struct.asSlice(PictureControlName$OFFSET, PictureControlName$LAYOUT.byteSize());
+    }
+
+    /**
+     * Setter for field:
+     * {@snippet lang=c :
+     * char PictureControlName[20]
+     * }
+     */
+    public static void PictureControlName(MemorySegment struct, MemorySegment fieldValue) {
+        MemorySegment.copy(fieldValue, 0L, struct, PictureControlName$OFFSET, PictureControlName$LAYOUT.byteSize());
+    }
+
+    private static long[] PictureControlName$DIMS = { 20 };
+
+    /**
+     * Dimensions for array field:
+     * {@snippet lang=c :
+     * char PictureControlName[20]
+     * }
+     */
+    public static long[] PictureControlName$dimensions() {
+        return PictureControlName$DIMS;
+    }
+    private static final VarHandle PictureControlName$ELEM_HANDLE = PictureControlName$LAYOUT.varHandle(sequenceElement());
+
+    /**
+     * Indexed getter for field:
+     * {@snippet lang=c :
+     * char PictureControlName[20]
+     * }
+     */
+    public static byte PictureControlName(MemorySegment struct, long index0) {
+        return (byte)PictureControlName$ELEM_HANDLE.get(struct, PictureControlName$OFFSET, index0);
+    }
+
+    /**
+     * Indexed setter for field:
+     * {@snippet lang=c :
+     * char PictureControlName[20]
+     * }
+     */
+    public static void PictureControlName(MemorySegment struct, long index0, byte fieldValue) {
+        PictureControlName$ELEM_HANDLE.set(struct, PictureControlName$OFFSET, index0, fieldValue);
+    }
+
+    private static final SequenceLayout PictureControlBase$LAYOUT = (SequenceLayout)$LAYOUT.select(groupElement("PictureControlBase"));
+
+    /**
+     * Layout for field:
+     * {@snippet lang=c :
+     * char PictureControlBase[20]
+     * }
+     */
+    public static final SequenceLayout PictureControlBase$layout() {
+        return PictureControlBase$LAYOUT;
+    }
+
+    private static final long PictureControlBase$OFFSET = $LAYOUT.byteOffset(groupElement("PictureControlBase"));
+
+    /**
+     * Offset for field:
+     * {@snippet lang=c :
+     * char PictureControlBase[20]
+     * }
+     */
+    public static final long PictureControlBase$offset() {
+        return PictureControlBase$OFFSET;
+    }
+
+    /**
+     * Getter for field:
+     * {@snippet lang=c :
+     * char PictureControlBase[20]
+     * }
+     */
+    public static MemorySegment PictureControlBase(MemorySegment struct) {
+        return struct.asSlice(PictureControlBase$OFFSET, PictureControlBase$LAYOUT.byteSize());
+    }
+
+    /**
+     * Setter for field:
+     * {@snippet lang=c :
+     * char PictureControlBase[20]
+     * }
+     */
+    public static void PictureControlBase(MemorySegment struct, MemorySegment fieldValue) {
+        MemorySegment.copy(fieldValue, 0L, struct, PictureControlBase$OFFSET, PictureControlBase$LAYOUT.byteSize());
+    }
+
+    private static long[] PictureControlBase$DIMS = { 20 };
+
+    /**
+     * Dimensions for array field:
+     * {@snippet lang=c :
+     * char PictureControlBase[20]
+     * }
+     */
+    public static long[] PictureControlBase$dimensions() {
+        return PictureControlBase$DIMS;
+    }
+    private static final VarHandle PictureControlBase$ELEM_HANDLE = PictureControlBase$LAYOUT.varHandle(sequenceElement());
+
+    /**
+     * Indexed getter for field:
+     * {@snippet lang=c :
+     * char PictureControlBase[20]
+     * }
+     */
+    public static byte PictureControlBase(MemorySegment struct, long index0) {
+        return (byte)PictureControlBase$ELEM_HANDLE.get(struct, PictureControlBase$OFFSET, index0);
+    }
+
+    /**
+     * Indexed setter for field:
+     * {@snippet lang=c :
+     * char PictureControlBase[20]
+     * }
+     */
+    public static void PictureControlBase(MemorySegment struct, long index0, byte fieldValue) {
+        PictureControlBase$ELEM_HANDLE.set(struct, PictureControlBase$OFFSET, index0, fieldValue);
+    }
+
     private static final OfInt ShotInfoVersion$LAYOUT = (OfInt)$LAYOUT.select(groupElement("ShotInfoVersion"));
 
     /**
@@ -2450,7 +2668,7 @@ public class libraw_nikon_makernotes_t {
         return ShotInfoVersion$LAYOUT;
     }
 
-    private static final long ShotInfoVersion$OFFSET = 188;
+    private static final long ShotInfoVersion$OFFSET = $LAYOUT.byteOffset(groupElement("ShotInfoVersion"));
 
     /**
      * Offset for field:
@@ -2482,6 +2700,303 @@ public class libraw_nikon_makernotes_t {
         struct.set(ShotInfoVersion$LAYOUT, ShotInfoVersion$OFFSET, fieldValue);
     }
 
+    private static final SequenceLayout ShotInfoFirmware$LAYOUT = (SequenceLayout)$LAYOUT.select(groupElement("ShotInfoFirmware"));
+
+    /**
+     * Layout for field:
+     * {@snippet lang=c :
+     * char ShotInfoFirmware[9]
+     * }
+     */
+    public static final SequenceLayout ShotInfoFirmware$layout() {
+        return ShotInfoFirmware$LAYOUT;
+    }
+
+    private static final long ShotInfoFirmware$OFFSET = $LAYOUT.byteOffset(groupElement("ShotInfoFirmware"));
+
+    /**
+     * Offset for field:
+     * {@snippet lang=c :
+     * char ShotInfoFirmware[9]
+     * }
+     */
+    public static final long ShotInfoFirmware$offset() {
+        return ShotInfoFirmware$OFFSET;
+    }
+
+    /**
+     * Getter for field:
+     * {@snippet lang=c :
+     * char ShotInfoFirmware[9]
+     * }
+     */
+    public static MemorySegment ShotInfoFirmware(MemorySegment struct) {
+        return struct.asSlice(ShotInfoFirmware$OFFSET, ShotInfoFirmware$LAYOUT.byteSize());
+    }
+
+    /**
+     * Setter for field:
+     * {@snippet lang=c :
+     * char ShotInfoFirmware[9]
+     * }
+     */
+    public static void ShotInfoFirmware(MemorySegment struct, MemorySegment fieldValue) {
+        MemorySegment.copy(fieldValue, 0L, struct, ShotInfoFirmware$OFFSET, ShotInfoFirmware$LAYOUT.byteSize());
+    }
+
+    private static long[] ShotInfoFirmware$DIMS = { 9 };
+
+    /**
+     * Dimensions for array field:
+     * {@snippet lang=c :
+     * char ShotInfoFirmware[9]
+     * }
+     */
+    public static long[] ShotInfoFirmware$dimensions() {
+        return ShotInfoFirmware$DIMS;
+    }
+    private static final VarHandle ShotInfoFirmware$ELEM_HANDLE = ShotInfoFirmware$LAYOUT.varHandle(sequenceElement());
+
+    /**
+     * Indexed getter for field:
+     * {@snippet lang=c :
+     * char ShotInfoFirmware[9]
+     * }
+     */
+    public static byte ShotInfoFirmware(MemorySegment struct, long index0) {
+        return (byte)ShotInfoFirmware$ELEM_HANDLE.get(struct, ShotInfoFirmware$OFFSET, index0);
+    }
+
+    /**
+     * Indexed setter for field:
+     * {@snippet lang=c :
+     * char ShotInfoFirmware[9]
+     * }
+     */
+    public static void ShotInfoFirmware(MemorySegment struct, long index0, byte fieldValue) {
+        ShotInfoFirmware$ELEM_HANDLE.set(struct, ShotInfoFirmware$OFFSET, index0, fieldValue);
+    }
+
+    private static final OfInt BurstTable_0x0056_len$LAYOUT = (OfInt)$LAYOUT.select(groupElement("BurstTable_0x0056_len"));
+
+    /**
+     * Layout for field:
+     * {@snippet lang=c :
+     * unsigned int BurstTable_0x0056_len
+     * }
+     */
+    public static final OfInt BurstTable_0x0056_len$layout() {
+        return BurstTable_0x0056_len$LAYOUT;
+    }
+
+    private static final long BurstTable_0x0056_len$OFFSET = $LAYOUT.byteOffset(groupElement("BurstTable_0x0056_len"));
+
+    /**
+     * Offset for field:
+     * {@snippet lang=c :
+     * unsigned int BurstTable_0x0056_len
+     * }
+     */
+    public static final long BurstTable_0x0056_len$offset() {
+        return BurstTable_0x0056_len$OFFSET;
+    }
+
+    /**
+     * Getter for field:
+     * {@snippet lang=c :
+     * unsigned int BurstTable_0x0056_len
+     * }
+     */
+    public static int BurstTable_0x0056_len(MemorySegment struct) {
+        return struct.get(BurstTable_0x0056_len$LAYOUT, BurstTable_0x0056_len$OFFSET);
+    }
+
+    /**
+     * Setter for field:
+     * {@snippet lang=c :
+     * unsigned int BurstTable_0x0056_len
+     * }
+     */
+    public static void BurstTable_0x0056_len(MemorySegment struct, int fieldValue) {
+        struct.set(BurstTable_0x0056_len$LAYOUT, BurstTable_0x0056_len$OFFSET, fieldValue);
+    }
+
+    private static final AddressLayout BurstTable_0x0056$LAYOUT = (AddressLayout)$LAYOUT.select(groupElement("BurstTable_0x0056"));
+
+    /**
+     * Layout for field:
+     * {@snippet lang=c :
+     * uchar *BurstTable_0x0056
+     * }
+     */
+    public static final AddressLayout BurstTable_0x0056$layout() {
+        return BurstTable_0x0056$LAYOUT;
+    }
+
+    private static final long BurstTable_0x0056$OFFSET = $LAYOUT.byteOffset(groupElement("BurstTable_0x0056"));
+
+    /**
+     * Offset for field:
+     * {@snippet lang=c :
+     * uchar *BurstTable_0x0056
+     * }
+     */
+    public static final long BurstTable_0x0056$offset() {
+        return BurstTable_0x0056$OFFSET;
+    }
+
+    /**
+     * Getter for field:
+     * {@snippet lang=c :
+     * uchar *BurstTable_0x0056
+     * }
+     */
+    public static MemorySegment BurstTable_0x0056(MemorySegment struct) {
+        return struct.get(BurstTable_0x0056$LAYOUT, BurstTable_0x0056$OFFSET);
+    }
+
+    /**
+     * Setter for field:
+     * {@snippet lang=c :
+     * uchar *BurstTable_0x0056
+     * }
+     */
+    public static void BurstTable_0x0056(MemorySegment struct, MemorySegment fieldValue) {
+        struct.set(BurstTable_0x0056$LAYOUT, BurstTable_0x0056$OFFSET, fieldValue);
+    }
+
+    private static final OfShort BurstTable_0x0056_ver$LAYOUT = (OfShort)$LAYOUT.select(groupElement("BurstTable_0x0056_ver"));
+
+    /**
+     * Layout for field:
+     * {@snippet lang=c :
+     * ushort BurstTable_0x0056_ver
+     * }
+     */
+    public static final OfShort BurstTable_0x0056_ver$layout() {
+        return BurstTable_0x0056_ver$LAYOUT;
+    }
+
+    private static final long BurstTable_0x0056_ver$OFFSET = $LAYOUT.byteOffset(groupElement("BurstTable_0x0056_ver"));
+
+    /**
+     * Offset for field:
+     * {@snippet lang=c :
+     * ushort BurstTable_0x0056_ver
+     * }
+     */
+    public static final long BurstTable_0x0056_ver$offset() {
+        return BurstTable_0x0056_ver$OFFSET;
+    }
+
+    /**
+     * Getter for field:
+     * {@snippet lang=c :
+     * ushort BurstTable_0x0056_ver
+     * }
+     */
+    public static short BurstTable_0x0056_ver(MemorySegment struct) {
+        return struct.get(BurstTable_0x0056_ver$LAYOUT, BurstTable_0x0056_ver$OFFSET);
+    }
+
+    /**
+     * Setter for field:
+     * {@snippet lang=c :
+     * ushort BurstTable_0x0056_ver
+     * }
+     */
+    public static void BurstTable_0x0056_ver(MemorySegment struct, short fieldValue) {
+        struct.set(BurstTable_0x0056_ver$LAYOUT, BurstTable_0x0056_ver$OFFSET, fieldValue);
+    }
+
+    private static final OfShort BurstTable_0x0056_gid$LAYOUT = (OfShort)$LAYOUT.select(groupElement("BurstTable_0x0056_gid"));
+
+    /**
+     * Layout for field:
+     * {@snippet lang=c :
+     * ushort BurstTable_0x0056_gid
+     * }
+     */
+    public static final OfShort BurstTable_0x0056_gid$layout() {
+        return BurstTable_0x0056_gid$LAYOUT;
+    }
+
+    private static final long BurstTable_0x0056_gid$OFFSET = $LAYOUT.byteOffset(groupElement("BurstTable_0x0056_gid"));
+
+    /**
+     * Offset for field:
+     * {@snippet lang=c :
+     * ushort BurstTable_0x0056_gid
+     * }
+     */
+    public static final long BurstTable_0x0056_gid$offset() {
+        return BurstTable_0x0056_gid$OFFSET;
+    }
+
+    /**
+     * Getter for field:
+     * {@snippet lang=c :
+     * ushort BurstTable_0x0056_gid
+     * }
+     */
+    public static short BurstTable_0x0056_gid(MemorySegment struct) {
+        return struct.get(BurstTable_0x0056_gid$LAYOUT, BurstTable_0x0056_gid$OFFSET);
+    }
+
+    /**
+     * Setter for field:
+     * {@snippet lang=c :
+     * ushort BurstTable_0x0056_gid
+     * }
+     */
+    public static void BurstTable_0x0056_gid(MemorySegment struct, short fieldValue) {
+        struct.set(BurstTable_0x0056_gid$LAYOUT, BurstTable_0x0056_gid$OFFSET, fieldValue);
+    }
+
+    private static final OfByte BurstTable_0x0056_fnum$LAYOUT = (OfByte)$LAYOUT.select(groupElement("BurstTable_0x0056_fnum"));
+
+    /**
+     * Layout for field:
+     * {@snippet lang=c :
+     * uchar BurstTable_0x0056_fnum
+     * }
+     */
+    public static final OfByte BurstTable_0x0056_fnum$layout() {
+        return BurstTable_0x0056_fnum$LAYOUT;
+    }
+
+    private static final long BurstTable_0x0056_fnum$OFFSET = $LAYOUT.byteOffset(groupElement("BurstTable_0x0056_fnum"));
+
+    /**
+     * Offset for field:
+     * {@snippet lang=c :
+     * uchar BurstTable_0x0056_fnum
+     * }
+     */
+    public static final long BurstTable_0x0056_fnum$offset() {
+        return BurstTable_0x0056_fnum$OFFSET;
+    }
+
+    /**
+     * Getter for field:
+     * {@snippet lang=c :
+     * uchar BurstTable_0x0056_fnum
+     * }
+     */
+    public static byte BurstTable_0x0056_fnum(MemorySegment struct) {
+        return struct.get(BurstTable_0x0056_fnum$LAYOUT, BurstTable_0x0056_fnum$OFFSET);
+    }
+
+    /**
+     * Setter for field:
+     * {@snippet lang=c :
+     * uchar BurstTable_0x0056_fnum
+     * }
+     */
+    public static void BurstTable_0x0056_fnum(MemorySegment struct, byte fieldValue) {
+        struct.set(BurstTable_0x0056_fnum$LAYOUT, BurstTable_0x0056_fnum$OFFSET, fieldValue);
+    }
+
     private static final OfShort MakernotesFlip$LAYOUT = (OfShort)$LAYOUT.select(groupElement("MakernotesFlip"));
 
     /**
@@ -2494,7 +3009,7 @@ public class libraw_nikon_makernotes_t {
         return MakernotesFlip$LAYOUT;
     }
 
-    private static final long MakernotesFlip$OFFSET = 192;
+    private static final long MakernotesFlip$OFFSET = $LAYOUT.byteOffset(groupElement("MakernotesFlip"));
 
     /**
      * Offset for field:
@@ -2538,7 +3053,7 @@ public class libraw_nikon_makernotes_t {
         return RollAngle$LAYOUT;
     }
 
-    private static final long RollAngle$OFFSET = 200;
+    private static final long RollAngle$OFFSET = $LAYOUT.byteOffset(groupElement("RollAngle"));
 
     /**
      * Offset for field:
@@ -2582,7 +3097,7 @@ public class libraw_nikon_makernotes_t {
         return PitchAngle$LAYOUT;
     }
 
-    private static final long PitchAngle$OFFSET = 208;
+    private static final long PitchAngle$OFFSET = $LAYOUT.byteOffset(groupElement("PitchAngle"));
 
     /**
      * Offset for field:
@@ -2626,7 +3141,7 @@ public class libraw_nikon_makernotes_t {
         return YawAngle$LAYOUT;
     }
 
-    private static final long YawAngle$OFFSET = 216;
+    private static final long YawAngle$OFFSET = $LAYOUT.byteOffset(groupElement("YawAngle"));
 
     /**
      * Offset for field:

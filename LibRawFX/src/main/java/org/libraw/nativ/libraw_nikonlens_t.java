@@ -35,7 +35,7 @@ public class libraw_nikonlens_t {
         libraw_h.C_CHAR.withName("LensFStops"),
         libraw_h.C_CHAR.withName("MCUVersion"),
         libraw_h.C_CHAR.withName("LensType")
-    ).withName("$anon$1007:11");
+    ).withName("$anon$1050:11");
 
     /**
      * The layout of this struct
@@ -56,7 +56,7 @@ public class libraw_nikonlens_t {
         return EffectiveMaxAp$LAYOUT;
     }
 
-    private static final long EffectiveMaxAp$OFFSET = 0;
+    private static final long EffectiveMaxAp$OFFSET = $LAYOUT.byteOffset(groupElement("EffectiveMaxAp"));
 
     /**
      * Offset for field:
@@ -100,7 +100,7 @@ public class libraw_nikonlens_t {
         return LensIDNumber$LAYOUT;
     }
 
-    private static final long LensIDNumber$OFFSET = 4;
+    private static final long LensIDNumber$OFFSET = $LAYOUT.byteOffset(groupElement("LensIDNumber"));
 
     /**
      * Offset for field:
@@ -144,7 +144,7 @@ public class libraw_nikonlens_t {
         return LensFStops$LAYOUT;
     }
 
-    private static final long LensFStops$OFFSET = 5;
+    private static final long LensFStops$OFFSET = $LAYOUT.byteOffset(groupElement("LensFStops"));
 
     /**
      * Offset for field:
@@ -188,7 +188,7 @@ public class libraw_nikonlens_t {
         return MCUVersion$LAYOUT;
     }
 
-    private static final long MCUVersion$OFFSET = 6;
+    private static final long MCUVersion$OFFSET = $LAYOUT.byteOffset(groupElement("MCUVersion"));
 
     /**
      * Offset for field:
@@ -232,7 +232,7 @@ public class libraw_nikonlens_t {
         return LensType$LAYOUT;
     }
 
-    private static final long LensType$OFFSET = 7;
+    private static final long LensType$OFFSET = $LAYOUT.byteOffset(groupElement("LensType"));
 
     /**
      * Offset for field:

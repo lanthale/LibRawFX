@@ -28,6 +28,7 @@ import static java.lang.foreign.MemoryLayout.PathElement.*;
  *     float asshotneutral[4];
  *     float baseline_exposure;
  *     float LinearResponseLimit;
+ *     libraw_dng_rawopcode_t rawopcodes[3];
  * }
  * }
  */
@@ -50,8 +51,9 @@ public class libraw_dng_levels_t {
         MemoryLayout.sequenceLayout(4, libraw_h.C_FLOAT).withName("analogbalance"),
         MemoryLayout.sequenceLayout(4, libraw_h.C_FLOAT).withName("asshotneutral"),
         libraw_h.C_FLOAT.withName("baseline_exposure"),
-        libraw_h.C_FLOAT.withName("LinearResponseLimit")
-    ).withName("$anon$238:11");
+        libraw_h.C_FLOAT.withName("LinearResponseLimit"),
+        MemoryLayout.sequenceLayout(3, libraw_dng_rawopcode_t.layout()).withName("rawopcodes")
+    ).withName("$anon$254:11");
 
     /**
      * The layout of this struct
@@ -72,7 +74,7 @@ public class libraw_dng_levels_t {
         return parsedfields$LAYOUT;
     }
 
-    private static final long parsedfields$OFFSET = 0;
+    private static final long parsedfields$OFFSET = $LAYOUT.byteOffset(groupElement("parsedfields"));
 
     /**
      * Offset for field:
@@ -116,7 +118,7 @@ public class libraw_dng_levels_t {
         return dng_cblack$LAYOUT;
     }
 
-    private static final long dng_cblack$OFFSET = 4;
+    private static final long dng_cblack$OFFSET = $LAYOUT.byteOffset(groupElement("dng_cblack"));
 
     /**
      * Offset for field:
@@ -168,7 +170,7 @@ public class libraw_dng_levels_t {
      * }
      */
     public static int dng_cblack(MemorySegment struct, long index0) {
-        return (int)dng_cblack$ELEM_HANDLE.get(struct, 0L, index0);
+        return (int)dng_cblack$ELEM_HANDLE.get(struct, dng_cblack$OFFSET, index0);
     }
 
     /**
@@ -178,7 +180,7 @@ public class libraw_dng_levels_t {
      * }
      */
     public static void dng_cblack(MemorySegment struct, long index0, int fieldValue) {
-        dng_cblack$ELEM_HANDLE.set(struct, 0L, index0, fieldValue);
+        dng_cblack$ELEM_HANDLE.set(struct, dng_cblack$OFFSET, index0, fieldValue);
     }
 
     private static final OfInt dng_black$LAYOUT = (OfInt)$LAYOUT.select(groupElement("dng_black"));
@@ -193,7 +195,7 @@ public class libraw_dng_levels_t {
         return dng_black$LAYOUT;
     }
 
-    private static final long dng_black$OFFSET = 16420;
+    private static final long dng_black$OFFSET = $LAYOUT.byteOffset(groupElement("dng_black"));
 
     /**
      * Offset for field:
@@ -237,7 +239,7 @@ public class libraw_dng_levels_t {
         return dng_fcblack$LAYOUT;
     }
 
-    private static final long dng_fcblack$OFFSET = 16424;
+    private static final long dng_fcblack$OFFSET = $LAYOUT.byteOffset(groupElement("dng_fcblack"));
 
     /**
      * Offset for field:
@@ -289,7 +291,7 @@ public class libraw_dng_levels_t {
      * }
      */
     public static float dng_fcblack(MemorySegment struct, long index0) {
-        return (float)dng_fcblack$ELEM_HANDLE.get(struct, 0L, index0);
+        return (float)dng_fcblack$ELEM_HANDLE.get(struct, dng_fcblack$OFFSET, index0);
     }
 
     /**
@@ -299,7 +301,7 @@ public class libraw_dng_levels_t {
      * }
      */
     public static void dng_fcblack(MemorySegment struct, long index0, float fieldValue) {
-        dng_fcblack$ELEM_HANDLE.set(struct, 0L, index0, fieldValue);
+        dng_fcblack$ELEM_HANDLE.set(struct, dng_fcblack$OFFSET, index0, fieldValue);
     }
 
     private static final OfFloat dng_fblack$LAYOUT = (OfFloat)$LAYOUT.select(groupElement("dng_fblack"));
@@ -314,7 +316,7 @@ public class libraw_dng_levels_t {
         return dng_fblack$LAYOUT;
     }
 
-    private static final long dng_fblack$OFFSET = 32840;
+    private static final long dng_fblack$OFFSET = $LAYOUT.byteOffset(groupElement("dng_fblack"));
 
     /**
      * Offset for field:
@@ -358,7 +360,7 @@ public class libraw_dng_levels_t {
         return dng_whitelevel$LAYOUT;
     }
 
-    private static final long dng_whitelevel$OFFSET = 32844;
+    private static final long dng_whitelevel$OFFSET = $LAYOUT.byteOffset(groupElement("dng_whitelevel"));
 
     /**
      * Offset for field:
@@ -410,7 +412,7 @@ public class libraw_dng_levels_t {
      * }
      */
     public static int dng_whitelevel(MemorySegment struct, long index0) {
-        return (int)dng_whitelevel$ELEM_HANDLE.get(struct, 0L, index0);
+        return (int)dng_whitelevel$ELEM_HANDLE.get(struct, dng_whitelevel$OFFSET, index0);
     }
 
     /**
@@ -420,7 +422,7 @@ public class libraw_dng_levels_t {
      * }
      */
     public static void dng_whitelevel(MemorySegment struct, long index0, int fieldValue) {
-        dng_whitelevel$ELEM_HANDLE.set(struct, 0L, index0, fieldValue);
+        dng_whitelevel$ELEM_HANDLE.set(struct, dng_whitelevel$OFFSET, index0, fieldValue);
     }
 
     private static final SequenceLayout default_crop$LAYOUT = (SequenceLayout)$LAYOUT.select(groupElement("default_crop"));
@@ -435,7 +437,7 @@ public class libraw_dng_levels_t {
         return default_crop$LAYOUT;
     }
 
-    private static final long default_crop$OFFSET = 32860;
+    private static final long default_crop$OFFSET = $LAYOUT.byteOffset(groupElement("default_crop"));
 
     /**
      * Offset for field:
@@ -487,7 +489,7 @@ public class libraw_dng_levels_t {
      * }
      */
     public static short default_crop(MemorySegment struct, long index0) {
-        return (short)default_crop$ELEM_HANDLE.get(struct, 0L, index0);
+        return (short)default_crop$ELEM_HANDLE.get(struct, default_crop$OFFSET, index0);
     }
 
     /**
@@ -497,7 +499,7 @@ public class libraw_dng_levels_t {
      * }
      */
     public static void default_crop(MemorySegment struct, long index0, short fieldValue) {
-        default_crop$ELEM_HANDLE.set(struct, 0L, index0, fieldValue);
+        default_crop$ELEM_HANDLE.set(struct, default_crop$OFFSET, index0, fieldValue);
     }
 
     private static final SequenceLayout user_crop$LAYOUT = (SequenceLayout)$LAYOUT.select(groupElement("user_crop"));
@@ -512,7 +514,7 @@ public class libraw_dng_levels_t {
         return user_crop$LAYOUT;
     }
 
-    private static final long user_crop$OFFSET = 32868;
+    private static final long user_crop$OFFSET = $LAYOUT.byteOffset(groupElement("user_crop"));
 
     /**
      * Offset for field:
@@ -564,7 +566,7 @@ public class libraw_dng_levels_t {
      * }
      */
     public static float user_crop(MemorySegment struct, long index0) {
-        return (float)user_crop$ELEM_HANDLE.get(struct, 0L, index0);
+        return (float)user_crop$ELEM_HANDLE.get(struct, user_crop$OFFSET, index0);
     }
 
     /**
@@ -574,7 +576,7 @@ public class libraw_dng_levels_t {
      * }
      */
     public static void user_crop(MemorySegment struct, long index0, float fieldValue) {
-        user_crop$ELEM_HANDLE.set(struct, 0L, index0, fieldValue);
+        user_crop$ELEM_HANDLE.set(struct, user_crop$OFFSET, index0, fieldValue);
     }
 
     private static final OfInt preview_colorspace$LAYOUT = (OfInt)$LAYOUT.select(groupElement("preview_colorspace"));
@@ -589,7 +591,7 @@ public class libraw_dng_levels_t {
         return preview_colorspace$LAYOUT;
     }
 
-    private static final long preview_colorspace$OFFSET = 32884;
+    private static final long preview_colorspace$OFFSET = $LAYOUT.byteOffset(groupElement("preview_colorspace"));
 
     /**
      * Offset for field:
@@ -633,7 +635,7 @@ public class libraw_dng_levels_t {
         return analogbalance$LAYOUT;
     }
 
-    private static final long analogbalance$OFFSET = 32888;
+    private static final long analogbalance$OFFSET = $LAYOUT.byteOffset(groupElement("analogbalance"));
 
     /**
      * Offset for field:
@@ -685,7 +687,7 @@ public class libraw_dng_levels_t {
      * }
      */
     public static float analogbalance(MemorySegment struct, long index0) {
-        return (float)analogbalance$ELEM_HANDLE.get(struct, 0L, index0);
+        return (float)analogbalance$ELEM_HANDLE.get(struct, analogbalance$OFFSET, index0);
     }
 
     /**
@@ -695,7 +697,7 @@ public class libraw_dng_levels_t {
      * }
      */
     public static void analogbalance(MemorySegment struct, long index0, float fieldValue) {
-        analogbalance$ELEM_HANDLE.set(struct, 0L, index0, fieldValue);
+        analogbalance$ELEM_HANDLE.set(struct, analogbalance$OFFSET, index0, fieldValue);
     }
 
     private static final SequenceLayout asshotneutral$LAYOUT = (SequenceLayout)$LAYOUT.select(groupElement("asshotneutral"));
@@ -710,7 +712,7 @@ public class libraw_dng_levels_t {
         return asshotneutral$LAYOUT;
     }
 
-    private static final long asshotneutral$OFFSET = 32904;
+    private static final long asshotneutral$OFFSET = $LAYOUT.byteOffset(groupElement("asshotneutral"));
 
     /**
      * Offset for field:
@@ -762,7 +764,7 @@ public class libraw_dng_levels_t {
      * }
      */
     public static float asshotneutral(MemorySegment struct, long index0) {
-        return (float)asshotneutral$ELEM_HANDLE.get(struct, 0L, index0);
+        return (float)asshotneutral$ELEM_HANDLE.get(struct, asshotneutral$OFFSET, index0);
     }
 
     /**
@@ -772,7 +774,7 @@ public class libraw_dng_levels_t {
      * }
      */
     public static void asshotneutral(MemorySegment struct, long index0, float fieldValue) {
-        asshotneutral$ELEM_HANDLE.set(struct, 0L, index0, fieldValue);
+        asshotneutral$ELEM_HANDLE.set(struct, asshotneutral$OFFSET, index0, fieldValue);
     }
 
     private static final OfFloat baseline_exposure$LAYOUT = (OfFloat)$LAYOUT.select(groupElement("baseline_exposure"));
@@ -787,7 +789,7 @@ public class libraw_dng_levels_t {
         return baseline_exposure$LAYOUT;
     }
 
-    private static final long baseline_exposure$OFFSET = 32920;
+    private static final long baseline_exposure$OFFSET = $LAYOUT.byteOffset(groupElement("baseline_exposure"));
 
     /**
      * Offset for field:
@@ -831,7 +833,7 @@ public class libraw_dng_levels_t {
         return LinearResponseLimit$LAYOUT;
     }
 
-    private static final long LinearResponseLimit$OFFSET = 32924;
+    private static final long LinearResponseLimit$OFFSET = $LAYOUT.byteOffset(groupElement("LinearResponseLimit"));
 
     /**
      * Offset for field:
@@ -861,6 +863,89 @@ public class libraw_dng_levels_t {
      */
     public static void LinearResponseLimit(MemorySegment struct, float fieldValue) {
         struct.set(LinearResponseLimit$LAYOUT, LinearResponseLimit$OFFSET, fieldValue);
+    }
+
+    private static final SequenceLayout rawopcodes$LAYOUT = (SequenceLayout)$LAYOUT.select(groupElement("rawopcodes"));
+
+    /**
+     * Layout for field:
+     * {@snippet lang=c :
+     * libraw_dng_rawopcode_t rawopcodes[3]
+     * }
+     */
+    public static final SequenceLayout rawopcodes$layout() {
+        return rawopcodes$LAYOUT;
+    }
+
+    private static final long rawopcodes$OFFSET = $LAYOUT.byteOffset(groupElement("rawopcodes"));
+
+    /**
+     * Offset for field:
+     * {@snippet lang=c :
+     * libraw_dng_rawopcode_t rawopcodes[3]
+     * }
+     */
+    public static final long rawopcodes$offset() {
+        return rawopcodes$OFFSET;
+    }
+
+    /**
+     * Getter for field:
+     * {@snippet lang=c :
+     * libraw_dng_rawopcode_t rawopcodes[3]
+     * }
+     */
+    public static MemorySegment rawopcodes(MemorySegment struct) {
+        return struct.asSlice(rawopcodes$OFFSET, rawopcodes$LAYOUT.byteSize());
+    }
+
+    /**
+     * Setter for field:
+     * {@snippet lang=c :
+     * libraw_dng_rawopcode_t rawopcodes[3]
+     * }
+     */
+    public static void rawopcodes(MemorySegment struct, MemorySegment fieldValue) {
+        MemorySegment.copy(fieldValue, 0L, struct, rawopcodes$OFFSET, rawopcodes$LAYOUT.byteSize());
+    }
+
+    private static long[] rawopcodes$DIMS = { 3 };
+
+    /**
+     * Dimensions for array field:
+     * {@snippet lang=c :
+     * libraw_dng_rawopcode_t rawopcodes[3]
+     * }
+     */
+    public static long[] rawopcodes$dimensions() {
+        return rawopcodes$DIMS;
+    }
+    private static final MethodHandle rawopcodes$ELEM_HANDLE = rawopcodes$LAYOUT.sliceHandle(sequenceElement());
+
+    /**
+     * Indexed getter for field:
+     * {@snippet lang=c :
+     * libraw_dng_rawopcode_t rawopcodes[3]
+     * }
+     */
+    public static MemorySegment rawopcodes(MemorySegment struct, long index0) {
+        try {
+            return (MemorySegment)rawopcodes$ELEM_HANDLE.invokeExact(struct, rawopcodes$OFFSET, index0);
+        } catch (Error | RuntimeException ex) {
+            throw ex;
+        } catch (Throwable ex$) {
+            throw new AssertionError("should not reach here", ex$);
+        }
+    }
+
+    /**
+     * Indexed setter for field:
+     * {@snippet lang=c :
+     * libraw_dng_rawopcode_t rawopcodes[3]
+     * }
+     */
+    public static void rawopcodes(MemorySegment struct, long index0, MemorySegment fieldValue) {
+        MemorySegment.copy(fieldValue, 0L, rawopcodes(struct, index0), 0L, libraw_dng_rawopcode_t.layout().byteSize());
     }
 
     /**

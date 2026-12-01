@@ -20,7 +20,9 @@ import static java.lang.foreign.MemoryLayout.PathElement.*;
  *     progress_callback progress_cb;
  *     void *progresscb_data;
  *     exif_parser_callback exif_cb;
+ *     exif_parser_callback makernotes_cb;
  *     void *exifparser_data;
+ *     void *makernotesparser_data;
  *     pre_identify_callback pre_identify_cb;
  *     post_identify_callback post_identify_cb;
  *     process_step_callback pre_subtractblack_cb;
@@ -47,7 +49,9 @@ public class libraw_callbacks_t {
         libraw_h.C_POINTER.withName("progress_cb"),
         libraw_h.C_POINTER.withName("progresscb_data"),
         libraw_h.C_POINTER.withName("exif_cb"),
+        libraw_h.C_POINTER.withName("makernotes_cb"),
         libraw_h.C_POINTER.withName("exifparser_data"),
+        libraw_h.C_POINTER.withName("makernotesparser_data"),
         libraw_h.C_POINTER.withName("pre_identify_cb"),
         libraw_h.C_POINTER.withName("post_identify_cb"),
         libraw_h.C_POINTER.withName("pre_subtractblack_cb"),
@@ -59,7 +63,7 @@ public class libraw_callbacks_t {
         libraw_h.C_POINTER.withName("post_interpolate_cb"),
         libraw_h.C_POINTER.withName("pre_converttorgb_cb"),
         libraw_h.C_POINTER.withName("post_converttorgb_cb")
-    ).withName("$anon$152:11");
+    ).withName("$anon$162:11");
 
     /**
      * The layout of this struct
@@ -80,7 +84,7 @@ public class libraw_callbacks_t {
         return data_cb$LAYOUT;
     }
 
-    private static final long data_cb$OFFSET = 0;
+    private static final long data_cb$OFFSET = $LAYOUT.byteOffset(groupElement("data_cb"));
 
     /**
      * Offset for field:
@@ -124,7 +128,7 @@ public class libraw_callbacks_t {
         return datacb_data$LAYOUT;
     }
 
-    private static final long datacb_data$OFFSET = 8;
+    private static final long datacb_data$OFFSET = $LAYOUT.byteOffset(groupElement("datacb_data"));
 
     /**
      * Offset for field:
@@ -168,7 +172,7 @@ public class libraw_callbacks_t {
         return progress_cb$LAYOUT;
     }
 
-    private static final long progress_cb$OFFSET = 16;
+    private static final long progress_cb$OFFSET = $LAYOUT.byteOffset(groupElement("progress_cb"));
 
     /**
      * Offset for field:
@@ -212,7 +216,7 @@ public class libraw_callbacks_t {
         return progresscb_data$LAYOUT;
     }
 
-    private static final long progresscb_data$OFFSET = 24;
+    private static final long progresscb_data$OFFSET = $LAYOUT.byteOffset(groupElement("progresscb_data"));
 
     /**
      * Offset for field:
@@ -256,7 +260,7 @@ public class libraw_callbacks_t {
         return exif_cb$LAYOUT;
     }
 
-    private static final long exif_cb$OFFSET = 32;
+    private static final long exif_cb$OFFSET = $LAYOUT.byteOffset(groupElement("exif_cb"));
 
     /**
      * Offset for field:
@@ -288,6 +292,50 @@ public class libraw_callbacks_t {
         struct.set(exif_cb$LAYOUT, exif_cb$OFFSET, fieldValue);
     }
 
+    private static final AddressLayout makernotes_cb$LAYOUT = (AddressLayout)$LAYOUT.select(groupElement("makernotes_cb"));
+
+    /**
+     * Layout for field:
+     * {@snippet lang=c :
+     * exif_parser_callback makernotes_cb
+     * }
+     */
+    public static final AddressLayout makernotes_cb$layout() {
+        return makernotes_cb$LAYOUT;
+    }
+
+    private static final long makernotes_cb$OFFSET = $LAYOUT.byteOffset(groupElement("makernotes_cb"));
+
+    /**
+     * Offset for field:
+     * {@snippet lang=c :
+     * exif_parser_callback makernotes_cb
+     * }
+     */
+    public static final long makernotes_cb$offset() {
+        return makernotes_cb$OFFSET;
+    }
+
+    /**
+     * Getter for field:
+     * {@snippet lang=c :
+     * exif_parser_callback makernotes_cb
+     * }
+     */
+    public static MemorySegment makernotes_cb(MemorySegment struct) {
+        return struct.get(makernotes_cb$LAYOUT, makernotes_cb$OFFSET);
+    }
+
+    /**
+     * Setter for field:
+     * {@snippet lang=c :
+     * exif_parser_callback makernotes_cb
+     * }
+     */
+    public static void makernotes_cb(MemorySegment struct, MemorySegment fieldValue) {
+        struct.set(makernotes_cb$LAYOUT, makernotes_cb$OFFSET, fieldValue);
+    }
+
     private static final AddressLayout exifparser_data$LAYOUT = (AddressLayout)$LAYOUT.select(groupElement("exifparser_data"));
 
     /**
@@ -300,7 +348,7 @@ public class libraw_callbacks_t {
         return exifparser_data$LAYOUT;
     }
 
-    private static final long exifparser_data$OFFSET = 40;
+    private static final long exifparser_data$OFFSET = $LAYOUT.byteOffset(groupElement("exifparser_data"));
 
     /**
      * Offset for field:
@@ -332,6 +380,50 @@ public class libraw_callbacks_t {
         struct.set(exifparser_data$LAYOUT, exifparser_data$OFFSET, fieldValue);
     }
 
+    private static final AddressLayout makernotesparser_data$LAYOUT = (AddressLayout)$LAYOUT.select(groupElement("makernotesparser_data"));
+
+    /**
+     * Layout for field:
+     * {@snippet lang=c :
+     * void *makernotesparser_data
+     * }
+     */
+    public static final AddressLayout makernotesparser_data$layout() {
+        return makernotesparser_data$LAYOUT;
+    }
+
+    private static final long makernotesparser_data$OFFSET = $LAYOUT.byteOffset(groupElement("makernotesparser_data"));
+
+    /**
+     * Offset for field:
+     * {@snippet lang=c :
+     * void *makernotesparser_data
+     * }
+     */
+    public static final long makernotesparser_data$offset() {
+        return makernotesparser_data$OFFSET;
+    }
+
+    /**
+     * Getter for field:
+     * {@snippet lang=c :
+     * void *makernotesparser_data
+     * }
+     */
+    public static MemorySegment makernotesparser_data(MemorySegment struct) {
+        return struct.get(makernotesparser_data$LAYOUT, makernotesparser_data$OFFSET);
+    }
+
+    /**
+     * Setter for field:
+     * {@snippet lang=c :
+     * void *makernotesparser_data
+     * }
+     */
+    public static void makernotesparser_data(MemorySegment struct, MemorySegment fieldValue) {
+        struct.set(makernotesparser_data$LAYOUT, makernotesparser_data$OFFSET, fieldValue);
+    }
+
     private static final AddressLayout pre_identify_cb$LAYOUT = (AddressLayout)$LAYOUT.select(groupElement("pre_identify_cb"));
 
     /**
@@ -344,7 +436,7 @@ public class libraw_callbacks_t {
         return pre_identify_cb$LAYOUT;
     }
 
-    private static final long pre_identify_cb$OFFSET = 48;
+    private static final long pre_identify_cb$OFFSET = $LAYOUT.byteOffset(groupElement("pre_identify_cb"));
 
     /**
      * Offset for field:
@@ -388,7 +480,7 @@ public class libraw_callbacks_t {
         return post_identify_cb$LAYOUT;
     }
 
-    private static final long post_identify_cb$OFFSET = 56;
+    private static final long post_identify_cb$OFFSET = $LAYOUT.byteOffset(groupElement("post_identify_cb"));
 
     /**
      * Offset for field:
@@ -432,7 +524,7 @@ public class libraw_callbacks_t {
         return pre_subtractblack_cb$LAYOUT;
     }
 
-    private static final long pre_subtractblack_cb$OFFSET = 64;
+    private static final long pre_subtractblack_cb$OFFSET = $LAYOUT.byteOffset(groupElement("pre_subtractblack_cb"));
 
     /**
      * Offset for field:
@@ -476,7 +568,7 @@ public class libraw_callbacks_t {
         return pre_scalecolors_cb$LAYOUT;
     }
 
-    private static final long pre_scalecolors_cb$OFFSET = 72;
+    private static final long pre_scalecolors_cb$OFFSET = $LAYOUT.byteOffset(groupElement("pre_scalecolors_cb"));
 
     /**
      * Offset for field:
@@ -520,7 +612,7 @@ public class libraw_callbacks_t {
         return pre_preinterpolate_cb$LAYOUT;
     }
 
-    private static final long pre_preinterpolate_cb$OFFSET = 80;
+    private static final long pre_preinterpolate_cb$OFFSET = $LAYOUT.byteOffset(groupElement("pre_preinterpolate_cb"));
 
     /**
      * Offset for field:
@@ -564,7 +656,7 @@ public class libraw_callbacks_t {
         return pre_interpolate_cb$LAYOUT;
     }
 
-    private static final long pre_interpolate_cb$OFFSET = 88;
+    private static final long pre_interpolate_cb$OFFSET = $LAYOUT.byteOffset(groupElement("pre_interpolate_cb"));
 
     /**
      * Offset for field:
@@ -608,7 +700,7 @@ public class libraw_callbacks_t {
         return interpolate_bayer_cb$LAYOUT;
     }
 
-    private static final long interpolate_bayer_cb$OFFSET = 96;
+    private static final long interpolate_bayer_cb$OFFSET = $LAYOUT.byteOffset(groupElement("interpolate_bayer_cb"));
 
     /**
      * Offset for field:
@@ -652,7 +744,7 @@ public class libraw_callbacks_t {
         return interpolate_xtrans_cb$LAYOUT;
     }
 
-    private static final long interpolate_xtrans_cb$OFFSET = 104;
+    private static final long interpolate_xtrans_cb$OFFSET = $LAYOUT.byteOffset(groupElement("interpolate_xtrans_cb"));
 
     /**
      * Offset for field:
@@ -696,7 +788,7 @@ public class libraw_callbacks_t {
         return post_interpolate_cb$LAYOUT;
     }
 
-    private static final long post_interpolate_cb$OFFSET = 112;
+    private static final long post_interpolate_cb$OFFSET = $LAYOUT.byteOffset(groupElement("post_interpolate_cb"));
 
     /**
      * Offset for field:
@@ -740,7 +832,7 @@ public class libraw_callbacks_t {
         return pre_converttorgb_cb$LAYOUT;
     }
 
-    private static final long pre_converttorgb_cb$OFFSET = 120;
+    private static final long pre_converttorgb_cb$OFFSET = $LAYOUT.byteOffset(groupElement("pre_converttorgb_cb"));
 
     /**
      * Offset for field:
@@ -784,7 +876,7 @@ public class libraw_callbacks_t {
         return post_converttorgb_cb$LAYOUT;
     }
 
-    private static final long post_converttorgb_cb$OFFSET = 128;
+    private static final long post_converttorgb_cb$OFFSET = $LAYOUT.byteOffset(groupElement("post_converttorgb_cb"));
 
     /**
      * Offset for field:

@@ -33,7 +33,7 @@ public class libraw_dnglens_t {
         libraw_h.C_FLOAT.withName("MaxFocal"),
         libraw_h.C_FLOAT.withName("MaxAp4MinFocal"),
         libraw_h.C_FLOAT.withName("MaxAp4MaxFocal")
-    ).withName("$anon$1013:11");
+    ).withName("$anon$1056:11");
 
     /**
      * The layout of this struct
@@ -54,7 +54,7 @@ public class libraw_dnglens_t {
         return MinFocal$LAYOUT;
     }
 
-    private static final long MinFocal$OFFSET = 0;
+    private static final long MinFocal$OFFSET = $LAYOUT.byteOffset(groupElement("MinFocal"));
 
     /**
      * Offset for field:
@@ -98,7 +98,7 @@ public class libraw_dnglens_t {
         return MaxFocal$LAYOUT;
     }
 
-    private static final long MaxFocal$OFFSET = 4;
+    private static final long MaxFocal$OFFSET = $LAYOUT.byteOffset(groupElement("MaxFocal"));
 
     /**
      * Offset for field:
@@ -142,7 +142,7 @@ public class libraw_dnglens_t {
         return MaxAp4MinFocal$LAYOUT;
     }
 
-    private static final long MaxAp4MinFocal$OFFSET = 8;
+    private static final long MaxAp4MinFocal$OFFSET = $LAYOUT.byteOffset(groupElement("MaxAp4MinFocal"));
 
     /**
      * Offset for field:
@@ -186,7 +186,7 @@ public class libraw_dnglens_t {
         return MaxAp4MaxFocal$LAYOUT;
     }
 
-    private static final long MaxAp4MaxFocal$OFFSET = 12;
+    private static final long MaxAp4MaxFocal$OFFSET = $LAYOUT.byteOffset(groupElement("MaxAp4MaxFocal"));
 
     /**
      * Offset for field:

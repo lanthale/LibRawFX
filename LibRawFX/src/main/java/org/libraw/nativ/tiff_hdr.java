@@ -90,7 +90,7 @@ public class tiff_hdr {
         return t_order$LAYOUT;
     }
 
-    private static final long t_order$OFFSET = 0;
+    private static final long t_order$OFFSET = $LAYOUT.byteOffset(groupElement("t_order"));
 
     /**
      * Offset for field:
@@ -134,7 +134,7 @@ public class tiff_hdr {
         return magic$LAYOUT;
     }
 
-    private static final long magic$OFFSET = 2;
+    private static final long magic$OFFSET = $LAYOUT.byteOffset(groupElement("magic"));
 
     /**
      * Offset for field:
@@ -178,7 +178,7 @@ public class tiff_hdr {
         return ifd$LAYOUT;
     }
 
-    private static final long ifd$OFFSET = 4;
+    private static final long ifd$OFFSET = $LAYOUT.byteOffset(groupElement("ifd"));
 
     /**
      * Offset for field:
@@ -222,7 +222,7 @@ public class tiff_hdr {
         return pad$LAYOUT;
     }
 
-    private static final long pad$OFFSET = 8;
+    private static final long pad$OFFSET = $LAYOUT.byteOffset(groupElement("pad"));
 
     /**
      * Offset for field:
@@ -266,7 +266,7 @@ public class tiff_hdr {
         return ntag$LAYOUT;
     }
 
-    private static final long ntag$OFFSET = 10;
+    private static final long ntag$OFFSET = $LAYOUT.byteOffset(groupElement("ntag"));
 
     /**
      * Offset for field:
@@ -310,7 +310,7 @@ public class tiff_hdr {
         return tag$LAYOUT;
     }
 
-    private static final long tag$OFFSET = 12;
+    private static final long tag$OFFSET = $LAYOUT.byteOffset(groupElement("tag"));
 
     /**
      * Offset for field:
@@ -363,7 +363,9 @@ public class tiff_hdr {
      */
     public static MemorySegment tag(MemorySegment struct, long index0) {
         try {
-            return (MemorySegment)tag$ELEM_HANDLE.invokeExact(struct, 0L, index0);
+            return (MemorySegment)tag$ELEM_HANDLE.invokeExact(struct, tag$OFFSET, index0);
+        } catch (Error | RuntimeException ex) {
+            throw ex;
         } catch (Throwable ex$) {
             throw new AssertionError("should not reach here", ex$);
         }
@@ -391,7 +393,7 @@ public class tiff_hdr {
         return nextifd$LAYOUT;
     }
 
-    private static final long nextifd$OFFSET = 288;
+    private static final long nextifd$OFFSET = $LAYOUT.byteOffset(groupElement("nextifd"));
 
     /**
      * Offset for field:
@@ -435,7 +437,7 @@ public class tiff_hdr {
         return pad2$LAYOUT;
     }
 
-    private static final long pad2$OFFSET = 292;
+    private static final long pad2$OFFSET = $LAYOUT.byteOffset(groupElement("pad2"));
 
     /**
      * Offset for field:
@@ -479,7 +481,7 @@ public class tiff_hdr {
         return nexif$LAYOUT;
     }
 
-    private static final long nexif$OFFSET = 294;
+    private static final long nexif$OFFSET = $LAYOUT.byteOffset(groupElement("nexif"));
 
     /**
      * Offset for field:
@@ -523,7 +525,7 @@ public class tiff_hdr {
         return exif$LAYOUT;
     }
 
-    private static final long exif$OFFSET = 296;
+    private static final long exif$OFFSET = $LAYOUT.byteOffset(groupElement("exif"));
 
     /**
      * Offset for field:
@@ -576,7 +578,9 @@ public class tiff_hdr {
      */
     public static MemorySegment exif(MemorySegment struct, long index0) {
         try {
-            return (MemorySegment)exif$ELEM_HANDLE.invokeExact(struct, 0L, index0);
+            return (MemorySegment)exif$ELEM_HANDLE.invokeExact(struct, exif$OFFSET, index0);
+        } catch (Error | RuntimeException ex) {
+            throw ex;
         } catch (Throwable ex$) {
             throw new AssertionError("should not reach here", ex$);
         }
@@ -604,7 +608,7 @@ public class tiff_hdr {
         return pad3$LAYOUT;
     }
 
-    private static final long pad3$OFFSET = 344;
+    private static final long pad3$OFFSET = $LAYOUT.byteOffset(groupElement("pad3"));
 
     /**
      * Offset for field:
@@ -648,7 +652,7 @@ public class tiff_hdr {
         return ngps$LAYOUT;
     }
 
-    private static final long ngps$OFFSET = 346;
+    private static final long ngps$OFFSET = $LAYOUT.byteOffset(groupElement("ngps"));
 
     /**
      * Offset for field:
@@ -692,7 +696,7 @@ public class tiff_hdr {
         return gpst$LAYOUT;
     }
 
-    private static final long gpst$OFFSET = 348;
+    private static final long gpst$OFFSET = $LAYOUT.byteOffset(groupElement("gpst"));
 
     /**
      * Offset for field:
@@ -745,7 +749,9 @@ public class tiff_hdr {
      */
     public static MemorySegment gpst(MemorySegment struct, long index0) {
         try {
-            return (MemorySegment)gpst$ELEM_HANDLE.invokeExact(struct, 0L, index0);
+            return (MemorySegment)gpst$ELEM_HANDLE.invokeExact(struct, gpst$OFFSET, index0);
+        } catch (Error | RuntimeException ex) {
+            throw ex;
         } catch (Throwable ex$) {
             throw new AssertionError("should not reach here", ex$);
         }
@@ -773,7 +779,7 @@ public class tiff_hdr {
         return bps$LAYOUT;
     }
 
-    private static final long bps$OFFSET = 468;
+    private static final long bps$OFFSET = $LAYOUT.byteOffset(groupElement("bps"));
 
     /**
      * Offset for field:
@@ -825,7 +831,7 @@ public class tiff_hdr {
      * }
      */
     public static short bps(MemorySegment struct, long index0) {
-        return (short)bps$ELEM_HANDLE.get(struct, 0L, index0);
+        return (short)bps$ELEM_HANDLE.get(struct, bps$OFFSET, index0);
     }
 
     /**
@@ -835,7 +841,7 @@ public class tiff_hdr {
      * }
      */
     public static void bps(MemorySegment struct, long index0, short fieldValue) {
-        bps$ELEM_HANDLE.set(struct, 0L, index0, fieldValue);
+        bps$ELEM_HANDLE.set(struct, bps$OFFSET, index0, fieldValue);
     }
 
     private static final SequenceLayout rat$LAYOUT = (SequenceLayout)$LAYOUT.select(groupElement("rat"));
@@ -850,7 +856,7 @@ public class tiff_hdr {
         return rat$LAYOUT;
     }
 
-    private static final long rat$OFFSET = 476;
+    private static final long rat$OFFSET = $LAYOUT.byteOffset(groupElement("rat"));
 
     /**
      * Offset for field:
@@ -902,7 +908,7 @@ public class tiff_hdr {
      * }
      */
     public static int rat(MemorySegment struct, long index0) {
-        return (int)rat$ELEM_HANDLE.get(struct, 0L, index0);
+        return (int)rat$ELEM_HANDLE.get(struct, rat$OFFSET, index0);
     }
 
     /**
@@ -912,7 +918,7 @@ public class tiff_hdr {
      * }
      */
     public static void rat(MemorySegment struct, long index0, int fieldValue) {
-        rat$ELEM_HANDLE.set(struct, 0L, index0, fieldValue);
+        rat$ELEM_HANDLE.set(struct, rat$OFFSET, index0, fieldValue);
     }
 
     private static final SequenceLayout gps$LAYOUT = (SequenceLayout)$LAYOUT.select(groupElement("gps"));
@@ -927,7 +933,7 @@ public class tiff_hdr {
         return gps$LAYOUT;
     }
 
-    private static final long gps$OFFSET = 516;
+    private static final long gps$OFFSET = $LAYOUT.byteOffset(groupElement("gps"));
 
     /**
      * Offset for field:
@@ -979,7 +985,7 @@ public class tiff_hdr {
      * }
      */
     public static int gps(MemorySegment struct, long index0) {
-        return (int)gps$ELEM_HANDLE.get(struct, 0L, index0);
+        return (int)gps$ELEM_HANDLE.get(struct, gps$OFFSET, index0);
     }
 
     /**
@@ -989,7 +995,7 @@ public class tiff_hdr {
      * }
      */
     public static void gps(MemorySegment struct, long index0, int fieldValue) {
-        gps$ELEM_HANDLE.set(struct, 0L, index0, fieldValue);
+        gps$ELEM_HANDLE.set(struct, gps$OFFSET, index0, fieldValue);
     }
 
     private static final SequenceLayout t_desc$LAYOUT = (SequenceLayout)$LAYOUT.select(groupElement("t_desc"));
@@ -1004,7 +1010,7 @@ public class tiff_hdr {
         return t_desc$LAYOUT;
     }
 
-    private static final long t_desc$OFFSET = 620;
+    private static final long t_desc$OFFSET = $LAYOUT.byteOffset(groupElement("t_desc"));
 
     /**
      * Offset for field:
@@ -1056,7 +1062,7 @@ public class tiff_hdr {
      * }
      */
     public static byte t_desc(MemorySegment struct, long index0) {
-        return (byte)t_desc$ELEM_HANDLE.get(struct, 0L, index0);
+        return (byte)t_desc$ELEM_HANDLE.get(struct, t_desc$OFFSET, index0);
     }
 
     /**
@@ -1066,7 +1072,7 @@ public class tiff_hdr {
      * }
      */
     public static void t_desc(MemorySegment struct, long index0, byte fieldValue) {
-        t_desc$ELEM_HANDLE.set(struct, 0L, index0, fieldValue);
+        t_desc$ELEM_HANDLE.set(struct, t_desc$OFFSET, index0, fieldValue);
     }
 
     private static final SequenceLayout t_make$LAYOUT = (SequenceLayout)$LAYOUT.select(groupElement("t_make"));
@@ -1081,7 +1087,7 @@ public class tiff_hdr {
         return t_make$LAYOUT;
     }
 
-    private static final long t_make$OFFSET = 1132;
+    private static final long t_make$OFFSET = $LAYOUT.byteOffset(groupElement("t_make"));
 
     /**
      * Offset for field:
@@ -1133,7 +1139,7 @@ public class tiff_hdr {
      * }
      */
     public static byte t_make(MemorySegment struct, long index0) {
-        return (byte)t_make$ELEM_HANDLE.get(struct, 0L, index0);
+        return (byte)t_make$ELEM_HANDLE.get(struct, t_make$OFFSET, index0);
     }
 
     /**
@@ -1143,7 +1149,7 @@ public class tiff_hdr {
      * }
      */
     public static void t_make(MemorySegment struct, long index0, byte fieldValue) {
-        t_make$ELEM_HANDLE.set(struct, 0L, index0, fieldValue);
+        t_make$ELEM_HANDLE.set(struct, t_make$OFFSET, index0, fieldValue);
     }
 
     private static final SequenceLayout t_model$LAYOUT = (SequenceLayout)$LAYOUT.select(groupElement("t_model"));
@@ -1158,7 +1164,7 @@ public class tiff_hdr {
         return t_model$LAYOUT;
     }
 
-    private static final long t_model$OFFSET = 1196;
+    private static final long t_model$OFFSET = $LAYOUT.byteOffset(groupElement("t_model"));
 
     /**
      * Offset for field:
@@ -1210,7 +1216,7 @@ public class tiff_hdr {
      * }
      */
     public static byte t_model(MemorySegment struct, long index0) {
-        return (byte)t_model$ELEM_HANDLE.get(struct, 0L, index0);
+        return (byte)t_model$ELEM_HANDLE.get(struct, t_model$OFFSET, index0);
     }
 
     /**
@@ -1220,7 +1226,7 @@ public class tiff_hdr {
      * }
      */
     public static void t_model(MemorySegment struct, long index0, byte fieldValue) {
-        t_model$ELEM_HANDLE.set(struct, 0L, index0, fieldValue);
+        t_model$ELEM_HANDLE.set(struct, t_model$OFFSET, index0, fieldValue);
     }
 
     private static final SequenceLayout soft$LAYOUT = (SequenceLayout)$LAYOUT.select(groupElement("soft"));
@@ -1235,7 +1241,7 @@ public class tiff_hdr {
         return soft$LAYOUT;
     }
 
-    private static final long soft$OFFSET = 1260;
+    private static final long soft$OFFSET = $LAYOUT.byteOffset(groupElement("soft"));
 
     /**
      * Offset for field:
@@ -1287,7 +1293,7 @@ public class tiff_hdr {
      * }
      */
     public static byte soft(MemorySegment struct, long index0) {
-        return (byte)soft$ELEM_HANDLE.get(struct, 0L, index0);
+        return (byte)soft$ELEM_HANDLE.get(struct, soft$OFFSET, index0);
     }
 
     /**
@@ -1297,7 +1303,7 @@ public class tiff_hdr {
      * }
      */
     public static void soft(MemorySegment struct, long index0, byte fieldValue) {
-        soft$ELEM_HANDLE.set(struct, 0L, index0, fieldValue);
+        soft$ELEM_HANDLE.set(struct, soft$OFFSET, index0, fieldValue);
     }
 
     private static final SequenceLayout date$LAYOUT = (SequenceLayout)$LAYOUT.select(groupElement("date"));
@@ -1312,7 +1318,7 @@ public class tiff_hdr {
         return date$LAYOUT;
     }
 
-    private static final long date$OFFSET = 1292;
+    private static final long date$OFFSET = $LAYOUT.byteOffset(groupElement("date"));
 
     /**
      * Offset for field:
@@ -1364,7 +1370,7 @@ public class tiff_hdr {
      * }
      */
     public static byte date(MemorySegment struct, long index0) {
-        return (byte)date$ELEM_HANDLE.get(struct, 0L, index0);
+        return (byte)date$ELEM_HANDLE.get(struct, date$OFFSET, index0);
     }
 
     /**
@@ -1374,7 +1380,7 @@ public class tiff_hdr {
      * }
      */
     public static void date(MemorySegment struct, long index0, byte fieldValue) {
-        date$ELEM_HANDLE.set(struct, 0L, index0, fieldValue);
+        date$ELEM_HANDLE.set(struct, date$OFFSET, index0, fieldValue);
     }
 
     private static final SequenceLayout t_artist$LAYOUT = (SequenceLayout)$LAYOUT.select(groupElement("t_artist"));
@@ -1389,7 +1395,7 @@ public class tiff_hdr {
         return t_artist$LAYOUT;
     }
 
-    private static final long t_artist$OFFSET = 1312;
+    private static final long t_artist$OFFSET = $LAYOUT.byteOffset(groupElement("t_artist"));
 
     /**
      * Offset for field:
@@ -1441,7 +1447,7 @@ public class tiff_hdr {
      * }
      */
     public static byte t_artist(MemorySegment struct, long index0) {
-        return (byte)t_artist$ELEM_HANDLE.get(struct, 0L, index0);
+        return (byte)t_artist$ELEM_HANDLE.get(struct, t_artist$OFFSET, index0);
     }
 
     /**
@@ -1451,7 +1457,7 @@ public class tiff_hdr {
      * }
      */
     public static void t_artist(MemorySegment struct, long index0, byte fieldValue) {
-        t_artist$ELEM_HANDLE.set(struct, 0L, index0, fieldValue);
+        t_artist$ELEM_HANDLE.set(struct, t_artist$OFFSET, index0, fieldValue);
     }
 
     /**

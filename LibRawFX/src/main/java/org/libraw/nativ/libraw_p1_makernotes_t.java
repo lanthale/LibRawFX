@@ -33,7 +33,7 @@ public class libraw_p1_makernotes_t {
         MemoryLayout.sequenceLayout(64, libraw_h.C_CHAR).withName("SystemType"),
         MemoryLayout.sequenceLayout(256, libraw_h.C_CHAR).withName("FirmwareString"),
         MemoryLayout.sequenceLayout(64, libraw_h.C_CHAR).withName("SystemModel")
-    ).withName("$anon$634:11");
+    ).withName("$anon$670:11");
 
     /**
      * The layout of this struct
@@ -54,7 +54,7 @@ public class libraw_p1_makernotes_t {
         return Software$LAYOUT;
     }
 
-    private static final long Software$OFFSET = 0;
+    private static final long Software$OFFSET = $LAYOUT.byteOffset(groupElement("Software"));
 
     /**
      * Offset for field:
@@ -106,7 +106,7 @@ public class libraw_p1_makernotes_t {
      * }
      */
     public static byte Software(MemorySegment struct, long index0) {
-        return (byte)Software$ELEM_HANDLE.get(struct, 0L, index0);
+        return (byte)Software$ELEM_HANDLE.get(struct, Software$OFFSET, index0);
     }
 
     /**
@@ -116,7 +116,7 @@ public class libraw_p1_makernotes_t {
      * }
      */
     public static void Software(MemorySegment struct, long index0, byte fieldValue) {
-        Software$ELEM_HANDLE.set(struct, 0L, index0, fieldValue);
+        Software$ELEM_HANDLE.set(struct, Software$OFFSET, index0, fieldValue);
     }
 
     private static final SequenceLayout SystemType$LAYOUT = (SequenceLayout)$LAYOUT.select(groupElement("SystemType"));
@@ -131,7 +131,7 @@ public class libraw_p1_makernotes_t {
         return SystemType$LAYOUT;
     }
 
-    private static final long SystemType$OFFSET = 64;
+    private static final long SystemType$OFFSET = $LAYOUT.byteOffset(groupElement("SystemType"));
 
     /**
      * Offset for field:
@@ -183,7 +183,7 @@ public class libraw_p1_makernotes_t {
      * }
      */
     public static byte SystemType(MemorySegment struct, long index0) {
-        return (byte)SystemType$ELEM_HANDLE.get(struct, 0L, index0);
+        return (byte)SystemType$ELEM_HANDLE.get(struct, SystemType$OFFSET, index0);
     }
 
     /**
@@ -193,7 +193,7 @@ public class libraw_p1_makernotes_t {
      * }
      */
     public static void SystemType(MemorySegment struct, long index0, byte fieldValue) {
-        SystemType$ELEM_HANDLE.set(struct, 0L, index0, fieldValue);
+        SystemType$ELEM_HANDLE.set(struct, SystemType$OFFSET, index0, fieldValue);
     }
 
     private static final SequenceLayout FirmwareString$LAYOUT = (SequenceLayout)$LAYOUT.select(groupElement("FirmwareString"));
@@ -208,7 +208,7 @@ public class libraw_p1_makernotes_t {
         return FirmwareString$LAYOUT;
     }
 
-    private static final long FirmwareString$OFFSET = 128;
+    private static final long FirmwareString$OFFSET = $LAYOUT.byteOffset(groupElement("FirmwareString"));
 
     /**
      * Offset for field:
@@ -260,7 +260,7 @@ public class libraw_p1_makernotes_t {
      * }
      */
     public static byte FirmwareString(MemorySegment struct, long index0) {
-        return (byte)FirmwareString$ELEM_HANDLE.get(struct, 0L, index0);
+        return (byte)FirmwareString$ELEM_HANDLE.get(struct, FirmwareString$OFFSET, index0);
     }
 
     /**
@@ -270,7 +270,7 @@ public class libraw_p1_makernotes_t {
      * }
      */
     public static void FirmwareString(MemorySegment struct, long index0, byte fieldValue) {
-        FirmwareString$ELEM_HANDLE.set(struct, 0L, index0, fieldValue);
+        FirmwareString$ELEM_HANDLE.set(struct, FirmwareString$OFFSET, index0, fieldValue);
     }
 
     private static final SequenceLayout SystemModel$LAYOUT = (SequenceLayout)$LAYOUT.select(groupElement("SystemModel"));
@@ -285,7 +285,7 @@ public class libraw_p1_makernotes_t {
         return SystemModel$LAYOUT;
     }
 
-    private static final long SystemModel$OFFSET = 384;
+    private static final long SystemModel$OFFSET = $LAYOUT.byteOffset(groupElement("SystemModel"));
 
     /**
      * Offset for field:
@@ -337,7 +337,7 @@ public class libraw_p1_makernotes_t {
      * }
      */
     public static byte SystemModel(MemorySegment struct, long index0) {
-        return (byte)SystemModel$ELEM_HANDLE.get(struct, 0L, index0);
+        return (byte)SystemModel$ELEM_HANDLE.get(struct, SystemModel$OFFSET, index0);
     }
 
     /**
@@ -347,7 +347,7 @@ public class libraw_p1_makernotes_t {
      * }
      */
     public static void SystemModel(MemorySegment struct, long index0, byte fieldValue) {
-        SystemModel$ELEM_HANDLE.set(struct, 0L, index0, fieldValue);
+        SystemModel$ELEM_HANDLE.set(struct, SystemModel$OFFSET, index0, fieldValue);
     }
 
     /**

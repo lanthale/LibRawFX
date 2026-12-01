@@ -60,7 +60,7 @@ public class identify_data_t {
         return olympus_exif_cfa$LAYOUT;
     }
 
-    private static final long olympus_exif_cfa$OFFSET = 0;
+    private static final long olympus_exif_cfa$OFFSET = $LAYOUT.byteOffset(groupElement("olympus_exif_cfa"));
 
     /**
      * Offset for field:
@@ -104,7 +104,7 @@ public class identify_data_t {
         return unique_id$LAYOUT;
     }
 
-    private static final long unique_id$OFFSET = 8;
+    private static final long unique_id$OFFSET = $LAYOUT.byteOffset(groupElement("unique_id"));
 
     /**
      * Offset for field:
@@ -148,7 +148,7 @@ public class identify_data_t {
         return OlyID$LAYOUT;
     }
 
-    private static final long OlyID$OFFSET = 16;
+    private static final long OlyID$OFFSET = $LAYOUT.byteOffset(groupElement("OlyID"));
 
     /**
      * Offset for field:
@@ -192,7 +192,7 @@ public class identify_data_t {
         return tiff_nifds$LAYOUT;
     }
 
-    private static final long tiff_nifds$OFFSET = 24;
+    private static final long tiff_nifds$OFFSET = $LAYOUT.byteOffset(groupElement("tiff_nifds"));
 
     /**
      * Offset for field:
@@ -236,7 +236,7 @@ public class identify_data_t {
         return tiff_flip$LAYOUT;
     }
 
-    private static final long tiff_flip$OFFSET = 28;
+    private static final long tiff_flip$OFFSET = $LAYOUT.byteOffset(groupElement("tiff_flip"));
 
     /**
      * Offset for field:
@@ -280,7 +280,7 @@ public class identify_data_t {
         return metadata_blocks$LAYOUT;
     }
 
-    private static final long metadata_blocks$OFFSET = 32;
+    private static final long metadata_blocks$OFFSET = $LAYOUT.byteOffset(groupElement("metadata_blocks"));
 
     /**
      * Offset for field:

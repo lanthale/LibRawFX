@@ -36,7 +36,7 @@ public class libraw_dng_color_t {
         MemoryLayout.sequenceLayout(4, MemoryLayout.sequenceLayout(4, libraw_h.C_FLOAT)).withName("calibration"),
         MemoryLayout.sequenceLayout(4, MemoryLayout.sequenceLayout(3, libraw_h.C_FLOAT)).withName("colormatrix"),
         MemoryLayout.sequenceLayout(3, MemoryLayout.sequenceLayout(4, libraw_h.C_FLOAT)).withName("forwardmatrix")
-    ).withName("$anon$229:11");
+    ).withName("$anon$239:11");
 
     /**
      * The layout of this struct
@@ -57,7 +57,7 @@ public class libraw_dng_color_t {
         return parsedfields$LAYOUT;
     }
 
-    private static final long parsedfields$OFFSET = 0;
+    private static final long parsedfields$OFFSET = $LAYOUT.byteOffset(groupElement("parsedfields"));
 
     /**
      * Offset for field:
@@ -101,7 +101,7 @@ public class libraw_dng_color_t {
         return illuminant$LAYOUT;
     }
 
-    private static final long illuminant$OFFSET = 4;
+    private static final long illuminant$OFFSET = $LAYOUT.byteOffset(groupElement("illuminant"));
 
     /**
      * Offset for field:
@@ -145,7 +145,7 @@ public class libraw_dng_color_t {
         return calibration$LAYOUT;
     }
 
-    private static final long calibration$OFFSET = 8;
+    private static final long calibration$OFFSET = $LAYOUT.byteOffset(groupElement("calibration"));
 
     /**
      * Offset for field:
@@ -197,7 +197,7 @@ public class libraw_dng_color_t {
      * }
      */
     public static float calibration(MemorySegment struct, long index0, long index1) {
-        return (float)calibration$ELEM_HANDLE.get(struct, 0L, index0, index1);
+        return (float)calibration$ELEM_HANDLE.get(struct, calibration$OFFSET, index0, index1);
     }
 
     /**
@@ -207,7 +207,7 @@ public class libraw_dng_color_t {
      * }
      */
     public static void calibration(MemorySegment struct, long index0, long index1, float fieldValue) {
-        calibration$ELEM_HANDLE.set(struct, 0L, index0, index1, fieldValue);
+        calibration$ELEM_HANDLE.set(struct, calibration$OFFSET, index0, index1, fieldValue);
     }
 
     private static final SequenceLayout colormatrix$LAYOUT = (SequenceLayout)$LAYOUT.select(groupElement("colormatrix"));
@@ -222,7 +222,7 @@ public class libraw_dng_color_t {
         return colormatrix$LAYOUT;
     }
 
-    private static final long colormatrix$OFFSET = 72;
+    private static final long colormatrix$OFFSET = $LAYOUT.byteOffset(groupElement("colormatrix"));
 
     /**
      * Offset for field:
@@ -274,7 +274,7 @@ public class libraw_dng_color_t {
      * }
      */
     public static float colormatrix(MemorySegment struct, long index0, long index1) {
-        return (float)colormatrix$ELEM_HANDLE.get(struct, 0L, index0, index1);
+        return (float)colormatrix$ELEM_HANDLE.get(struct, colormatrix$OFFSET, index0, index1);
     }
 
     /**
@@ -284,7 +284,7 @@ public class libraw_dng_color_t {
      * }
      */
     public static void colormatrix(MemorySegment struct, long index0, long index1, float fieldValue) {
-        colormatrix$ELEM_HANDLE.set(struct, 0L, index0, index1, fieldValue);
+        colormatrix$ELEM_HANDLE.set(struct, colormatrix$OFFSET, index0, index1, fieldValue);
     }
 
     private static final SequenceLayout forwardmatrix$LAYOUT = (SequenceLayout)$LAYOUT.select(groupElement("forwardmatrix"));
@@ -299,7 +299,7 @@ public class libraw_dng_color_t {
         return forwardmatrix$LAYOUT;
     }
 
-    private static final long forwardmatrix$OFFSET = 120;
+    private static final long forwardmatrix$OFFSET = $LAYOUT.byteOffset(groupElement("forwardmatrix"));
 
     /**
      * Offset for field:
@@ -351,7 +351,7 @@ public class libraw_dng_color_t {
      * }
      */
     public static float forwardmatrix(MemorySegment struct, long index0, long index1) {
-        return (float)forwardmatrix$ELEM_HANDLE.get(struct, 0L, index0, index1);
+        return (float)forwardmatrix$ELEM_HANDLE.get(struct, forwardmatrix$OFFSET, index0, index1);
     }
 
     /**
@@ -361,7 +361,7 @@ public class libraw_dng_color_t {
      * }
      */
     public static void forwardmatrix(MemorySegment struct, long index0, long index1, float fieldValue) {
-        forwardmatrix$ELEM_HANDLE.set(struct, 0L, index0, index1, fieldValue);
+        forwardmatrix$ELEM_HANDLE.set(struct, forwardmatrix$OFFSET, index0, index1, fieldValue);
     }
 
     /**

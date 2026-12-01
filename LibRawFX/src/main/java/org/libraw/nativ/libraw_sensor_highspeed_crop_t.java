@@ -33,7 +33,7 @@ public class libraw_sensor_highspeed_crop_t {
         libraw_h.C_SHORT.withName("ctop"),
         libraw_h.C_SHORT.withName("cwidth"),
         libraw_h.C_SHORT.withName("cheight")
-    ).withName("$anon$441:11");
+    ).withName("$anon$461:11");
 
     /**
      * The layout of this struct
@@ -54,7 +54,7 @@ public class libraw_sensor_highspeed_crop_t {
         return cleft$LAYOUT;
     }
 
-    private static final long cleft$OFFSET = 0;
+    private static final long cleft$OFFSET = $LAYOUT.byteOffset(groupElement("cleft"));
 
     /**
      * Offset for field:
@@ -98,7 +98,7 @@ public class libraw_sensor_highspeed_crop_t {
         return ctop$LAYOUT;
     }
 
-    private static final long ctop$OFFSET = 2;
+    private static final long ctop$OFFSET = $LAYOUT.byteOffset(groupElement("ctop"));
 
     /**
      * Offset for field:
@@ -142,7 +142,7 @@ public class libraw_sensor_highspeed_crop_t {
         return cwidth$LAYOUT;
     }
 
-    private static final long cwidth$OFFSET = 4;
+    private static final long cwidth$OFFSET = $LAYOUT.byteOffset(groupElement("cwidth"));
 
     /**
      * Offset for field:
@@ -186,7 +186,7 @@ public class libraw_sensor_highspeed_crop_t {
         return cheight$LAYOUT;
     }
 
-    private static final long cheight$OFFSET = 6;
+    private static final long cheight$OFFSET = $LAYOUT.byteOffset(groupElement("cheight"));
 
     /**
      * Offset for field:

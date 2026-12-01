@@ -17,9 +17,9 @@ import static java.lang.foreign.MemoryLayout.PathElement.*;
  * typedef void (*memory_callback)(void *, const char *, const char *)
  * }
  */
-public class memory_callback {
+public final class memory_callback {
 
-    memory_callback() {
+    private memory_callback() {
         // Should not be called directly
     }
 
@@ -58,9 +58,11 @@ public class memory_callback {
     /**
      * Invoke the upcall stub {@code funcPtr}, with given parameters
      */
-    public static void invoke(MemorySegment funcPtr,MemorySegment data, MemorySegment file, MemorySegment where) {
+    public static void invoke(MemorySegment funcPtr, MemorySegment data, MemorySegment file, MemorySegment where) {
         try {
              DOWN$MH.invokeExact(funcPtr, data, file, where);
+        } catch (Error | RuntimeException ex) {
+            throw ex;
         } catch (Throwable ex$) {
             throw new AssertionError("should not reach here", ex$);
         }

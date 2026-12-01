@@ -46,7 +46,7 @@ public class libraw_raw_unpack_params_t {
         MemoryLayout.sequenceLayout(5, libraw_h.C_CHAR).withName("p4shot_order"),
         MemoryLayout.paddingLayout(3),
         libraw_h.C_POINTER.withName("custom_camera_strings")
-    ).withName("$anon$932:11");
+    ).withName("$anon$975:11");
 
     /**
      * The layout of this struct
@@ -67,7 +67,7 @@ public class libraw_raw_unpack_params_t {
         return use_rawspeed$LAYOUT;
     }
 
-    private static final long use_rawspeed$OFFSET = 0;
+    private static final long use_rawspeed$OFFSET = $LAYOUT.byteOffset(groupElement("use_rawspeed"));
 
     /**
      * Offset for field:
@@ -111,7 +111,7 @@ public class libraw_raw_unpack_params_t {
         return use_dngsdk$LAYOUT;
     }
 
-    private static final long use_dngsdk$OFFSET = 4;
+    private static final long use_dngsdk$OFFSET = $LAYOUT.byteOffset(groupElement("use_dngsdk"));
 
     /**
      * Offset for field:
@@ -155,7 +155,7 @@ public class libraw_raw_unpack_params_t {
         return options$LAYOUT;
     }
 
-    private static final long options$OFFSET = 8;
+    private static final long options$OFFSET = $LAYOUT.byteOffset(groupElement("options"));
 
     /**
      * Offset for field:
@@ -199,7 +199,7 @@ public class libraw_raw_unpack_params_t {
         return shot_select$LAYOUT;
     }
 
-    private static final long shot_select$OFFSET = 12;
+    private static final long shot_select$OFFSET = $LAYOUT.byteOffset(groupElement("shot_select"));
 
     /**
      * Offset for field:
@@ -243,7 +243,7 @@ public class libraw_raw_unpack_params_t {
         return specials$LAYOUT;
     }
 
-    private static final long specials$OFFSET = 16;
+    private static final long specials$OFFSET = $LAYOUT.byteOffset(groupElement("specials"));
 
     /**
      * Offset for field:
@@ -287,7 +287,7 @@ public class libraw_raw_unpack_params_t {
         return max_raw_memory_mb$LAYOUT;
     }
 
-    private static final long max_raw_memory_mb$OFFSET = 20;
+    private static final long max_raw_memory_mb$OFFSET = $LAYOUT.byteOffset(groupElement("max_raw_memory_mb"));
 
     /**
      * Offset for field:
@@ -331,7 +331,7 @@ public class libraw_raw_unpack_params_t {
         return sony_arw2_posterization_thr$LAYOUT;
     }
 
-    private static final long sony_arw2_posterization_thr$OFFSET = 24;
+    private static final long sony_arw2_posterization_thr$OFFSET = $LAYOUT.byteOffset(groupElement("sony_arw2_posterization_thr"));
 
     /**
      * Offset for field:
@@ -375,7 +375,7 @@ public class libraw_raw_unpack_params_t {
         return coolscan_nef_gamma$LAYOUT;
     }
 
-    private static final long coolscan_nef_gamma$OFFSET = 28;
+    private static final long coolscan_nef_gamma$OFFSET = $LAYOUT.byteOffset(groupElement("coolscan_nef_gamma"));
 
     /**
      * Offset for field:
@@ -419,7 +419,7 @@ public class libraw_raw_unpack_params_t {
         return p4shot_order$LAYOUT;
     }
 
-    private static final long p4shot_order$OFFSET = 32;
+    private static final long p4shot_order$OFFSET = $LAYOUT.byteOffset(groupElement("p4shot_order"));
 
     /**
      * Offset for field:
@@ -471,7 +471,7 @@ public class libraw_raw_unpack_params_t {
      * }
      */
     public static byte p4shot_order(MemorySegment struct, long index0) {
-        return (byte)p4shot_order$ELEM_HANDLE.get(struct, 0L, index0);
+        return (byte)p4shot_order$ELEM_HANDLE.get(struct, p4shot_order$OFFSET, index0);
     }
 
     /**
@@ -481,7 +481,7 @@ public class libraw_raw_unpack_params_t {
      * }
      */
     public static void p4shot_order(MemorySegment struct, long index0, byte fieldValue) {
-        p4shot_order$ELEM_HANDLE.set(struct, 0L, index0, fieldValue);
+        p4shot_order$ELEM_HANDLE.set(struct, p4shot_order$OFFSET, index0, fieldValue);
     }
 
     private static final AddressLayout custom_camera_strings$LAYOUT = (AddressLayout)$LAYOUT.select(groupElement("custom_camera_strings"));
@@ -496,7 +496,7 @@ public class libraw_raw_unpack_params_t {
         return custom_camera_strings$LAYOUT;
     }
 
-    private static final long custom_camera_strings$OFFSET = 40;
+    private static final long custom_camera_strings$OFFSET = $LAYOUT.byteOffset(groupElement("custom_camera_strings"));
 
     /**
      * Offset for field:

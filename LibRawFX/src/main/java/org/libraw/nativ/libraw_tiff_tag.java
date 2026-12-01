@@ -58,7 +58,7 @@ public class libraw_tiff_tag {
         return tag$LAYOUT;
     }
 
-    private static final long tag$OFFSET = 0;
+    private static final long tag$OFFSET = $LAYOUT.byteOffset(groupElement("tag"));
 
     /**
      * Offset for field:
@@ -102,7 +102,7 @@ public class libraw_tiff_tag {
         return type$LAYOUT;
     }
 
-    private static final long type$OFFSET = 2;
+    private static final long type$OFFSET = $LAYOUT.byteOffset(groupElement("type"));
 
     /**
      * Offset for field:
@@ -146,7 +146,7 @@ public class libraw_tiff_tag {
         return count$LAYOUT;
     }
 
-    private static final long count$OFFSET = 4;
+    private static final long count$OFFSET = $LAYOUT.byteOffset(groupElement("count"));
 
     /**
      * Offset for field:
@@ -197,7 +197,7 @@ public class libraw_tiff_tag {
             MemoryLayout.sequenceLayout(4, libraw_h.C_CHAR).withName("c"),
             MemoryLayout.sequenceLayout(2, libraw_h.C_SHORT).withName("s"),
             libraw_h.C_INT.withName("i")
-        ).withName("$anon$242:3");
+        ).withName("$anon$262:3");
 
         /**
          * The layout of this union
@@ -218,7 +218,7 @@ public class libraw_tiff_tag {
             return c$LAYOUT;
         }
 
-        private static final long c$OFFSET = 0;
+        private static final long c$OFFSET = $LAYOUT.byteOffset(groupElement("c"));
 
         /**
          * Offset for field:
@@ -270,7 +270,7 @@ public class libraw_tiff_tag {
          * }
          */
         public static byte c(MemorySegment union, long index0) {
-            return (byte)c$ELEM_HANDLE.get(union, 0L, index0);
+            return (byte)c$ELEM_HANDLE.get(union, c$OFFSET, index0);
         }
 
         /**
@@ -280,7 +280,7 @@ public class libraw_tiff_tag {
          * }
          */
         public static void c(MemorySegment union, long index0, byte fieldValue) {
-            c$ELEM_HANDLE.set(union, 0L, index0, fieldValue);
+            c$ELEM_HANDLE.set(union, c$OFFSET, index0, fieldValue);
         }
 
         private static final SequenceLayout s$LAYOUT = (SequenceLayout)$LAYOUT.select(groupElement("s"));
@@ -295,7 +295,7 @@ public class libraw_tiff_tag {
             return s$LAYOUT;
         }
 
-        private static final long s$OFFSET = 0;
+        private static final long s$OFFSET = $LAYOUT.byteOffset(groupElement("s"));
 
         /**
          * Offset for field:
@@ -347,7 +347,7 @@ public class libraw_tiff_tag {
          * }
          */
         public static short s(MemorySegment union, long index0) {
-            return (short)s$ELEM_HANDLE.get(union, 0L, index0);
+            return (short)s$ELEM_HANDLE.get(union, s$OFFSET, index0);
         }
 
         /**
@@ -357,7 +357,7 @@ public class libraw_tiff_tag {
          * }
          */
         public static void s(MemorySegment union, long index0, short fieldValue) {
-            s$ELEM_HANDLE.set(union, 0L, index0, fieldValue);
+            s$ELEM_HANDLE.set(union, s$OFFSET, index0, fieldValue);
         }
 
         private static final OfInt i$LAYOUT = (OfInt)$LAYOUT.select(groupElement("i"));
@@ -372,7 +372,7 @@ public class libraw_tiff_tag {
             return i$LAYOUT;
         }
 
-        private static final long i$OFFSET = 0;
+        private static final long i$OFFSET = $LAYOUT.byteOffset(groupElement("i"));
 
         /**
          * Offset for field:
@@ -465,7 +465,7 @@ public class libraw_tiff_tag {
         return val$LAYOUT;
     }
 
-    private static final long val$OFFSET = 8;
+    private static final long val$OFFSET = $LAYOUT.byteOffset(groupElement("val"));
 
     /**
      * Offset for field:

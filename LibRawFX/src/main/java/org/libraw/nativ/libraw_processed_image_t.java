@@ -40,7 +40,7 @@ public class libraw_processed_image_t {
         libraw_h.C_INT.withName("data_size"),
         MemoryLayout.sequenceLayout(1, libraw_h.C_CHAR).withName("data"),
         MemoryLayout.paddingLayout(3)
-    ).withName("$anon$170:11");
+    ).withName("$anon$180:11");
 
     /**
      * The layout of this struct
@@ -61,7 +61,7 @@ public class libraw_processed_image_t {
         return type$LAYOUT;
     }
 
-    private static final long type$OFFSET = 0;
+    private static final long type$OFFSET = $LAYOUT.byteOffset(groupElement("type"));
 
     /**
      * Offset for field:
@@ -105,7 +105,7 @@ public class libraw_processed_image_t {
         return height$LAYOUT;
     }
 
-    private static final long height$OFFSET = 4;
+    private static final long height$OFFSET = $LAYOUT.byteOffset(groupElement("height"));
 
     /**
      * Offset for field:
@@ -149,7 +149,7 @@ public class libraw_processed_image_t {
         return width$LAYOUT;
     }
 
-    private static final long width$OFFSET = 6;
+    private static final long width$OFFSET = $LAYOUT.byteOffset(groupElement("width"));
 
     /**
      * Offset for field:
@@ -193,7 +193,7 @@ public class libraw_processed_image_t {
         return colors$LAYOUT;
     }
 
-    private static final long colors$OFFSET = 8;
+    private static final long colors$OFFSET = $LAYOUT.byteOffset(groupElement("colors"));
 
     /**
      * Offset for field:
@@ -237,7 +237,7 @@ public class libraw_processed_image_t {
         return bits$LAYOUT;
     }
 
-    private static final long bits$OFFSET = 10;
+    private static final long bits$OFFSET = $LAYOUT.byteOffset(groupElement("bits"));
 
     /**
      * Offset for field:
@@ -281,7 +281,7 @@ public class libraw_processed_image_t {
         return data_size$LAYOUT;
     }
 
-    private static final long data_size$OFFSET = 12;
+    private static final long data_size$OFFSET = $LAYOUT.byteOffset(groupElement("data_size"));
 
     /**
      * Offset for field:
@@ -325,7 +325,7 @@ public class libraw_processed_image_t {
         return data$LAYOUT;
     }
 
-    private static final long data$OFFSET = 16;
+    private static final long data$OFFSET = $LAYOUT.byteOffset(groupElement("data"));
 
     /**
      * Offset for field:
@@ -377,7 +377,7 @@ public class libraw_processed_image_t {
      * }
      */
     public static byte data(MemorySegment struct, long index0) {
-        return (byte)data$ELEM_HANDLE.get(struct, 0L, index0);
+        return (byte)data$ELEM_HANDLE.get(struct, data$OFFSET, index0);
     }
 
     /**
@@ -387,7 +387,7 @@ public class libraw_processed_image_t {
      * }
      */
     public static void data(MemorySegment struct, long index0, byte fieldValue) {
-        data$ELEM_HANDLE.set(struct, 0L, index0, fieldValue);
+        data$ELEM_HANDLE.set(struct, data$OFFSET, index0, fieldValue);
     }
 
     /**

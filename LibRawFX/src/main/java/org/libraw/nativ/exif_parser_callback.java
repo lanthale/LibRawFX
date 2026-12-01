@@ -17,9 +17,9 @@ import static java.lang.foreign.MemoryLayout.PathElement.*;
  * typedef void (*exif_parser_callback)(void *, int, int, int, unsigned int, void *, INT64)
  * }
  */
-public class exif_parser_callback {
+public final class exif_parser_callback {
 
-    exif_parser_callback() {
+    private exif_parser_callback() {
         // Should not be called directly
     }
 
@@ -62,9 +62,11 @@ public class exif_parser_callback {
     /**
      * Invoke the upcall stub {@code funcPtr}, with given parameters
      */
-    public static void invoke(MemorySegment funcPtr,MemorySegment context, int tag, int type, int len, int ord, MemorySegment ifp, long base) {
+    public static void invoke(MemorySegment funcPtr, MemorySegment context, int tag, int type, int len, int ord, MemorySegment ifp, long base) {
         try {
              DOWN$MH.invokeExact(funcPtr, context, tag, type, len, ord, ifp, base);
+        } catch (Error | RuntimeException ex) {
+            throw ex;
         } catch (Throwable ex$) {
             throw new AssertionError("should not reach here", ex$);
         }

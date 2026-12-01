@@ -74,7 +74,7 @@ public class jhead {
         return algo$LAYOUT;
     }
 
-    private static final long algo$OFFSET = 0;
+    private static final long algo$OFFSET = $LAYOUT.byteOffset(groupElement("algo"));
 
     /**
      * Offset for field:
@@ -118,7 +118,7 @@ public class jhead {
         return bits$LAYOUT;
     }
 
-    private static final long bits$OFFSET = 4;
+    private static final long bits$OFFSET = $LAYOUT.byteOffset(groupElement("bits"));
 
     /**
      * Offset for field:
@@ -162,7 +162,7 @@ public class jhead {
         return high$LAYOUT;
     }
 
-    private static final long high$OFFSET = 8;
+    private static final long high$OFFSET = $LAYOUT.byteOffset(groupElement("high"));
 
     /**
      * Offset for field:
@@ -206,7 +206,7 @@ public class jhead {
         return wide$LAYOUT;
     }
 
-    private static final long wide$OFFSET = 12;
+    private static final long wide$OFFSET = $LAYOUT.byteOffset(groupElement("wide"));
 
     /**
      * Offset for field:
@@ -250,7 +250,7 @@ public class jhead {
         return clrs$LAYOUT;
     }
 
-    private static final long clrs$OFFSET = 16;
+    private static final long clrs$OFFSET = $LAYOUT.byteOffset(groupElement("clrs"));
 
     /**
      * Offset for field:
@@ -294,7 +294,7 @@ public class jhead {
         return sraw$LAYOUT;
     }
 
-    private static final long sraw$OFFSET = 20;
+    private static final long sraw$OFFSET = $LAYOUT.byteOffset(groupElement("sraw"));
 
     /**
      * Offset for field:
@@ -338,7 +338,7 @@ public class jhead {
         return psv$LAYOUT;
     }
 
-    private static final long psv$OFFSET = 24;
+    private static final long psv$OFFSET = $LAYOUT.byteOffset(groupElement("psv"));
 
     /**
      * Offset for field:
@@ -382,7 +382,7 @@ public class jhead {
         return restart$LAYOUT;
     }
 
-    private static final long restart$OFFSET = 28;
+    private static final long restart$OFFSET = $LAYOUT.byteOffset(groupElement("restart"));
 
     /**
      * Offset for field:
@@ -426,7 +426,7 @@ public class jhead {
         return vpred$LAYOUT;
     }
 
-    private static final long vpred$OFFSET = 32;
+    private static final long vpred$OFFSET = $LAYOUT.byteOffset(groupElement("vpred"));
 
     /**
      * Offset for field:
@@ -478,7 +478,7 @@ public class jhead {
      * }
      */
     public static int vpred(MemorySegment struct, long index0) {
-        return (int)vpred$ELEM_HANDLE.get(struct, 0L, index0);
+        return (int)vpred$ELEM_HANDLE.get(struct, vpred$OFFSET, index0);
     }
 
     /**
@@ -488,7 +488,7 @@ public class jhead {
      * }
      */
     public static void vpred(MemorySegment struct, long index0, int fieldValue) {
-        vpred$ELEM_HANDLE.set(struct, 0L, index0, fieldValue);
+        vpred$ELEM_HANDLE.set(struct, vpred$OFFSET, index0, fieldValue);
     }
 
     private static final SequenceLayout quant$LAYOUT = (SequenceLayout)$LAYOUT.select(groupElement("quant"));
@@ -503,7 +503,7 @@ public class jhead {
         return quant$LAYOUT;
     }
 
-    private static final long quant$OFFSET = 56;
+    private static final long quant$OFFSET = $LAYOUT.byteOffset(groupElement("quant"));
 
     /**
      * Offset for field:
@@ -555,7 +555,7 @@ public class jhead {
      * }
      */
     public static short quant(MemorySegment struct, long index0) {
-        return (short)quant$ELEM_HANDLE.get(struct, 0L, index0);
+        return (short)quant$ELEM_HANDLE.get(struct, quant$OFFSET, index0);
     }
 
     /**
@@ -565,7 +565,7 @@ public class jhead {
      * }
      */
     public static void quant(MemorySegment struct, long index0, short fieldValue) {
-        quant$ELEM_HANDLE.set(struct, 0L, index0, fieldValue);
+        quant$ELEM_HANDLE.set(struct, quant$OFFSET, index0, fieldValue);
     }
 
     private static final SequenceLayout idct$LAYOUT = (SequenceLayout)$LAYOUT.select(groupElement("idct"));
@@ -580,7 +580,7 @@ public class jhead {
         return idct$LAYOUT;
     }
 
-    private static final long idct$OFFSET = 184;
+    private static final long idct$OFFSET = $LAYOUT.byteOffset(groupElement("idct"));
 
     /**
      * Offset for field:
@@ -632,7 +632,7 @@ public class jhead {
      * }
      */
     public static short idct(MemorySegment struct, long index0) {
-        return (short)idct$ELEM_HANDLE.get(struct, 0L, index0);
+        return (short)idct$ELEM_HANDLE.get(struct, idct$OFFSET, index0);
     }
 
     /**
@@ -642,7 +642,7 @@ public class jhead {
      * }
      */
     public static void idct(MemorySegment struct, long index0, short fieldValue) {
-        idct$ELEM_HANDLE.set(struct, 0L, index0, fieldValue);
+        idct$ELEM_HANDLE.set(struct, idct$OFFSET, index0, fieldValue);
     }
 
     private static final SequenceLayout huff$LAYOUT = (SequenceLayout)$LAYOUT.select(groupElement("huff"));
@@ -657,7 +657,7 @@ public class jhead {
         return huff$LAYOUT;
     }
 
-    private static final long huff$OFFSET = 312;
+    private static final long huff$OFFSET = $LAYOUT.byteOffset(groupElement("huff"));
 
     /**
      * Offset for field:
@@ -709,7 +709,7 @@ public class jhead {
      * }
      */
     public static MemorySegment huff(MemorySegment struct, long index0) {
-        return (MemorySegment)huff$ELEM_HANDLE.get(struct, 0L, index0);
+        return (MemorySegment)huff$ELEM_HANDLE.get(struct, huff$OFFSET, index0);
     }
 
     /**
@@ -719,7 +719,7 @@ public class jhead {
      * }
      */
     public static void huff(MemorySegment struct, long index0, MemorySegment fieldValue) {
-        huff$ELEM_HANDLE.set(struct, 0L, index0, fieldValue);
+        huff$ELEM_HANDLE.set(struct, huff$OFFSET, index0, fieldValue);
     }
 
     private static final SequenceLayout free$LAYOUT = (SequenceLayout)$LAYOUT.select(groupElement("free"));
@@ -734,7 +734,7 @@ public class jhead {
         return free$LAYOUT;
     }
 
-    private static final long free$OFFSET = 472;
+    private static final long free$OFFSET = $LAYOUT.byteOffset(groupElement("free"));
 
     /**
      * Offset for field:
@@ -786,7 +786,7 @@ public class jhead {
      * }
      */
     public static MemorySegment free(MemorySegment struct, long index0) {
-        return (MemorySegment)free$ELEM_HANDLE.get(struct, 0L, index0);
+        return (MemorySegment)free$ELEM_HANDLE.get(struct, free$OFFSET, index0);
     }
 
     /**
@@ -796,7 +796,7 @@ public class jhead {
      * }
      */
     public static void free(MemorySegment struct, long index0, MemorySegment fieldValue) {
-        free$ELEM_HANDLE.set(struct, 0L, index0, fieldValue);
+        free$ELEM_HANDLE.set(struct, free$OFFSET, index0, fieldValue);
     }
 
     private static final AddressLayout row$LAYOUT = (AddressLayout)$LAYOUT.select(groupElement("row"));
@@ -811,7 +811,7 @@ public class jhead {
         return row$LAYOUT;
     }
 
-    private static final long row$OFFSET = 632;
+    private static final long row$OFFSET = $LAYOUT.byteOffset(groupElement("row"));
 
     /**
      * Offset for field:

@@ -43,7 +43,7 @@ public class libraw_shootinginfo_t {
         libraw_h.C_SHORT.withName("ImageStabilization"),
         MemoryLayout.sequenceLayout(64, libraw_h.C_CHAR).withName("BodySerial"),
         MemoryLayout.sequenceLayout(64, libraw_h.C_CHAR).withName("InternalBodySerial")
-    ).withName("$anon$1045:11");
+    ).withName("$anon$1088:11");
 
     /**
      * The layout of this struct
@@ -64,7 +64,7 @@ public class libraw_shootinginfo_t {
         return DriveMode$LAYOUT;
     }
 
-    private static final long DriveMode$OFFSET = 0;
+    private static final long DriveMode$OFFSET = $LAYOUT.byteOffset(groupElement("DriveMode"));
 
     /**
      * Offset for field:
@@ -108,7 +108,7 @@ public class libraw_shootinginfo_t {
         return FocusMode$LAYOUT;
     }
 
-    private static final long FocusMode$OFFSET = 2;
+    private static final long FocusMode$OFFSET = $LAYOUT.byteOffset(groupElement("FocusMode"));
 
     /**
      * Offset for field:
@@ -152,7 +152,7 @@ public class libraw_shootinginfo_t {
         return MeteringMode$LAYOUT;
     }
 
-    private static final long MeteringMode$OFFSET = 4;
+    private static final long MeteringMode$OFFSET = $LAYOUT.byteOffset(groupElement("MeteringMode"));
 
     /**
      * Offset for field:
@@ -196,7 +196,7 @@ public class libraw_shootinginfo_t {
         return AFPoint$LAYOUT;
     }
 
-    private static final long AFPoint$OFFSET = 6;
+    private static final long AFPoint$OFFSET = $LAYOUT.byteOffset(groupElement("AFPoint"));
 
     /**
      * Offset for field:
@@ -240,7 +240,7 @@ public class libraw_shootinginfo_t {
         return ExposureMode$LAYOUT;
     }
 
-    private static final long ExposureMode$OFFSET = 8;
+    private static final long ExposureMode$OFFSET = $LAYOUT.byteOffset(groupElement("ExposureMode"));
 
     /**
      * Offset for field:
@@ -284,7 +284,7 @@ public class libraw_shootinginfo_t {
         return ExposureProgram$LAYOUT;
     }
 
-    private static final long ExposureProgram$OFFSET = 10;
+    private static final long ExposureProgram$OFFSET = $LAYOUT.byteOffset(groupElement("ExposureProgram"));
 
     /**
      * Offset for field:
@@ -328,7 +328,7 @@ public class libraw_shootinginfo_t {
         return ImageStabilization$LAYOUT;
     }
 
-    private static final long ImageStabilization$OFFSET = 12;
+    private static final long ImageStabilization$OFFSET = $LAYOUT.byteOffset(groupElement("ImageStabilization"));
 
     /**
      * Offset for field:
@@ -372,7 +372,7 @@ public class libraw_shootinginfo_t {
         return BodySerial$LAYOUT;
     }
 
-    private static final long BodySerial$OFFSET = 14;
+    private static final long BodySerial$OFFSET = $LAYOUT.byteOffset(groupElement("BodySerial"));
 
     /**
      * Offset for field:
@@ -424,7 +424,7 @@ public class libraw_shootinginfo_t {
      * }
      */
     public static byte BodySerial(MemorySegment struct, long index0) {
-        return (byte)BodySerial$ELEM_HANDLE.get(struct, 0L, index0);
+        return (byte)BodySerial$ELEM_HANDLE.get(struct, BodySerial$OFFSET, index0);
     }
 
     /**
@@ -434,7 +434,7 @@ public class libraw_shootinginfo_t {
      * }
      */
     public static void BodySerial(MemorySegment struct, long index0, byte fieldValue) {
-        BodySerial$ELEM_HANDLE.set(struct, 0L, index0, fieldValue);
+        BodySerial$ELEM_HANDLE.set(struct, BodySerial$OFFSET, index0, fieldValue);
     }
 
     private static final SequenceLayout InternalBodySerial$LAYOUT = (SequenceLayout)$LAYOUT.select(groupElement("InternalBodySerial"));
@@ -449,7 +449,7 @@ public class libraw_shootinginfo_t {
         return InternalBodySerial$LAYOUT;
     }
 
-    private static final long InternalBodySerial$OFFSET = 78;
+    private static final long InternalBodySerial$OFFSET = $LAYOUT.byteOffset(groupElement("InternalBodySerial"));
 
     /**
      * Offset for field:
@@ -501,7 +501,7 @@ public class libraw_shootinginfo_t {
      * }
      */
     public static byte InternalBodySerial(MemorySegment struct, long index0) {
-        return (byte)InternalBodySerial$ELEM_HANDLE.get(struct, 0L, index0);
+        return (byte)InternalBodySerial$ELEM_HANDLE.get(struct, InternalBodySerial$OFFSET, index0);
     }
 
     /**
@@ -511,7 +511,7 @@ public class libraw_shootinginfo_t {
      * }
      */
     public static void InternalBodySerial(MemorySegment struct, long index0, byte fieldValue) {
-        InternalBodySerial$ELEM_HANDLE.set(struct, 0L, index0, fieldValue);
+        InternalBodySerial$ELEM_HANDLE.set(struct, InternalBodySerial$OFFSET, index0, fieldValue);
     }
 
     /**

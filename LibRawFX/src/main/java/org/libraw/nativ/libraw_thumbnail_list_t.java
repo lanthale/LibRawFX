@@ -30,7 +30,7 @@ public class libraw_thumbnail_list_t {
         libraw_h.C_INT.withName("thumbcount"),
         MemoryLayout.paddingLayout(4),
         MemoryLayout.sequenceLayout(8, libraw_thumbnail_item_t.layout()).withName("thumblist")
-    ).withName("$anon$822:11");
+    ).withName("$anon$864:11");
 
     /**
      * The layout of this struct
@@ -51,7 +51,7 @@ public class libraw_thumbnail_list_t {
         return thumbcount$LAYOUT;
     }
 
-    private static final long thumbcount$OFFSET = 0;
+    private static final long thumbcount$OFFSET = $LAYOUT.byteOffset(groupElement("thumbcount"));
 
     /**
      * Offset for field:
@@ -95,7 +95,7 @@ public class libraw_thumbnail_list_t {
         return thumblist$LAYOUT;
     }
 
-    private static final long thumblist$OFFSET = 8;
+    private static final long thumblist$OFFSET = $LAYOUT.byteOffset(groupElement("thumblist"));
 
     /**
      * Offset for field:
@@ -148,7 +148,9 @@ public class libraw_thumbnail_list_t {
      */
     public static MemorySegment thumblist(MemorySegment struct, long index0) {
         try {
-            return (MemorySegment)thumblist$ELEM_HANDLE.invokeExact(struct, 0L, index0);
+            return (MemorySegment)thumblist$ELEM_HANDLE.invokeExact(struct, thumblist$OFFSET, index0);
+        } catch (Error | RuntimeException ex) {
+            throw ex;
         } catch (Throwable ex$) {
             throw new AssertionError("should not reach here", ex$);
         }

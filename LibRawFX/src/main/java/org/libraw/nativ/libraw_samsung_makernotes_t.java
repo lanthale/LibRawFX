@@ -41,7 +41,7 @@ public class libraw_samsung_makernotes_t {
         libraw_h.C_INT.withName("DeviceType"),
         MemoryLayout.sequenceLayout(32, libraw_h.C_CHAR).withName("LensFirmware"),
         MemoryLayout.paddingLayout(4)
-    ).withName("$anon$605:11");
+    ).withName("$anon$641:11");
 
     /**
      * The layout of this struct
@@ -62,7 +62,7 @@ public class libraw_samsung_makernotes_t {
         return ImageSizeFull$LAYOUT;
     }
 
-    private static final long ImageSizeFull$OFFSET = 0;
+    private static final long ImageSizeFull$OFFSET = $LAYOUT.byteOffset(groupElement("ImageSizeFull"));
 
     /**
      * Offset for field:
@@ -114,7 +114,7 @@ public class libraw_samsung_makernotes_t {
      * }
      */
     public static int ImageSizeFull(MemorySegment struct, long index0) {
-        return (int)ImageSizeFull$ELEM_HANDLE.get(struct, 0L, index0);
+        return (int)ImageSizeFull$ELEM_HANDLE.get(struct, ImageSizeFull$OFFSET, index0);
     }
 
     /**
@@ -124,7 +124,7 @@ public class libraw_samsung_makernotes_t {
      * }
      */
     public static void ImageSizeFull(MemorySegment struct, long index0, int fieldValue) {
-        ImageSizeFull$ELEM_HANDLE.set(struct, 0L, index0, fieldValue);
+        ImageSizeFull$ELEM_HANDLE.set(struct, ImageSizeFull$OFFSET, index0, fieldValue);
     }
 
     private static final SequenceLayout ImageSizeCrop$LAYOUT = (SequenceLayout)$LAYOUT.select(groupElement("ImageSizeCrop"));
@@ -139,7 +139,7 @@ public class libraw_samsung_makernotes_t {
         return ImageSizeCrop$LAYOUT;
     }
 
-    private static final long ImageSizeCrop$OFFSET = 16;
+    private static final long ImageSizeCrop$OFFSET = $LAYOUT.byteOffset(groupElement("ImageSizeCrop"));
 
     /**
      * Offset for field:
@@ -191,7 +191,7 @@ public class libraw_samsung_makernotes_t {
      * }
      */
     public static int ImageSizeCrop(MemorySegment struct, long index0) {
-        return (int)ImageSizeCrop$ELEM_HANDLE.get(struct, 0L, index0);
+        return (int)ImageSizeCrop$ELEM_HANDLE.get(struct, ImageSizeCrop$OFFSET, index0);
     }
 
     /**
@@ -201,7 +201,7 @@ public class libraw_samsung_makernotes_t {
      * }
      */
     public static void ImageSizeCrop(MemorySegment struct, long index0, int fieldValue) {
-        ImageSizeCrop$ELEM_HANDLE.set(struct, 0L, index0, fieldValue);
+        ImageSizeCrop$ELEM_HANDLE.set(struct, ImageSizeCrop$OFFSET, index0, fieldValue);
     }
 
     private static final SequenceLayout ColorSpace$LAYOUT = (SequenceLayout)$LAYOUT.select(groupElement("ColorSpace"));
@@ -216,7 +216,7 @@ public class libraw_samsung_makernotes_t {
         return ColorSpace$LAYOUT;
     }
 
-    private static final long ColorSpace$OFFSET = 32;
+    private static final long ColorSpace$OFFSET = $LAYOUT.byteOffset(groupElement("ColorSpace"));
 
     /**
      * Offset for field:
@@ -268,7 +268,7 @@ public class libraw_samsung_makernotes_t {
      * }
      */
     public static int ColorSpace(MemorySegment struct, long index0) {
-        return (int)ColorSpace$ELEM_HANDLE.get(struct, 0L, index0);
+        return (int)ColorSpace$ELEM_HANDLE.get(struct, ColorSpace$OFFSET, index0);
     }
 
     /**
@@ -278,7 +278,7 @@ public class libraw_samsung_makernotes_t {
      * }
      */
     public static void ColorSpace(MemorySegment struct, long index0, int fieldValue) {
-        ColorSpace$ELEM_HANDLE.set(struct, 0L, index0, fieldValue);
+        ColorSpace$ELEM_HANDLE.set(struct, ColorSpace$OFFSET, index0, fieldValue);
     }
 
     private static final SequenceLayout key$LAYOUT = (SequenceLayout)$LAYOUT.select(groupElement("key"));
@@ -293,7 +293,7 @@ public class libraw_samsung_makernotes_t {
         return key$LAYOUT;
     }
 
-    private static final long key$OFFSET = 40;
+    private static final long key$OFFSET = $LAYOUT.byteOffset(groupElement("key"));
 
     /**
      * Offset for field:
@@ -345,7 +345,7 @@ public class libraw_samsung_makernotes_t {
      * }
      */
     public static int key(MemorySegment struct, long index0) {
-        return (int)key$ELEM_HANDLE.get(struct, 0L, index0);
+        return (int)key$ELEM_HANDLE.get(struct, key$OFFSET, index0);
     }
 
     /**
@@ -355,7 +355,7 @@ public class libraw_samsung_makernotes_t {
      * }
      */
     public static void key(MemorySegment struct, long index0, int fieldValue) {
-        key$ELEM_HANDLE.set(struct, 0L, index0, fieldValue);
+        key$ELEM_HANDLE.set(struct, key$OFFSET, index0, fieldValue);
     }
 
     private static final OfDouble DigitalGain$LAYOUT = (OfDouble)$LAYOUT.select(groupElement("DigitalGain"));
@@ -370,7 +370,7 @@ public class libraw_samsung_makernotes_t {
         return DigitalGain$LAYOUT;
     }
 
-    private static final long DigitalGain$OFFSET = 88;
+    private static final long DigitalGain$OFFSET = $LAYOUT.byteOffset(groupElement("DigitalGain"));
 
     /**
      * Offset for field:
@@ -414,7 +414,7 @@ public class libraw_samsung_makernotes_t {
         return DeviceType$LAYOUT;
     }
 
-    private static final long DeviceType$OFFSET = 96;
+    private static final long DeviceType$OFFSET = $LAYOUT.byteOffset(groupElement("DeviceType"));
 
     /**
      * Offset for field:
@@ -458,7 +458,7 @@ public class libraw_samsung_makernotes_t {
         return LensFirmware$LAYOUT;
     }
 
-    private static final long LensFirmware$OFFSET = 100;
+    private static final long LensFirmware$OFFSET = $LAYOUT.byteOffset(groupElement("LensFirmware"));
 
     /**
      * Offset for field:
@@ -510,7 +510,7 @@ public class libraw_samsung_makernotes_t {
      * }
      */
     public static byte LensFirmware(MemorySegment struct, long index0) {
-        return (byte)LensFirmware$ELEM_HANDLE.get(struct, 0L, index0);
+        return (byte)LensFirmware$ELEM_HANDLE.get(struct, LensFirmware$OFFSET, index0);
     }
 
     /**
@@ -520,7 +520,7 @@ public class libraw_samsung_makernotes_t {
      * }
      */
     public static void LensFirmware(MemorySegment struct, long index0, byte fieldValue) {
-        LensFirmware$ELEM_HANDLE.set(struct, 0L, index0, fieldValue);
+        LensFirmware$ELEM_HANDLE.set(struct, LensFirmware$OFFSET, index0, fieldValue);
     }
 
     /**

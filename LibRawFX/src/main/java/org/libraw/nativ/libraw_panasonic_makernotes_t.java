@@ -45,7 +45,7 @@ public class libraw_panasonic_makernotes_t {
         libraw_h.C_SHORT.withName("FocusStepCount"),
         libraw_h.C_INT.withName("ZoomPosition"),
         libraw_h.C_INT.withName("LensManufacturer")
-    ).withName("$anon$548:11");
+    ).withName("$anon$583:11");
 
     /**
      * The layout of this struct
@@ -66,7 +66,7 @@ public class libraw_panasonic_makernotes_t {
         return Compression$LAYOUT;
     }
 
-    private static final long Compression$OFFSET = 0;
+    private static final long Compression$OFFSET = $LAYOUT.byteOffset(groupElement("Compression"));
 
     /**
      * Offset for field:
@@ -110,7 +110,7 @@ public class libraw_panasonic_makernotes_t {
         return BlackLevelDim$LAYOUT;
     }
 
-    private static final long BlackLevelDim$OFFSET = 2;
+    private static final long BlackLevelDim$OFFSET = $LAYOUT.byteOffset(groupElement("BlackLevelDim"));
 
     /**
      * Offset for field:
@@ -154,7 +154,7 @@ public class libraw_panasonic_makernotes_t {
         return BlackLevel$LAYOUT;
     }
 
-    private static final long BlackLevel$OFFSET = 4;
+    private static final long BlackLevel$OFFSET = $LAYOUT.byteOffset(groupElement("BlackLevel"));
 
     /**
      * Offset for field:
@@ -206,7 +206,7 @@ public class libraw_panasonic_makernotes_t {
      * }
      */
     public static float BlackLevel(MemorySegment struct, long index0) {
-        return (float)BlackLevel$ELEM_HANDLE.get(struct, 0L, index0);
+        return (float)BlackLevel$ELEM_HANDLE.get(struct, BlackLevel$OFFSET, index0);
     }
 
     /**
@@ -216,7 +216,7 @@ public class libraw_panasonic_makernotes_t {
      * }
      */
     public static void BlackLevel(MemorySegment struct, long index0, float fieldValue) {
-        BlackLevel$ELEM_HANDLE.set(struct, 0L, index0, fieldValue);
+        BlackLevel$ELEM_HANDLE.set(struct, BlackLevel$OFFSET, index0, fieldValue);
     }
 
     private static final OfInt Multishot$LAYOUT = (OfInt)$LAYOUT.select(groupElement("Multishot"));
@@ -231,7 +231,7 @@ public class libraw_panasonic_makernotes_t {
         return Multishot$LAYOUT;
     }
 
-    private static final long Multishot$OFFSET = 36;
+    private static final long Multishot$OFFSET = $LAYOUT.byteOffset(groupElement("Multishot"));
 
     /**
      * Offset for field:
@@ -275,7 +275,7 @@ public class libraw_panasonic_makernotes_t {
         return gamma$LAYOUT;
     }
 
-    private static final long gamma$OFFSET = 40;
+    private static final long gamma$OFFSET = $LAYOUT.byteOffset(groupElement("gamma"));
 
     /**
      * Offset for field:
@@ -319,7 +319,7 @@ public class libraw_panasonic_makernotes_t {
         return HighISOMultiplier$LAYOUT;
     }
 
-    private static final long HighISOMultiplier$OFFSET = 44;
+    private static final long HighISOMultiplier$OFFSET = $LAYOUT.byteOffset(groupElement("HighISOMultiplier"));
 
     /**
      * Offset for field:
@@ -371,7 +371,7 @@ public class libraw_panasonic_makernotes_t {
      * }
      */
     public static int HighISOMultiplier(MemorySegment struct, long index0) {
-        return (int)HighISOMultiplier$ELEM_HANDLE.get(struct, 0L, index0);
+        return (int)HighISOMultiplier$ELEM_HANDLE.get(struct, HighISOMultiplier$OFFSET, index0);
     }
 
     /**
@@ -381,7 +381,7 @@ public class libraw_panasonic_makernotes_t {
      * }
      */
     public static void HighISOMultiplier(MemorySegment struct, long index0, int fieldValue) {
-        HighISOMultiplier$ELEM_HANDLE.set(struct, 0L, index0, fieldValue);
+        HighISOMultiplier$ELEM_HANDLE.set(struct, HighISOMultiplier$OFFSET, index0, fieldValue);
     }
 
     private static final OfShort FocusStepNear$LAYOUT = (OfShort)$LAYOUT.select(groupElement("FocusStepNear"));
@@ -396,7 +396,7 @@ public class libraw_panasonic_makernotes_t {
         return FocusStepNear$LAYOUT;
     }
 
-    private static final long FocusStepNear$OFFSET = 56;
+    private static final long FocusStepNear$OFFSET = $LAYOUT.byteOffset(groupElement("FocusStepNear"));
 
     /**
      * Offset for field:
@@ -440,7 +440,7 @@ public class libraw_panasonic_makernotes_t {
         return FocusStepCount$LAYOUT;
     }
 
-    private static final long FocusStepCount$OFFSET = 58;
+    private static final long FocusStepCount$OFFSET = $LAYOUT.byteOffset(groupElement("FocusStepCount"));
 
     /**
      * Offset for field:
@@ -484,7 +484,7 @@ public class libraw_panasonic_makernotes_t {
         return ZoomPosition$LAYOUT;
     }
 
-    private static final long ZoomPosition$OFFSET = 60;
+    private static final long ZoomPosition$OFFSET = $LAYOUT.byteOffset(groupElement("ZoomPosition"));
 
     /**
      * Offset for field:
@@ -528,7 +528,7 @@ public class libraw_panasonic_makernotes_t {
         return LensManufacturer$LAYOUT;
     }
 
-    private static final long LensManufacturer$OFFSET = 64;
+    private static final long LensManufacturer$OFFSET = $LAYOUT.byteOffset(groupElement("LensManufacturer"));
 
     /**
      * Offset for field:

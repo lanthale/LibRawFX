@@ -59,7 +59,7 @@ public class fuji_q_table {
         return q_table$LAYOUT;
     }
 
-    private static final long q_table$OFFSET = 0;
+    private static final long q_table$OFFSET = $LAYOUT.byteOffset(groupElement("q_table"));
 
     /**
      * Offset for field:
@@ -103,7 +103,7 @@ public class fuji_q_table {
         return raw_bits$LAYOUT;
     }
 
-    private static final long raw_bits$OFFSET = 8;
+    private static final long raw_bits$OFFSET = $LAYOUT.byteOffset(groupElement("raw_bits"));
 
     /**
      * Offset for field:
@@ -147,7 +147,7 @@ public class fuji_q_table {
         return total_values$LAYOUT;
     }
 
-    private static final long total_values$OFFSET = 12;
+    private static final long total_values$OFFSET = $LAYOUT.byteOffset(groupElement("total_values"));
 
     /**
      * Offset for field:
@@ -191,7 +191,7 @@ public class fuji_q_table {
         return max_grad$LAYOUT;
     }
 
-    private static final long max_grad$OFFSET = 16;
+    private static final long max_grad$OFFSET = $LAYOUT.byteOffset(groupElement("max_grad"));
 
     /**
      * Offset for field:
@@ -235,7 +235,7 @@ public class fuji_q_table {
         return q_grad_mult$LAYOUT;
     }
 
-    private static final long q_grad_mult$OFFSET = 20;
+    private static final long q_grad_mult$OFFSET = $LAYOUT.byteOffset(groupElement("q_grad_mult"));
 
     /**
      * Offset for field:
@@ -279,7 +279,7 @@ public class fuji_q_table {
         return q_base$LAYOUT;
     }
 
-    private static final long q_base$OFFSET = 24;
+    private static final long q_base$OFFSET = $LAYOUT.byteOffset(groupElement("q_base"));
 
     /**
      * Offset for field:

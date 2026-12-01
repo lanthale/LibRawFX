@@ -50,9 +50,9 @@ import static java.lang.foreign.MemoryLayout.PathElement.*;
  * }, int, int)
  * }
  */
-public class progress_callback {
+public final class progress_callback {
 
-    progress_callback() {
+    private progress_callback() {
         // Should not be called directly
     }
 
@@ -93,9 +93,11 @@ public class progress_callback {
     /**
      * Invoke the upcall stub {@code funcPtr}, with given parameters
      */
-    public static int invoke(MemorySegment funcPtr,MemorySegment data, int stage, int iteration, int expected) {
+    public static int invoke(MemorySegment funcPtr, MemorySegment data, int stage, int iteration, int expected) {
         try {
             return (int) DOWN$MH.invokeExact(funcPtr, data, stage, iteration, expected);
+        } catch (Error | RuntimeException ex) {
+            throw ex;
         } catch (Throwable ex$) {
             throw new AssertionError("should not reach here", ex$);
         }

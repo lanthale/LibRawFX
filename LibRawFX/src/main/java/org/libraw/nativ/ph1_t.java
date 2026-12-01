@@ -64,7 +64,7 @@ public class ph1_t {
         return format$LAYOUT;
     }
 
-    private static final long format$OFFSET = 0;
+    private static final long format$OFFSET = $LAYOUT.byteOffset(groupElement("format"));
 
     /**
      * Offset for field:
@@ -108,7 +108,7 @@ public class ph1_t {
         return key_off$LAYOUT;
     }
 
-    private static final long key_off$OFFSET = 4;
+    private static final long key_off$OFFSET = $LAYOUT.byteOffset(groupElement("key_off"));
 
     /**
      * Offset for field:
@@ -152,7 +152,7 @@ public class ph1_t {
         return tag_21a$LAYOUT;
     }
 
-    private static final long tag_21a$OFFSET = 8;
+    private static final long tag_21a$OFFSET = $LAYOUT.byteOffset(groupElement("tag_21a"));
 
     /**
      * Offset for field:
@@ -196,7 +196,7 @@ public class ph1_t {
         return t_black$LAYOUT;
     }
 
-    private static final long t_black$OFFSET = 12;
+    private static final long t_black$OFFSET = $LAYOUT.byteOffset(groupElement("t_black"));
 
     /**
      * Offset for field:
@@ -240,7 +240,7 @@ public class ph1_t {
         return split_col$LAYOUT;
     }
 
-    private static final long split_col$OFFSET = 16;
+    private static final long split_col$OFFSET = $LAYOUT.byteOffset(groupElement("split_col"));
 
     /**
      * Offset for field:
@@ -284,7 +284,7 @@ public class ph1_t {
         return black_col$LAYOUT;
     }
 
-    private static final long black_col$OFFSET = 20;
+    private static final long black_col$OFFSET = $LAYOUT.byteOffset(groupElement("black_col"));
 
     /**
      * Offset for field:
@@ -328,7 +328,7 @@ public class ph1_t {
         return split_row$LAYOUT;
     }
 
-    private static final long split_row$OFFSET = 24;
+    private static final long split_row$OFFSET = $LAYOUT.byteOffset(groupElement("split_row"));
 
     /**
      * Offset for field:
@@ -372,7 +372,7 @@ public class ph1_t {
         return black_row$LAYOUT;
     }
 
-    private static final long black_row$OFFSET = 28;
+    private static final long black_row$OFFSET = $LAYOUT.byteOffset(groupElement("black_row"));
 
     /**
      * Offset for field:
@@ -416,7 +416,7 @@ public class ph1_t {
         return tag_210$LAYOUT;
     }
 
-    private static final long tag_210$OFFSET = 32;
+    private static final long tag_210$OFFSET = $LAYOUT.byteOffset(groupElement("tag_210"));
 
     /**
      * Offset for field:

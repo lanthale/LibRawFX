@@ -60,7 +60,7 @@ public class libraw_ricoh_makernotes_t {
         MemoryLayout.paddingLayout(4),
         libraw_h.C_DOUBLE.withName("FlashExposureComp"),
         libraw_h.C_DOUBLE.withName("ManualFlashOutput")
-    ).withName("$anon$585:11");
+    ).withName("$anon$621:11");
 
     /**
      * The layout of this struct
@@ -81,7 +81,7 @@ public class libraw_ricoh_makernotes_t {
         return AFStatus$LAYOUT;
     }
 
-    private static final long AFStatus$OFFSET = 0;
+    private static final long AFStatus$OFFSET = $LAYOUT.byteOffset(groupElement("AFStatus"));
 
     /**
      * Offset for field:
@@ -125,7 +125,7 @@ public class libraw_ricoh_makernotes_t {
         return AFAreaXPosition$LAYOUT;
     }
 
-    private static final long AFAreaXPosition$OFFSET = 4;
+    private static final long AFAreaXPosition$OFFSET = $LAYOUT.byteOffset(groupElement("AFAreaXPosition"));
 
     /**
      * Offset for field:
@@ -177,7 +177,7 @@ public class libraw_ricoh_makernotes_t {
      * }
      */
     public static int AFAreaXPosition(MemorySegment struct, long index0) {
-        return (int)AFAreaXPosition$ELEM_HANDLE.get(struct, 0L, index0);
+        return (int)AFAreaXPosition$ELEM_HANDLE.get(struct, AFAreaXPosition$OFFSET, index0);
     }
 
     /**
@@ -187,7 +187,7 @@ public class libraw_ricoh_makernotes_t {
      * }
      */
     public static void AFAreaXPosition(MemorySegment struct, long index0, int fieldValue) {
-        AFAreaXPosition$ELEM_HANDLE.set(struct, 0L, index0, fieldValue);
+        AFAreaXPosition$ELEM_HANDLE.set(struct, AFAreaXPosition$OFFSET, index0, fieldValue);
     }
 
     private static final SequenceLayout AFAreaYPosition$LAYOUT = (SequenceLayout)$LAYOUT.select(groupElement("AFAreaYPosition"));
@@ -202,7 +202,7 @@ public class libraw_ricoh_makernotes_t {
         return AFAreaYPosition$LAYOUT;
     }
 
-    private static final long AFAreaYPosition$OFFSET = 12;
+    private static final long AFAreaYPosition$OFFSET = $LAYOUT.byteOffset(groupElement("AFAreaYPosition"));
 
     /**
      * Offset for field:
@@ -254,7 +254,7 @@ public class libraw_ricoh_makernotes_t {
      * }
      */
     public static int AFAreaYPosition(MemorySegment struct, long index0) {
-        return (int)AFAreaYPosition$ELEM_HANDLE.get(struct, 0L, index0);
+        return (int)AFAreaYPosition$ELEM_HANDLE.get(struct, AFAreaYPosition$OFFSET, index0);
     }
 
     /**
@@ -264,7 +264,7 @@ public class libraw_ricoh_makernotes_t {
      * }
      */
     public static void AFAreaYPosition(MemorySegment struct, long index0, int fieldValue) {
-        AFAreaYPosition$ELEM_HANDLE.set(struct, 0L, index0, fieldValue);
+        AFAreaYPosition$ELEM_HANDLE.set(struct, AFAreaYPosition$OFFSET, index0, fieldValue);
     }
 
     private static final OfShort AFAreaMode$LAYOUT = (OfShort)$LAYOUT.select(groupElement("AFAreaMode"));
@@ -279,7 +279,7 @@ public class libraw_ricoh_makernotes_t {
         return AFAreaMode$LAYOUT;
     }
 
-    private static final long AFAreaMode$OFFSET = 20;
+    private static final long AFAreaMode$OFFSET = $LAYOUT.byteOffset(groupElement("AFAreaMode"));
 
     /**
      * Offset for field:
@@ -323,7 +323,7 @@ public class libraw_ricoh_makernotes_t {
         return SensorWidth$LAYOUT;
     }
 
-    private static final long SensorWidth$OFFSET = 24;
+    private static final long SensorWidth$OFFSET = $LAYOUT.byteOffset(groupElement("SensorWidth"));
 
     /**
      * Offset for field:
@@ -367,7 +367,7 @@ public class libraw_ricoh_makernotes_t {
         return SensorHeight$LAYOUT;
     }
 
-    private static final long SensorHeight$OFFSET = 28;
+    private static final long SensorHeight$OFFSET = $LAYOUT.byteOffset(groupElement("SensorHeight"));
 
     /**
      * Offset for field:
@@ -411,7 +411,7 @@ public class libraw_ricoh_makernotes_t {
         return CroppedImageWidth$LAYOUT;
     }
 
-    private static final long CroppedImageWidth$OFFSET = 32;
+    private static final long CroppedImageWidth$OFFSET = $LAYOUT.byteOffset(groupElement("CroppedImageWidth"));
 
     /**
      * Offset for field:
@@ -455,7 +455,7 @@ public class libraw_ricoh_makernotes_t {
         return CroppedImageHeight$LAYOUT;
     }
 
-    private static final long CroppedImageHeight$OFFSET = 36;
+    private static final long CroppedImageHeight$OFFSET = $LAYOUT.byteOffset(groupElement("CroppedImageHeight"));
 
     /**
      * Offset for field:
@@ -499,7 +499,7 @@ public class libraw_ricoh_makernotes_t {
         return WideAdapter$LAYOUT;
     }
 
-    private static final long WideAdapter$OFFSET = 40;
+    private static final long WideAdapter$OFFSET = $LAYOUT.byteOffset(groupElement("WideAdapter"));
 
     /**
      * Offset for field:
@@ -543,7 +543,7 @@ public class libraw_ricoh_makernotes_t {
         return CropMode$LAYOUT;
     }
 
-    private static final long CropMode$OFFSET = 42;
+    private static final long CropMode$OFFSET = $LAYOUT.byteOffset(groupElement("CropMode"));
 
     /**
      * Offset for field:
@@ -587,7 +587,7 @@ public class libraw_ricoh_makernotes_t {
         return NDFilter$LAYOUT;
     }
 
-    private static final long NDFilter$OFFSET = 44;
+    private static final long NDFilter$OFFSET = $LAYOUT.byteOffset(groupElement("NDFilter"));
 
     /**
      * Offset for field:
@@ -631,7 +631,7 @@ public class libraw_ricoh_makernotes_t {
         return AutoBracketing$LAYOUT;
     }
 
-    private static final long AutoBracketing$OFFSET = 46;
+    private static final long AutoBracketing$OFFSET = $LAYOUT.byteOffset(groupElement("AutoBracketing"));
 
     /**
      * Offset for field:
@@ -675,7 +675,7 @@ public class libraw_ricoh_makernotes_t {
         return MacroMode$LAYOUT;
     }
 
-    private static final long MacroMode$OFFSET = 48;
+    private static final long MacroMode$OFFSET = $LAYOUT.byteOffset(groupElement("MacroMode"));
 
     /**
      * Offset for field:
@@ -719,7 +719,7 @@ public class libraw_ricoh_makernotes_t {
         return FlashMode$LAYOUT;
     }
 
-    private static final long FlashMode$OFFSET = 50;
+    private static final long FlashMode$OFFSET = $LAYOUT.byteOffset(groupElement("FlashMode"));
 
     /**
      * Offset for field:
@@ -763,7 +763,7 @@ public class libraw_ricoh_makernotes_t {
         return FlashExposureComp$LAYOUT;
     }
 
-    private static final long FlashExposureComp$OFFSET = 56;
+    private static final long FlashExposureComp$OFFSET = $LAYOUT.byteOffset(groupElement("FlashExposureComp"));
 
     /**
      * Offset for field:
@@ -807,7 +807,7 @@ public class libraw_ricoh_makernotes_t {
         return ManualFlashOutput$LAYOUT;
     }
 
-    private static final long ManualFlashOutput$OFFSET = 64;
+    private static final long ManualFlashOutput$OFFSET = $LAYOUT.byteOffset(groupElement("ManualFlashOutput"));
 
     /**
      * Offset for field:

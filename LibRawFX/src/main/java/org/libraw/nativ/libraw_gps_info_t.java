@@ -44,7 +44,7 @@ public class libraw_gps_info_t {
         libraw_h.C_CHAR.withName("gpsstatus"),
         libraw_h.C_CHAR.withName("gpsparsed"),
         MemoryLayout.paddingLayout(3)
-    ).withName("$anon$828:11");
+    ).withName("$anon$870:11");
 
     /**
      * The layout of this struct
@@ -65,7 +65,7 @@ public class libraw_gps_info_t {
         return latitude$LAYOUT;
     }
 
-    private static final long latitude$OFFSET = 0;
+    private static final long latitude$OFFSET = $LAYOUT.byteOffset(groupElement("latitude"));
 
     /**
      * Offset for field:
@@ -117,7 +117,7 @@ public class libraw_gps_info_t {
      * }
      */
     public static float latitude(MemorySegment struct, long index0) {
-        return (float)latitude$ELEM_HANDLE.get(struct, 0L, index0);
+        return (float)latitude$ELEM_HANDLE.get(struct, latitude$OFFSET, index0);
     }
 
     /**
@@ -127,7 +127,7 @@ public class libraw_gps_info_t {
      * }
      */
     public static void latitude(MemorySegment struct, long index0, float fieldValue) {
-        latitude$ELEM_HANDLE.set(struct, 0L, index0, fieldValue);
+        latitude$ELEM_HANDLE.set(struct, latitude$OFFSET, index0, fieldValue);
     }
 
     private static final SequenceLayout longitude$LAYOUT = (SequenceLayout)$LAYOUT.select(groupElement("longitude"));
@@ -142,7 +142,7 @@ public class libraw_gps_info_t {
         return longitude$LAYOUT;
     }
 
-    private static final long longitude$OFFSET = 12;
+    private static final long longitude$OFFSET = $LAYOUT.byteOffset(groupElement("longitude"));
 
     /**
      * Offset for field:
@@ -194,7 +194,7 @@ public class libraw_gps_info_t {
      * }
      */
     public static float longitude(MemorySegment struct, long index0) {
-        return (float)longitude$ELEM_HANDLE.get(struct, 0L, index0);
+        return (float)longitude$ELEM_HANDLE.get(struct, longitude$OFFSET, index0);
     }
 
     /**
@@ -204,7 +204,7 @@ public class libraw_gps_info_t {
      * }
      */
     public static void longitude(MemorySegment struct, long index0, float fieldValue) {
-        longitude$ELEM_HANDLE.set(struct, 0L, index0, fieldValue);
+        longitude$ELEM_HANDLE.set(struct, longitude$OFFSET, index0, fieldValue);
     }
 
     private static final SequenceLayout gpstimestamp$LAYOUT = (SequenceLayout)$LAYOUT.select(groupElement("gpstimestamp"));
@@ -219,7 +219,7 @@ public class libraw_gps_info_t {
         return gpstimestamp$LAYOUT;
     }
 
-    private static final long gpstimestamp$OFFSET = 24;
+    private static final long gpstimestamp$OFFSET = $LAYOUT.byteOffset(groupElement("gpstimestamp"));
 
     /**
      * Offset for field:
@@ -271,7 +271,7 @@ public class libraw_gps_info_t {
      * }
      */
     public static float gpstimestamp(MemorySegment struct, long index0) {
-        return (float)gpstimestamp$ELEM_HANDLE.get(struct, 0L, index0);
+        return (float)gpstimestamp$ELEM_HANDLE.get(struct, gpstimestamp$OFFSET, index0);
     }
 
     /**
@@ -281,7 +281,7 @@ public class libraw_gps_info_t {
      * }
      */
     public static void gpstimestamp(MemorySegment struct, long index0, float fieldValue) {
-        gpstimestamp$ELEM_HANDLE.set(struct, 0L, index0, fieldValue);
+        gpstimestamp$ELEM_HANDLE.set(struct, gpstimestamp$OFFSET, index0, fieldValue);
     }
 
     private static final OfFloat altitude$LAYOUT = (OfFloat)$LAYOUT.select(groupElement("altitude"));
@@ -296,7 +296,7 @@ public class libraw_gps_info_t {
         return altitude$LAYOUT;
     }
 
-    private static final long altitude$OFFSET = 36;
+    private static final long altitude$OFFSET = $LAYOUT.byteOffset(groupElement("altitude"));
 
     /**
      * Offset for field:
@@ -340,7 +340,7 @@ public class libraw_gps_info_t {
         return altref$LAYOUT;
     }
 
-    private static final long altref$OFFSET = 40;
+    private static final long altref$OFFSET = $LAYOUT.byteOffset(groupElement("altref"));
 
     /**
      * Offset for field:
@@ -384,7 +384,7 @@ public class libraw_gps_info_t {
         return latref$LAYOUT;
     }
 
-    private static final long latref$OFFSET = 41;
+    private static final long latref$OFFSET = $LAYOUT.byteOffset(groupElement("latref"));
 
     /**
      * Offset for field:
@@ -428,7 +428,7 @@ public class libraw_gps_info_t {
         return longref$LAYOUT;
     }
 
-    private static final long longref$OFFSET = 42;
+    private static final long longref$OFFSET = $LAYOUT.byteOffset(groupElement("longref"));
 
     /**
      * Offset for field:
@@ -472,7 +472,7 @@ public class libraw_gps_info_t {
         return gpsstatus$LAYOUT;
     }
 
-    private static final long gpsstatus$OFFSET = 43;
+    private static final long gpsstatus$OFFSET = $LAYOUT.byteOffset(groupElement("gpsstatus"));
 
     /**
      * Offset for field:
@@ -516,7 +516,7 @@ public class libraw_gps_info_t {
         return gpsparsed$LAYOUT;
     }
 
-    private static final long gpsparsed$OFFSET = 44;
+    private static final long gpsparsed$OFFSET = $LAYOUT.byteOffset(groupElement("gpsparsed"));
 
     /**
      * Offset for field:

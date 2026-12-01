@@ -61,7 +61,7 @@ public class internal_data_t {
         return input$LAYOUT;
     }
 
-    private static final long input$OFFSET = 0;
+    private static final long input$OFFSET = $LAYOUT.byteOffset(groupElement("input"));
 
     /**
      * Offset for field:
@@ -105,7 +105,7 @@ public class internal_data_t {
         return output$LAYOUT;
     }
 
-    private static final long output$OFFSET = 8;
+    private static final long output$OFFSET = $LAYOUT.byteOffset(groupElement("output"));
 
     /**
      * Offset for field:
@@ -149,7 +149,7 @@ public class internal_data_t {
         return input_internal$LAYOUT;
     }
 
-    private static final long input_internal$OFFSET = 16;
+    private static final long input_internal$OFFSET = $LAYOUT.byteOffset(groupElement("input_internal"));
 
     /**
      * Offset for field:
@@ -193,7 +193,7 @@ public class internal_data_t {
         return meta_data$LAYOUT;
     }
 
-    private static final long meta_data$OFFSET = 24;
+    private static final long meta_data$OFFSET = $LAYOUT.byteOffset(groupElement("meta_data"));
 
     /**
      * Offset for field:
@@ -237,7 +237,7 @@ public class internal_data_t {
         return profile_offset$LAYOUT;
     }
 
-    private static final long profile_offset$OFFSET = 32;
+    private static final long profile_offset$OFFSET = $LAYOUT.byteOffset(groupElement("profile_offset"));
 
     /**
      * Offset for field:
@@ -281,7 +281,7 @@ public class internal_data_t {
         return toffset$LAYOUT;
     }
 
-    private static final long toffset$OFFSET = 40;
+    private static final long toffset$OFFSET = $LAYOUT.byteOffset(groupElement("toffset"));
 
     /**
      * Offset for field:
@@ -325,7 +325,7 @@ public class internal_data_t {
         return pana_black$LAYOUT;
     }
 
-    private static final long pana_black$OFFSET = 48;
+    private static final long pana_black$OFFSET = $LAYOUT.byteOffset(groupElement("pana_black"));
 
     /**
      * Offset for field:
@@ -377,7 +377,7 @@ public class internal_data_t {
      * }
      */
     public static int pana_black(MemorySegment struct, long index0) {
-        return (int)pana_black$ELEM_HANDLE.get(struct, 0L, index0);
+        return (int)pana_black$ELEM_HANDLE.get(struct, pana_black$OFFSET, index0);
     }
 
     /**
@@ -387,7 +387,7 @@ public class internal_data_t {
      * }
      */
     public static void pana_black(MemorySegment struct, long index0, int fieldValue) {
-        pana_black$ELEM_HANDLE.set(struct, 0L, index0, fieldValue);
+        pana_black$ELEM_HANDLE.set(struct, pana_black$OFFSET, index0, fieldValue);
     }
 
     /**

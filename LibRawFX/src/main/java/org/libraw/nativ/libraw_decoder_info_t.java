@@ -30,7 +30,7 @@ public class libraw_decoder_info_t {
         libraw_h.C_POINTER.withName("decoder_name"),
         libraw_h.C_INT.withName("decoder_flags"),
         MemoryLayout.paddingLayout(4)
-    ).withName("$anon$120:11");
+    ).withName("$anon$130:11");
 
     /**
      * The layout of this struct
@@ -51,7 +51,7 @@ public class libraw_decoder_info_t {
         return decoder_name$LAYOUT;
     }
 
-    private static final long decoder_name$OFFSET = 0;
+    private static final long decoder_name$OFFSET = $LAYOUT.byteOffset(groupElement("decoder_name"));
 
     /**
      * Offset for field:
@@ -95,7 +95,7 @@ public class libraw_decoder_info_t {
         return decoder_flags$LAYOUT;
     }
 
-    private static final long decoder_flags$OFFSET = 8;
+    private static final long decoder_flags$OFFSET = $LAYOUT.byteOffset(groupElement("decoder_flags"));
 
     /**
      * Offset for field:

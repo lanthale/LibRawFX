@@ -98,7 +98,7 @@ public class crx_data_header_t {
         return version$LAYOUT;
     }
 
-    private static final long version$OFFSET = 0;
+    private static final long version$OFFSET = $LAYOUT.byteOffset(groupElement("version"));
 
     /**
      * Offset for field:
@@ -142,7 +142,7 @@ public class crx_data_header_t {
         return f_width$LAYOUT;
     }
 
-    private static final long f_width$OFFSET = 4;
+    private static final long f_width$OFFSET = $LAYOUT.byteOffset(groupElement("f_width"));
 
     /**
      * Offset for field:
@@ -186,7 +186,7 @@ public class crx_data_header_t {
         return f_height$LAYOUT;
     }
 
-    private static final long f_height$OFFSET = 8;
+    private static final long f_height$OFFSET = $LAYOUT.byteOffset(groupElement("f_height"));
 
     /**
      * Offset for field:
@@ -230,7 +230,7 @@ public class crx_data_header_t {
         return tileWidth$LAYOUT;
     }
 
-    private static final long tileWidth$OFFSET = 12;
+    private static final long tileWidth$OFFSET = $LAYOUT.byteOffset(groupElement("tileWidth"));
 
     /**
      * Offset for field:
@@ -274,7 +274,7 @@ public class crx_data_header_t {
         return tileHeight$LAYOUT;
     }
 
-    private static final long tileHeight$OFFSET = 16;
+    private static final long tileHeight$OFFSET = $LAYOUT.byteOffset(groupElement("tileHeight"));
 
     /**
      * Offset for field:
@@ -318,7 +318,7 @@ public class crx_data_header_t {
         return nBits$LAYOUT;
     }
 
-    private static final long nBits$OFFSET = 20;
+    private static final long nBits$OFFSET = $LAYOUT.byteOffset(groupElement("nBits"));
 
     /**
      * Offset for field:
@@ -362,7 +362,7 @@ public class crx_data_header_t {
         return nPlanes$LAYOUT;
     }
 
-    private static final long nPlanes$OFFSET = 24;
+    private static final long nPlanes$OFFSET = $LAYOUT.byteOffset(groupElement("nPlanes"));
 
     /**
      * Offset for field:
@@ -406,7 +406,7 @@ public class crx_data_header_t {
         return cfaLayout$LAYOUT;
     }
 
-    private static final long cfaLayout$OFFSET = 28;
+    private static final long cfaLayout$OFFSET = $LAYOUT.byteOffset(groupElement("cfaLayout"));
 
     /**
      * Offset for field:
@@ -450,7 +450,7 @@ public class crx_data_header_t {
         return encType$LAYOUT;
     }
 
-    private static final long encType$OFFSET = 32;
+    private static final long encType$OFFSET = $LAYOUT.byteOffset(groupElement("encType"));
 
     /**
      * Offset for field:
@@ -494,7 +494,7 @@ public class crx_data_header_t {
         return imageLevels$LAYOUT;
     }
 
-    private static final long imageLevels$OFFSET = 36;
+    private static final long imageLevels$OFFSET = $LAYOUT.byteOffset(groupElement("imageLevels"));
 
     /**
      * Offset for field:
@@ -538,7 +538,7 @@ public class crx_data_header_t {
         return hasTileCols$LAYOUT;
     }
 
-    private static final long hasTileCols$OFFSET = 40;
+    private static final long hasTileCols$OFFSET = $LAYOUT.byteOffset(groupElement("hasTileCols"));
 
     /**
      * Offset for field:
@@ -582,7 +582,7 @@ public class crx_data_header_t {
         return hasTileRows$LAYOUT;
     }
 
-    private static final long hasTileRows$OFFSET = 44;
+    private static final long hasTileRows$OFFSET = $LAYOUT.byteOffset(groupElement("hasTileRows"));
 
     /**
      * Offset for field:
@@ -626,7 +626,7 @@ public class crx_data_header_t {
         return mdatHdrSize$LAYOUT;
     }
 
-    private static final long mdatHdrSize$OFFSET = 48;
+    private static final long mdatHdrSize$OFFSET = $LAYOUT.byteOffset(groupElement("mdatHdrSize"));
 
     /**
      * Offset for field:
@@ -670,7 +670,7 @@ public class crx_data_header_t {
         return medianBits$LAYOUT;
     }
 
-    private static final long medianBits$OFFSET = 52;
+    private static final long medianBits$OFFSET = $LAYOUT.byteOffset(groupElement("medianBits"));
 
     /**
      * Offset for field:
@@ -714,7 +714,7 @@ public class crx_data_header_t {
         return MediaSize$LAYOUT;
     }
 
-    private static final long MediaSize$OFFSET = 56;
+    private static final long MediaSize$OFFSET = $LAYOUT.byteOffset(groupElement("MediaSize"));
 
     /**
      * Offset for field:
@@ -758,7 +758,7 @@ public class crx_data_header_t {
         return MediaOffset$LAYOUT;
     }
 
-    private static final long MediaOffset$OFFSET = 64;
+    private static final long MediaOffset$OFFSET = $LAYOUT.byteOffset(groupElement("MediaOffset"));
 
     /**
      * Offset for field:
@@ -802,7 +802,7 @@ public class crx_data_header_t {
         return MediaType$LAYOUT;
     }
 
-    private static final long MediaType$OFFSET = 72;
+    private static final long MediaType$OFFSET = $LAYOUT.byteOffset(groupElement("MediaType"));
 
     /**
      * Offset for field:
@@ -846,7 +846,7 @@ public class crx_data_header_t {
         return stsc_data$LAYOUT;
     }
 
-    private static final long stsc_data$OFFSET = 80;
+    private static final long stsc_data$OFFSET = $LAYOUT.byteOffset(groupElement("stsc_data"));
 
     /**
      * Offset for field:
@@ -890,7 +890,7 @@ public class crx_data_header_t {
         return stsc_count$LAYOUT;
     }
 
-    private static final long stsc_count$OFFSET = 88;
+    private static final long stsc_count$OFFSET = $LAYOUT.byteOffset(groupElement("stsc_count"));
 
     /**
      * Offset for field:
@@ -934,7 +934,7 @@ public class crx_data_header_t {
         return sample_count$LAYOUT;
     }
 
-    private static final long sample_count$OFFSET = 92;
+    private static final long sample_count$OFFSET = $LAYOUT.byteOffset(groupElement("sample_count"));
 
     /**
      * Offset for field:
@@ -978,7 +978,7 @@ public class crx_data_header_t {
         return sample_size$LAYOUT;
     }
 
-    private static final long sample_size$OFFSET = 96;
+    private static final long sample_size$OFFSET = $LAYOUT.byteOffset(groupElement("sample_size"));
 
     /**
      * Offset for field:
@@ -1022,7 +1022,7 @@ public class crx_data_header_t {
         return sample_sizes$LAYOUT;
     }
 
-    private static final long sample_sizes$OFFSET = 104;
+    private static final long sample_sizes$OFFSET = $LAYOUT.byteOffset(groupElement("sample_sizes"));
 
     /**
      * Offset for field:
@@ -1066,7 +1066,7 @@ public class crx_data_header_t {
         return chunk_count$LAYOUT;
     }
 
-    private static final long chunk_count$OFFSET = 112;
+    private static final long chunk_count$OFFSET = $LAYOUT.byteOffset(groupElement("chunk_count"));
 
     /**
      * Offset for field:
@@ -1110,7 +1110,7 @@ public class crx_data_header_t {
         return chunk_offsets$LAYOUT;
     }
 
-    private static final long chunk_offsets$OFFSET = 120;
+    private static final long chunk_offsets$OFFSET = $LAYOUT.byteOffset(groupElement("chunk_offsets"));
 
     /**
      * Offset for field:

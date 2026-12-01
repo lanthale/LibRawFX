@@ -41,7 +41,7 @@ public class libraw_thumbnail_item_t {
         libraw_h.C_INT.withName("tmisc"),
         MemoryLayout.paddingLayout(4),
         libraw_h.C_LONG_LONG.withName("toffset")
-    ).withName("$anon$813:11");
+    ).withName("$anon$855:11");
 
     /**
      * The layout of this struct
@@ -62,7 +62,7 @@ public class libraw_thumbnail_item_t {
         return tformat$LAYOUT;
     }
 
-    private static final long tformat$OFFSET = 0;
+    private static final long tformat$OFFSET = $LAYOUT.byteOffset(groupElement("tformat"));
 
     /**
      * Offset for field:
@@ -106,7 +106,7 @@ public class libraw_thumbnail_item_t {
         return twidth$LAYOUT;
     }
 
-    private static final long twidth$OFFSET = 4;
+    private static final long twidth$OFFSET = $LAYOUT.byteOffset(groupElement("twidth"));
 
     /**
      * Offset for field:
@@ -150,7 +150,7 @@ public class libraw_thumbnail_item_t {
         return theight$LAYOUT;
     }
 
-    private static final long theight$OFFSET = 6;
+    private static final long theight$OFFSET = $LAYOUT.byteOffset(groupElement("theight"));
 
     /**
      * Offset for field:
@@ -194,7 +194,7 @@ public class libraw_thumbnail_item_t {
         return tflip$LAYOUT;
     }
 
-    private static final long tflip$OFFSET = 8;
+    private static final long tflip$OFFSET = $LAYOUT.byteOffset(groupElement("tflip"));
 
     /**
      * Offset for field:
@@ -238,7 +238,7 @@ public class libraw_thumbnail_item_t {
         return tlength$LAYOUT;
     }
 
-    private static final long tlength$OFFSET = 12;
+    private static final long tlength$OFFSET = $LAYOUT.byteOffset(groupElement("tlength"));
 
     /**
      * Offset for field:
@@ -282,7 +282,7 @@ public class libraw_thumbnail_item_t {
         return tmisc$LAYOUT;
     }
 
-    private static final long tmisc$OFFSET = 16;
+    private static final long tmisc$OFFSET = $LAYOUT.byteOffset(groupElement("tmisc"));
 
     /**
      * Offset for field:
@@ -326,7 +326,7 @@ public class libraw_thumbnail_item_t {
         return toffset$LAYOUT;
     }
 
-    private static final long toffset$OFFSET = 24;
+    private static final long toffset$OFFSET = $LAYOUT.byteOffset(groupElement("toffset"));
 
     /**
      * Offset for field:

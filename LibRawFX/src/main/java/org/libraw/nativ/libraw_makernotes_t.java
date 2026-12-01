@@ -42,6 +42,7 @@ public class libraw_makernotes_t {
         libraw_nikon_makernotes_t.layout().withName("nikon"),
         libraw_hasselblad_makernotes_t.layout().withName("hasselblad"),
         libraw_fuji_info_t.layout().withName("fuji"),
+        MemoryLayout.paddingLayout(4),
         libraw_olympus_makernotes_t.layout().withName("olympus"),
         libraw_sony_info_t.layout().withName("sony"),
         libraw_kodak_makernotes_t.layout().withName("kodak"),
@@ -52,7 +53,7 @@ public class libraw_makernotes_t {
         libraw_ricoh_makernotes_t.layout().withName("ricoh"),
         libraw_samsung_makernotes_t.layout().withName("samsung"),
         libraw_metadata_common_t.layout().withName("common")
-    ).withName("$anon$1028:11");
+    ).withName("$anon$1071:11");
 
     /**
      * The layout of this struct
@@ -73,7 +74,7 @@ public class libraw_makernotes_t {
         return canon$LAYOUT;
     }
 
-    private static final long canon$OFFSET = 0;
+    private static final long canon$OFFSET = $LAYOUT.byteOffset(groupElement("canon"));
 
     /**
      * Offset for field:
@@ -117,7 +118,7 @@ public class libraw_makernotes_t {
         return nikon$LAYOUT;
     }
 
-    private static final long nikon$OFFSET = 168;
+    private static final long nikon$OFFSET = $LAYOUT.byteOffset(groupElement("nikon"));
 
     /**
      * Offset for field:
@@ -161,7 +162,7 @@ public class libraw_makernotes_t {
         return hasselblad$LAYOUT;
     }
 
-    private static final long hasselblad$OFFSET = 392;
+    private static final long hasselblad$OFFSET = $LAYOUT.byteOffset(groupElement("hasselblad"));
 
     /**
      * Offset for field:
@@ -205,7 +206,7 @@ public class libraw_makernotes_t {
         return fuji$LAYOUT;
     }
 
-    private static final long fuji$OFFSET = 776;
+    private static final long fuji$OFFSET = $LAYOUT.byteOffset(groupElement("fuji"));
 
     /**
      * Offset for field:
@@ -249,7 +250,7 @@ public class libraw_makernotes_t {
         return olympus$LAYOUT;
     }
 
-    private static final long olympus$OFFSET = 1056;
+    private static final long olympus$OFFSET = $LAYOUT.byteOffset(groupElement("olympus"));
 
     /**
      * Offset for field:
@@ -293,7 +294,7 @@ public class libraw_makernotes_t {
         return sony$LAYOUT;
     }
 
-    private static final long sony$OFFSET = 1464;
+    private static final long sony$OFFSET = $LAYOUT.byteOffset(groupElement("sony"));
 
     /**
      * Offset for field:
@@ -337,7 +338,7 @@ public class libraw_makernotes_t {
         return kodak$LAYOUT;
     }
 
-    private static final long kodak$OFFSET = 1644;
+    private static final long kodak$OFFSET = $LAYOUT.byteOffset(groupElement("kodak"));
 
     /**
      * Offset for field:
@@ -381,7 +382,7 @@ public class libraw_makernotes_t {
         return panasonic$LAYOUT;
     }
 
-    private static final long panasonic$OFFSET = 1888;
+    private static final long panasonic$OFFSET = $LAYOUT.byteOffset(groupElement("panasonic"));
 
     /**
      * Offset for field:
@@ -425,7 +426,7 @@ public class libraw_makernotes_t {
         return pentax$LAYOUT;
     }
 
-    private static final long pentax$OFFSET = 1956;
+    private static final long pentax$OFFSET = $LAYOUT.byteOffset(groupElement("pentax"));
 
     /**
      * Offset for field:
@@ -469,7 +470,7 @@ public class libraw_makernotes_t {
         return phaseone$LAYOUT;
     }
 
-    private static final long phaseone$OFFSET = 1988;
+    private static final long phaseone$OFFSET = $LAYOUT.byteOffset(groupElement("phaseone"));
 
     /**
      * Offset for field:
@@ -513,7 +514,7 @@ public class libraw_makernotes_t {
         return ricoh$LAYOUT;
     }
 
-    private static final long ricoh$OFFSET = 2440;
+    private static final long ricoh$OFFSET = $LAYOUT.byteOffset(groupElement("ricoh"));
 
     /**
      * Offset for field:
@@ -557,7 +558,7 @@ public class libraw_makernotes_t {
         return samsung$LAYOUT;
     }
 
-    private static final long samsung$OFFSET = 2512;
+    private static final long samsung$OFFSET = $LAYOUT.byteOffset(groupElement("samsung"));
 
     /**
      * Offset for field:
@@ -601,7 +602,7 @@ public class libraw_makernotes_t {
         return common$LAYOUT;
     }
 
-    private static final long common$OFFSET = 2648;
+    private static final long common$OFFSET = $LAYOUT.byteOffset(groupElement("common"));
 
     /**
      * Offset for field:

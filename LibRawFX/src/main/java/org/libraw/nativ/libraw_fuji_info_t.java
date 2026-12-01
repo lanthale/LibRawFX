@@ -24,6 +24,8 @@ import static java.lang.foreign.MemoryLayout.PathElement.*;
  *     ushort DRangePriority;
  *     ushort DRangePriorityAuto;
  *     ushort DRangePriorityFixed;
+ *     char FujiModel[33];
+ *     char FujiModel2[33];
  *     float BrightnessCompensation;
  *     ushort FocusMode;
  *     ushort AFMode;
@@ -73,6 +75,9 @@ public class libraw_fuji_info_t {
         libraw_h.C_SHORT.withName("DRangePriority"),
         libraw_h.C_SHORT.withName("DRangePriorityAuto"),
         libraw_h.C_SHORT.withName("DRangePriorityFixed"),
+        MemoryLayout.sequenceLayout(33, libraw_h.C_CHAR).withName("FujiModel"),
+        MemoryLayout.sequenceLayout(33, libraw_h.C_CHAR).withName("FujiModel2"),
+        MemoryLayout.paddingLayout(2),
         libraw_h.C_FLOAT.withName("BrightnessCompensation"),
         libraw_h.C_SHORT.withName("FocusMode"),
         libraw_h.C_SHORT.withName("AFMode"),
@@ -107,7 +112,7 @@ public class libraw_fuji_info_t {
         libraw_h.C_INT.withName("SeriesLength"),
         MemoryLayout.sequenceLayout(2, libraw_h.C_FLOAT).withName("PixelShiftOffset"),
         libraw_h.C_INT.withName("ImageCount")
-    ).withName("$anon$362:11");
+    ).withName("$anon$380:11");
 
     /**
      * The layout of this struct
@@ -128,7 +133,7 @@ public class libraw_fuji_info_t {
         return ExpoMidPointShift$LAYOUT;
     }
 
-    private static final long ExpoMidPointShift$OFFSET = 0;
+    private static final long ExpoMidPointShift$OFFSET = $LAYOUT.byteOffset(groupElement("ExpoMidPointShift"));
 
     /**
      * Offset for field:
@@ -172,7 +177,7 @@ public class libraw_fuji_info_t {
         return DynamicRange$LAYOUT;
     }
 
-    private static final long DynamicRange$OFFSET = 4;
+    private static final long DynamicRange$OFFSET = $LAYOUT.byteOffset(groupElement("DynamicRange"));
 
     /**
      * Offset for field:
@@ -216,7 +221,7 @@ public class libraw_fuji_info_t {
         return FilmMode$LAYOUT;
     }
 
-    private static final long FilmMode$OFFSET = 6;
+    private static final long FilmMode$OFFSET = $LAYOUT.byteOffset(groupElement("FilmMode"));
 
     /**
      * Offset for field:
@@ -260,7 +265,7 @@ public class libraw_fuji_info_t {
         return DynamicRangeSetting$LAYOUT;
     }
 
-    private static final long DynamicRangeSetting$OFFSET = 8;
+    private static final long DynamicRangeSetting$OFFSET = $LAYOUT.byteOffset(groupElement("DynamicRangeSetting"));
 
     /**
      * Offset for field:
@@ -304,7 +309,7 @@ public class libraw_fuji_info_t {
         return DevelopmentDynamicRange$LAYOUT;
     }
 
-    private static final long DevelopmentDynamicRange$OFFSET = 10;
+    private static final long DevelopmentDynamicRange$OFFSET = $LAYOUT.byteOffset(groupElement("DevelopmentDynamicRange"));
 
     /**
      * Offset for field:
@@ -348,7 +353,7 @@ public class libraw_fuji_info_t {
         return AutoDynamicRange$LAYOUT;
     }
 
-    private static final long AutoDynamicRange$OFFSET = 12;
+    private static final long AutoDynamicRange$OFFSET = $LAYOUT.byteOffset(groupElement("AutoDynamicRange"));
 
     /**
      * Offset for field:
@@ -392,7 +397,7 @@ public class libraw_fuji_info_t {
         return DRangePriority$LAYOUT;
     }
 
-    private static final long DRangePriority$OFFSET = 14;
+    private static final long DRangePriority$OFFSET = $LAYOUT.byteOffset(groupElement("DRangePriority"));
 
     /**
      * Offset for field:
@@ -436,7 +441,7 @@ public class libraw_fuji_info_t {
         return DRangePriorityAuto$LAYOUT;
     }
 
-    private static final long DRangePriorityAuto$OFFSET = 16;
+    private static final long DRangePriorityAuto$OFFSET = $LAYOUT.byteOffset(groupElement("DRangePriorityAuto"));
 
     /**
      * Offset for field:
@@ -480,7 +485,7 @@ public class libraw_fuji_info_t {
         return DRangePriorityFixed$LAYOUT;
     }
 
-    private static final long DRangePriorityFixed$OFFSET = 18;
+    private static final long DRangePriorityFixed$OFFSET = $LAYOUT.byteOffset(groupElement("DRangePriorityFixed"));
 
     /**
      * Offset for field:
@@ -512,6 +517,160 @@ public class libraw_fuji_info_t {
         struct.set(DRangePriorityFixed$LAYOUT, DRangePriorityFixed$OFFSET, fieldValue);
     }
 
+    private static final SequenceLayout FujiModel$LAYOUT = (SequenceLayout)$LAYOUT.select(groupElement("FujiModel"));
+
+    /**
+     * Layout for field:
+     * {@snippet lang=c :
+     * char FujiModel[33]
+     * }
+     */
+    public static final SequenceLayout FujiModel$layout() {
+        return FujiModel$LAYOUT;
+    }
+
+    private static final long FujiModel$OFFSET = $LAYOUT.byteOffset(groupElement("FujiModel"));
+
+    /**
+     * Offset for field:
+     * {@snippet lang=c :
+     * char FujiModel[33]
+     * }
+     */
+    public static final long FujiModel$offset() {
+        return FujiModel$OFFSET;
+    }
+
+    /**
+     * Getter for field:
+     * {@snippet lang=c :
+     * char FujiModel[33]
+     * }
+     */
+    public static MemorySegment FujiModel(MemorySegment struct) {
+        return struct.asSlice(FujiModel$OFFSET, FujiModel$LAYOUT.byteSize());
+    }
+
+    /**
+     * Setter for field:
+     * {@snippet lang=c :
+     * char FujiModel[33]
+     * }
+     */
+    public static void FujiModel(MemorySegment struct, MemorySegment fieldValue) {
+        MemorySegment.copy(fieldValue, 0L, struct, FujiModel$OFFSET, FujiModel$LAYOUT.byteSize());
+    }
+
+    private static long[] FujiModel$DIMS = { 33 };
+
+    /**
+     * Dimensions for array field:
+     * {@snippet lang=c :
+     * char FujiModel[33]
+     * }
+     */
+    public static long[] FujiModel$dimensions() {
+        return FujiModel$DIMS;
+    }
+    private static final VarHandle FujiModel$ELEM_HANDLE = FujiModel$LAYOUT.varHandle(sequenceElement());
+
+    /**
+     * Indexed getter for field:
+     * {@snippet lang=c :
+     * char FujiModel[33]
+     * }
+     */
+    public static byte FujiModel(MemorySegment struct, long index0) {
+        return (byte)FujiModel$ELEM_HANDLE.get(struct, FujiModel$OFFSET, index0);
+    }
+
+    /**
+     * Indexed setter for field:
+     * {@snippet lang=c :
+     * char FujiModel[33]
+     * }
+     */
+    public static void FujiModel(MemorySegment struct, long index0, byte fieldValue) {
+        FujiModel$ELEM_HANDLE.set(struct, FujiModel$OFFSET, index0, fieldValue);
+    }
+
+    private static final SequenceLayout FujiModel2$LAYOUT = (SequenceLayout)$LAYOUT.select(groupElement("FujiModel2"));
+
+    /**
+     * Layout for field:
+     * {@snippet lang=c :
+     * char FujiModel2[33]
+     * }
+     */
+    public static final SequenceLayout FujiModel2$layout() {
+        return FujiModel2$LAYOUT;
+    }
+
+    private static final long FujiModel2$OFFSET = $LAYOUT.byteOffset(groupElement("FujiModel2"));
+
+    /**
+     * Offset for field:
+     * {@snippet lang=c :
+     * char FujiModel2[33]
+     * }
+     */
+    public static final long FujiModel2$offset() {
+        return FujiModel2$OFFSET;
+    }
+
+    /**
+     * Getter for field:
+     * {@snippet lang=c :
+     * char FujiModel2[33]
+     * }
+     */
+    public static MemorySegment FujiModel2(MemorySegment struct) {
+        return struct.asSlice(FujiModel2$OFFSET, FujiModel2$LAYOUT.byteSize());
+    }
+
+    /**
+     * Setter for field:
+     * {@snippet lang=c :
+     * char FujiModel2[33]
+     * }
+     */
+    public static void FujiModel2(MemorySegment struct, MemorySegment fieldValue) {
+        MemorySegment.copy(fieldValue, 0L, struct, FujiModel2$OFFSET, FujiModel2$LAYOUT.byteSize());
+    }
+
+    private static long[] FujiModel2$DIMS = { 33 };
+
+    /**
+     * Dimensions for array field:
+     * {@snippet lang=c :
+     * char FujiModel2[33]
+     * }
+     */
+    public static long[] FujiModel2$dimensions() {
+        return FujiModel2$DIMS;
+    }
+    private static final VarHandle FujiModel2$ELEM_HANDLE = FujiModel2$LAYOUT.varHandle(sequenceElement());
+
+    /**
+     * Indexed getter for field:
+     * {@snippet lang=c :
+     * char FujiModel2[33]
+     * }
+     */
+    public static byte FujiModel2(MemorySegment struct, long index0) {
+        return (byte)FujiModel2$ELEM_HANDLE.get(struct, FujiModel2$OFFSET, index0);
+    }
+
+    /**
+     * Indexed setter for field:
+     * {@snippet lang=c :
+     * char FujiModel2[33]
+     * }
+     */
+    public static void FujiModel2(MemorySegment struct, long index0, byte fieldValue) {
+        FujiModel2$ELEM_HANDLE.set(struct, FujiModel2$OFFSET, index0, fieldValue);
+    }
+
     private static final OfFloat BrightnessCompensation$LAYOUT = (OfFloat)$LAYOUT.select(groupElement("BrightnessCompensation"));
 
     /**
@@ -524,7 +683,7 @@ public class libraw_fuji_info_t {
         return BrightnessCompensation$LAYOUT;
     }
 
-    private static final long BrightnessCompensation$OFFSET = 20;
+    private static final long BrightnessCompensation$OFFSET = $LAYOUT.byteOffset(groupElement("BrightnessCompensation"));
 
     /**
      * Offset for field:
@@ -568,7 +727,7 @@ public class libraw_fuji_info_t {
         return FocusMode$LAYOUT;
     }
 
-    private static final long FocusMode$OFFSET = 24;
+    private static final long FocusMode$OFFSET = $LAYOUT.byteOffset(groupElement("FocusMode"));
 
     /**
      * Offset for field:
@@ -612,7 +771,7 @@ public class libraw_fuji_info_t {
         return AFMode$LAYOUT;
     }
 
-    private static final long AFMode$OFFSET = 26;
+    private static final long AFMode$OFFSET = $LAYOUT.byteOffset(groupElement("AFMode"));
 
     /**
      * Offset for field:
@@ -656,7 +815,7 @@ public class libraw_fuji_info_t {
         return FocusPixel$LAYOUT;
     }
 
-    private static final long FocusPixel$OFFSET = 28;
+    private static final long FocusPixel$OFFSET = $LAYOUT.byteOffset(groupElement("FocusPixel"));
 
     /**
      * Offset for field:
@@ -708,7 +867,7 @@ public class libraw_fuji_info_t {
      * }
      */
     public static short FocusPixel(MemorySegment struct, long index0) {
-        return (short)FocusPixel$ELEM_HANDLE.get(struct, 0L, index0);
+        return (short)FocusPixel$ELEM_HANDLE.get(struct, FocusPixel$OFFSET, index0);
     }
 
     /**
@@ -718,7 +877,7 @@ public class libraw_fuji_info_t {
      * }
      */
     public static void FocusPixel(MemorySegment struct, long index0, short fieldValue) {
-        FocusPixel$ELEM_HANDLE.set(struct, 0L, index0, fieldValue);
+        FocusPixel$ELEM_HANDLE.set(struct, FocusPixel$OFFSET, index0, fieldValue);
     }
 
     private static final OfShort PrioritySettings$LAYOUT = (OfShort)$LAYOUT.select(groupElement("PrioritySettings"));
@@ -733,7 +892,7 @@ public class libraw_fuji_info_t {
         return PrioritySettings$LAYOUT;
     }
 
-    private static final long PrioritySettings$OFFSET = 32;
+    private static final long PrioritySettings$OFFSET = $LAYOUT.byteOffset(groupElement("PrioritySettings"));
 
     /**
      * Offset for field:
@@ -777,7 +936,7 @@ public class libraw_fuji_info_t {
         return FocusSettings$LAYOUT;
     }
 
-    private static final long FocusSettings$OFFSET = 36;
+    private static final long FocusSettings$OFFSET = $LAYOUT.byteOffset(groupElement("FocusSettings"));
 
     /**
      * Offset for field:
@@ -821,7 +980,7 @@ public class libraw_fuji_info_t {
         return AF_C_Settings$LAYOUT;
     }
 
-    private static final long AF_C_Settings$OFFSET = 40;
+    private static final long AF_C_Settings$OFFSET = $LAYOUT.byteOffset(groupElement("AF_C_Settings"));
 
     /**
      * Offset for field:
@@ -865,7 +1024,7 @@ public class libraw_fuji_info_t {
         return FocusWarning$LAYOUT;
     }
 
-    private static final long FocusWarning$OFFSET = 44;
+    private static final long FocusWarning$OFFSET = $LAYOUT.byteOffset(groupElement("FocusWarning"));
 
     /**
      * Offset for field:
@@ -909,7 +1068,7 @@ public class libraw_fuji_info_t {
         return ImageStabilization$LAYOUT;
     }
 
-    private static final long ImageStabilization$OFFSET = 46;
+    private static final long ImageStabilization$OFFSET = $LAYOUT.byteOffset(groupElement("ImageStabilization"));
 
     /**
      * Offset for field:
@@ -961,7 +1120,7 @@ public class libraw_fuji_info_t {
      * }
      */
     public static short ImageStabilization(MemorySegment struct, long index0) {
-        return (short)ImageStabilization$ELEM_HANDLE.get(struct, 0L, index0);
+        return (short)ImageStabilization$ELEM_HANDLE.get(struct, ImageStabilization$OFFSET, index0);
     }
 
     /**
@@ -971,7 +1130,7 @@ public class libraw_fuji_info_t {
      * }
      */
     public static void ImageStabilization(MemorySegment struct, long index0, short fieldValue) {
-        ImageStabilization$ELEM_HANDLE.set(struct, 0L, index0, fieldValue);
+        ImageStabilization$ELEM_HANDLE.set(struct, ImageStabilization$OFFSET, index0, fieldValue);
     }
 
     private static final OfShort FlashMode$LAYOUT = (OfShort)$LAYOUT.select(groupElement("FlashMode"));
@@ -986,7 +1145,7 @@ public class libraw_fuji_info_t {
         return FlashMode$LAYOUT;
     }
 
-    private static final long FlashMode$OFFSET = 52;
+    private static final long FlashMode$OFFSET = $LAYOUT.byteOffset(groupElement("FlashMode"));
 
     /**
      * Offset for field:
@@ -1030,7 +1189,7 @@ public class libraw_fuji_info_t {
         return WB_Preset$LAYOUT;
     }
 
-    private static final long WB_Preset$OFFSET = 54;
+    private static final long WB_Preset$OFFSET = $LAYOUT.byteOffset(groupElement("WB_Preset"));
 
     /**
      * Offset for field:
@@ -1074,7 +1233,7 @@ public class libraw_fuji_info_t {
         return ShutterType$LAYOUT;
     }
 
-    private static final long ShutterType$OFFSET = 56;
+    private static final long ShutterType$OFFSET = $LAYOUT.byteOffset(groupElement("ShutterType"));
 
     /**
      * Offset for field:
@@ -1118,7 +1277,7 @@ public class libraw_fuji_info_t {
         return ExrMode$LAYOUT;
     }
 
-    private static final long ExrMode$OFFSET = 58;
+    private static final long ExrMode$OFFSET = $LAYOUT.byteOffset(groupElement("ExrMode"));
 
     /**
      * Offset for field:
@@ -1162,7 +1321,7 @@ public class libraw_fuji_info_t {
         return Macro$LAYOUT;
     }
 
-    private static final long Macro$OFFSET = 60;
+    private static final long Macro$OFFSET = $LAYOUT.byteOffset(groupElement("Macro"));
 
     /**
      * Offset for field:
@@ -1206,7 +1365,7 @@ public class libraw_fuji_info_t {
         return Rating$LAYOUT;
     }
 
-    private static final long Rating$OFFSET = 64;
+    private static final long Rating$OFFSET = $LAYOUT.byteOffset(groupElement("Rating"));
 
     /**
      * Offset for field:
@@ -1250,7 +1409,7 @@ public class libraw_fuji_info_t {
         return CropMode$LAYOUT;
     }
 
-    private static final long CropMode$OFFSET = 68;
+    private static final long CropMode$OFFSET = $LAYOUT.byteOffset(groupElement("CropMode"));
 
     /**
      * Offset for field:
@@ -1294,7 +1453,7 @@ public class libraw_fuji_info_t {
         return SerialSignature$LAYOUT;
     }
 
-    private static final long SerialSignature$OFFSET = 70;
+    private static final long SerialSignature$OFFSET = $LAYOUT.byteOffset(groupElement("SerialSignature"));
 
     /**
      * Offset for field:
@@ -1346,7 +1505,7 @@ public class libraw_fuji_info_t {
      * }
      */
     public static byte SerialSignature(MemorySegment struct, long index0) {
-        return (byte)SerialSignature$ELEM_HANDLE.get(struct, 0L, index0);
+        return (byte)SerialSignature$ELEM_HANDLE.get(struct, SerialSignature$OFFSET, index0);
     }
 
     /**
@@ -1356,7 +1515,7 @@ public class libraw_fuji_info_t {
      * }
      */
     public static void SerialSignature(MemorySegment struct, long index0, byte fieldValue) {
-        SerialSignature$ELEM_HANDLE.set(struct, 0L, index0, fieldValue);
+        SerialSignature$ELEM_HANDLE.set(struct, SerialSignature$OFFSET, index0, fieldValue);
     }
 
     private static final SequenceLayout SensorID$LAYOUT = (SequenceLayout)$LAYOUT.select(groupElement("SensorID"));
@@ -1371,7 +1530,7 @@ public class libraw_fuji_info_t {
         return SensorID$LAYOUT;
     }
 
-    private static final long SensorID$OFFSET = 83;
+    private static final long SensorID$OFFSET = $LAYOUT.byteOffset(groupElement("SensorID"));
 
     /**
      * Offset for field:
@@ -1423,7 +1582,7 @@ public class libraw_fuji_info_t {
      * }
      */
     public static byte SensorID(MemorySegment struct, long index0) {
-        return (byte)SensorID$ELEM_HANDLE.get(struct, 0L, index0);
+        return (byte)SensorID$ELEM_HANDLE.get(struct, SensorID$OFFSET, index0);
     }
 
     /**
@@ -1433,7 +1592,7 @@ public class libraw_fuji_info_t {
      * }
      */
     public static void SensorID(MemorySegment struct, long index0, byte fieldValue) {
-        SensorID$ELEM_HANDLE.set(struct, 0L, index0, fieldValue);
+        SensorID$ELEM_HANDLE.set(struct, SensorID$OFFSET, index0, fieldValue);
     }
 
     private static final SequenceLayout RAFVersion$LAYOUT = (SequenceLayout)$LAYOUT.select(groupElement("RAFVersion"));
@@ -1448,7 +1607,7 @@ public class libraw_fuji_info_t {
         return RAFVersion$LAYOUT;
     }
 
-    private static final long RAFVersion$OFFSET = 88;
+    private static final long RAFVersion$OFFSET = $LAYOUT.byteOffset(groupElement("RAFVersion"));
 
     /**
      * Offset for field:
@@ -1500,7 +1659,7 @@ public class libraw_fuji_info_t {
      * }
      */
     public static byte RAFVersion(MemorySegment struct, long index0) {
-        return (byte)RAFVersion$ELEM_HANDLE.get(struct, 0L, index0);
+        return (byte)RAFVersion$ELEM_HANDLE.get(struct, RAFVersion$OFFSET, index0);
     }
 
     /**
@@ -1510,7 +1669,7 @@ public class libraw_fuji_info_t {
      * }
      */
     public static void RAFVersion(MemorySegment struct, long index0, byte fieldValue) {
-        RAFVersion$ELEM_HANDLE.set(struct, 0L, index0, fieldValue);
+        RAFVersion$ELEM_HANDLE.set(struct, RAFVersion$OFFSET, index0, fieldValue);
     }
 
     private static final OfInt RAFDataGeneration$LAYOUT = (OfInt)$LAYOUT.select(groupElement("RAFDataGeneration"));
@@ -1525,7 +1684,7 @@ public class libraw_fuji_info_t {
         return RAFDataGeneration$LAYOUT;
     }
 
-    private static final long RAFDataGeneration$OFFSET = 96;
+    private static final long RAFDataGeneration$OFFSET = $LAYOUT.byteOffset(groupElement("RAFDataGeneration"));
 
     /**
      * Offset for field:
@@ -1569,7 +1728,7 @@ public class libraw_fuji_info_t {
         return RAFDataVersion$LAYOUT;
     }
 
-    private static final long RAFDataVersion$OFFSET = 100;
+    private static final long RAFDataVersion$OFFSET = $LAYOUT.byteOffset(groupElement("RAFDataVersion"));
 
     /**
      * Offset for field:
@@ -1613,7 +1772,7 @@ public class libraw_fuji_info_t {
         return isTSNERDTS$LAYOUT;
     }
 
-    private static final long isTSNERDTS$OFFSET = 104;
+    private static final long isTSNERDTS$OFFSET = $LAYOUT.byteOffset(groupElement("isTSNERDTS"));
 
     /**
      * Offset for field:
@@ -1657,7 +1816,7 @@ public class libraw_fuji_info_t {
         return DriveMode$LAYOUT;
     }
 
-    private static final long DriveMode$OFFSET = 108;
+    private static final long DriveMode$OFFSET = $LAYOUT.byteOffset(groupElement("DriveMode"));
 
     /**
      * Offset for field:
@@ -1701,7 +1860,7 @@ public class libraw_fuji_info_t {
         return BlackLevel$LAYOUT;
     }
 
-    private static final long BlackLevel$OFFSET = 110;
+    private static final long BlackLevel$OFFSET = $LAYOUT.byteOffset(groupElement("BlackLevel"));
 
     /**
      * Offset for field:
@@ -1753,7 +1912,7 @@ public class libraw_fuji_info_t {
      * }
      */
     public static short BlackLevel(MemorySegment struct, long index0) {
-        return (short)BlackLevel$ELEM_HANDLE.get(struct, 0L, index0);
+        return (short)BlackLevel$ELEM_HANDLE.get(struct, BlackLevel$OFFSET, index0);
     }
 
     /**
@@ -1763,7 +1922,7 @@ public class libraw_fuji_info_t {
      * }
      */
     public static void BlackLevel(MemorySegment struct, long index0, short fieldValue) {
-        BlackLevel$ELEM_HANDLE.set(struct, 0L, index0, fieldValue);
+        BlackLevel$ELEM_HANDLE.set(struct, BlackLevel$OFFSET, index0, fieldValue);
     }
 
     private static final SequenceLayout RAFData_ImageSizeTable$LAYOUT = (SequenceLayout)$LAYOUT.select(groupElement("RAFData_ImageSizeTable"));
@@ -1778,7 +1937,7 @@ public class libraw_fuji_info_t {
         return RAFData_ImageSizeTable$LAYOUT;
     }
 
-    private static final long RAFData_ImageSizeTable$OFFSET = 128;
+    private static final long RAFData_ImageSizeTable$OFFSET = $LAYOUT.byteOffset(groupElement("RAFData_ImageSizeTable"));
 
     /**
      * Offset for field:
@@ -1830,7 +1989,7 @@ public class libraw_fuji_info_t {
      * }
      */
     public static int RAFData_ImageSizeTable(MemorySegment struct, long index0) {
-        return (int)RAFData_ImageSizeTable$ELEM_HANDLE.get(struct, 0L, index0);
+        return (int)RAFData_ImageSizeTable$ELEM_HANDLE.get(struct, RAFData_ImageSizeTable$OFFSET, index0);
     }
 
     /**
@@ -1840,7 +1999,7 @@ public class libraw_fuji_info_t {
      * }
      */
     public static void RAFData_ImageSizeTable(MemorySegment struct, long index0, int fieldValue) {
-        RAFData_ImageSizeTable$ELEM_HANDLE.set(struct, 0L, index0, fieldValue);
+        RAFData_ImageSizeTable$ELEM_HANDLE.set(struct, RAFData_ImageSizeTable$OFFSET, index0, fieldValue);
     }
 
     private static final OfInt AutoBracketing$LAYOUT = (OfInt)$LAYOUT.select(groupElement("AutoBracketing"));
@@ -1855,7 +2014,7 @@ public class libraw_fuji_info_t {
         return AutoBracketing$LAYOUT;
     }
 
-    private static final long AutoBracketing$OFFSET = 256;
+    private static final long AutoBracketing$OFFSET = $LAYOUT.byteOffset(groupElement("AutoBracketing"));
 
     /**
      * Offset for field:
@@ -1899,7 +2058,7 @@ public class libraw_fuji_info_t {
         return SequenceNumber$LAYOUT;
     }
 
-    private static final long SequenceNumber$OFFSET = 260;
+    private static final long SequenceNumber$OFFSET = $LAYOUT.byteOffset(groupElement("SequenceNumber"));
 
     /**
      * Offset for field:
@@ -1943,7 +2102,7 @@ public class libraw_fuji_info_t {
         return SeriesLength$LAYOUT;
     }
 
-    private static final long SeriesLength$OFFSET = 264;
+    private static final long SeriesLength$OFFSET = $LAYOUT.byteOffset(groupElement("SeriesLength"));
 
     /**
      * Offset for field:
@@ -1987,7 +2146,7 @@ public class libraw_fuji_info_t {
         return PixelShiftOffset$LAYOUT;
     }
 
-    private static final long PixelShiftOffset$OFFSET = 268;
+    private static final long PixelShiftOffset$OFFSET = $LAYOUT.byteOffset(groupElement("PixelShiftOffset"));
 
     /**
      * Offset for field:
@@ -2039,7 +2198,7 @@ public class libraw_fuji_info_t {
      * }
      */
     public static float PixelShiftOffset(MemorySegment struct, long index0) {
-        return (float)PixelShiftOffset$ELEM_HANDLE.get(struct, 0L, index0);
+        return (float)PixelShiftOffset$ELEM_HANDLE.get(struct, PixelShiftOffset$OFFSET, index0);
     }
 
     /**
@@ -2049,7 +2208,7 @@ public class libraw_fuji_info_t {
      * }
      */
     public static void PixelShiftOffset(MemorySegment struct, long index0, float fieldValue) {
-        PixelShiftOffset$ELEM_HANDLE.set(struct, 0L, index0, fieldValue);
+        PixelShiftOffset$ELEM_HANDLE.set(struct, PixelShiftOffset$OFFSET, index0, fieldValue);
     }
 
     private static final OfInt ImageCount$LAYOUT = (OfInt)$LAYOUT.select(groupElement("ImageCount"));
@@ -2064,7 +2223,7 @@ public class libraw_fuji_info_t {
         return ImageCount$LAYOUT;
     }
 
-    private static final long ImageCount$OFFSET = 276;
+    private static final long ImageCount$OFFSET = $LAYOUT.byteOffset(groupElement("ImageCount"));
 
     /**
      * Offset for field:

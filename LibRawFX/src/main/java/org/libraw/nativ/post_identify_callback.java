@@ -17,9 +17,9 @@ import static java.lang.foreign.MemoryLayout.PathElement.*;
  * typedef void (*post_identify_callback)(void *)
  * }
  */
-public class post_identify_callback {
+public final class post_identify_callback {
 
-    post_identify_callback() {
+    private post_identify_callback() {
         // Should not be called directly
     }
 
@@ -56,9 +56,11 @@ public class post_identify_callback {
     /**
      * Invoke the upcall stub {@code funcPtr}, with given parameters
      */
-    public static void invoke(MemorySegment funcPtr,MemorySegment ctx) {
+    public static void invoke(MemorySegment funcPtr, MemorySegment ctx) {
         try {
              DOWN$MH.invokeExact(funcPtr, ctx);
+        } catch (Error | RuntimeException ex) {
+            throw ex;
         } catch (Throwable ex$) {
             throw new AssertionError("should not reach here", ex$);
         }
